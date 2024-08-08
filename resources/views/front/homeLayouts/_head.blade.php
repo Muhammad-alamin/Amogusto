@@ -1,0 +1,81 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+
+    <title>Amogusto Ecommerce Marketplace</title>
+
+    <meta name="keywords" content="Amogusto Ecommerce Marketplace">
+    <meta name="description" content="Amogusto Ecommerce Marketplace">
+    <meta name="author" content="Amogusto Ecommerce Marketplace">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('assets/favicon.png') }}">
+
+    <!-- Preload Fonts -->
+    <link rel="preload" href="{{ asset('front/assets/vendor/fontawesome-free/webfonts/fa-regular-400.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="{{ asset('front/assets/fonts/wolmart87d5.woff?png09e') }}" as="font" type="font/woff" crossorigin="anonymous">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2MX56WD75M"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-2MX56WD75M');
+    </script>
+
+    <!-- WebFont Loader -->
+    <script>
+        WebFontConfig = {
+            google: { families: ['Poppins:400,500,600,700'] }
+        };
+        (function(d) {
+            var wf = d.createElement('script'), s = d.scripts[0];
+            wf.src = '{{ asset('front/assets/js/webfont.js') }}';
+            wf.async = true;
+            s.parentNode.insertBefore(wf, s);
+        })(document);
+    </script>
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="{{ asset('front/assets/vendor/fontawesome-free/css/all.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('front/assets/vendor/swiper/swiper-bundle.min.css') }}">
+
+    <!-- Plugin CSS -->
+    <link rel="stylesheet" href="{{ asset('front/assets/vendor/magnific-popup/magnific-popup.min.css') }}">
+
+    <!-- Default CSS -->
+    <link rel="stylesheet" href="{{ asset('front/assets/css/demo1.min.css') }}">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ asset('front/assets/css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('front/assets/css/TimeCircles.css') }}">
+    <link rel="stylesheet" href="{{ asset('front/assets/css/readme.css') }}">
+    <link rel="stylesheet" href="https://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css">
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <!-- jQuery Modal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.css">
+
+    <!-- Inline JavaScript -->
+    <script>
+        var PRODUCT_IMAGE = "{{ asset('images/products/') }}";
+        var cartRoute = "{{ route('Cart') }}";
+        var homeRoute = "{{ route('Home') }}";
+        var checkoutRoute = "{{ route('checkout') }}";
+        var public = {
+            your_cart_is_empty: "@lang('public.your_cart_is_empty')",
+            continue_shopping: "@lang('public.continue_shopping')",
+            subtotal: "@lang('public.subtotal')",
+            view_cart: "@lang('public.view_cart')",
+            checkout: "@lang('public.checkout')"
+        };
+    </script>
+
+    <!-- Custom JS -->
+    <script src="{{ asset('front/assets/js/custom.js') }}"></script>
+</head>
