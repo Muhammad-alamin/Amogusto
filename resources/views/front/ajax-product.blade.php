@@ -92,10 +92,10 @@
                                 <i class="fas fa-star" style="color: lightgrey"></i>
                             @endfor
 
-                            <a href="{{route('product.details',$product->id)}}" class="rating-reviews">({{$relatedRatingCount}} reviews)</a>
+                            <a href="{{route('product.details',$product->id)}}" >({{$relatedRatingCount}} reviews)</a>
                         </div>
                     @else
-                        <span href="{{route('product.details',$product->id)}}" class="rating-reviews">No Review</span>
+                        <span href="{{route('product.details',$product->id)}}" >No Review</span>
                     @endif
                 </div>
                 <div class="product-price">

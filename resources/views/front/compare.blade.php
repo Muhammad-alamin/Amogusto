@@ -144,13 +144,13 @@
                                                     <i class="fas fa-star" style="color: lightgrey"></i>
                                                 @endfor
 
-                                                <a href="{{route('product.details',$eachCompareProduct->product->id)}}" class="rating-reviews">({{$ratingCount}} @lang('public.reviews'))</a>
+                                                <a href="{{route('product.details',$eachCompareProduct->product->id)}}" >({{$ratingCount}} @lang('public.reviews'))</a>
                                             </div>
                                         </div>
                                 @else
                                         <div class="compare-col compare-rating">
                                             <div class="ratings-container">
-                                                <span href="{{route('product.details',$eachCompareProduct->product->id)}}" class="rating-reviews">@lang('public.no_review')</span>
+                                                <span href="{{route('product.details',$eachCompareProduct->product->id)}}" >@lang('public.no_review')</span>
                                             </div>
                                         </div>
                                 @endif

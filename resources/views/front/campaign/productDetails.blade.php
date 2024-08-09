@@ -196,7 +196,7 @@
                                                 <?php $star++; } ?>
 
                                                 <a href="javascript:void(0)" class="rating-reviews scroll-to" style="padding: 1%; font-size: medium">({{$avarageRating}})</a>
-                                                <a href="javascript:void(0)" class="rating-reviews" style="padding: 1%; font-size: small">({{$ratingCount}} Reviews)</a>
+                                                <a href="javascript:void(0)"  style="padding: 1%; font-size: small">({{$ratingCount}} Reviews)</a>
 
                                             </div>
                                         @endif
@@ -399,7 +399,7 @@
                                                         while ($star <= $avarageStarRating){ ?>
                                                         <span  style="color: orange; font-size: x-large"><strong>&#9733;</strong></span>
                                                         <?php $star++; } ?>
-                                                        <a href="#" style=" font-size: large" class="rating-reviews">({{$ratingCount}} Reviews)</a>
+                                                        <a href="#" style=" font-size: large" >({{$ratingCount}} Reviews)</a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -661,10 +661,10 @@
                                                                     <i class="fas fa-star" style="color: lightgrey"></i>
                                                                 @endfor
 
-                                                                <a href="product-default.html" class="rating-reviews">({{$relatedRatingCount}} reviews)</a>
+                                                                <a href="product-default.html" >({{$relatedRatingCount}} reviews)</a>
                                                             </div>
                                                         @else
-                                                            <span href="#" class="rating-reviews">No Review</span>
+                                                            <span href="#" >No Review</span>
                                                         @endif
                                                     </div>
                                                     <div class="product-price">
@@ -793,10 +793,10 @@
                                                                     <i class="fas fa-star" style="color: lightgrey"></i>
                                                                 @endfor
 
-                                                                <a href="product-default.html" class="rating-reviews">({{$relatedRatingCount}} reviews)</a>
+                                                                <a href="product-default.html" >({{$relatedRatingCount}} reviews)</a>
                                                             </div>
                                                         @else
-                                                            <span href="#" class="rating-reviews">No Review</span>
+                                                            <span href="#" >No Review</span>
                                                         @endif
                                                     </div>
                                                     <div class="product-price">
@@ -927,10 +927,10 @@
                                                                                 <i class="fas fa-star" style="color: lightgrey"></i>
                                                                             @endfor
 
-                                                                            <a href="{{route('product.details',encrypt($eachProduct->id))}}" class="rating-reviews">({{$relatedRatingCount}} reviews)</a>
+                                                                            <a href="{{route('product.details',encrypt($eachProduct->id))}}" >({{$relatedRatingCount}} reviews)</a>
                                                                         </div>
                                                                     @else
-                                                                        <span href="#" class="rating-reviews">No Review</span>
+                                                                        <span href="#" >No Review</span>
                                                                     @endif
                                                                     <div class="product-pa-wrapper">
                                                                         <div class="product-price">

@@ -135,7 +135,7 @@
     {{--                        '                                                <span class="ratings" style="width: 100%;"></span>\n' +--}}
     {{--                        '                                                <span class="tooltiptext tooltip-top"></span>\n' +--}}
     {{--                        '                                            </div>\n' +--}}
-    {{--                        '                                            <a href="product-default.html" class="rating-reviews">(5 reviews)</a>\n' +--}}
+    {{--                        '                                            <a href="product-default.html" >(5 reviews)</a>\n' +--}}
     {{--                        '                                        </div>\n' +--}}
     {{--                        '                                        <div class="product-price">\n' +--}}
     {{--                        '                                            <ins class="new-price">136.26</ins>\n' +--}}

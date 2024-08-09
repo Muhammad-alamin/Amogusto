@@ -221,7 +221,7 @@
                                                 @endfor
 
                                                 <a href="javascript:void(0)" class="rating-reviews scroll-to" style="padding: 1%; font-size: medium">({{$avarageRating}})</a>
-                                                <a href="javascript:void(0)" class="rating-reviews" style="padding: 1%; font-size: small">({{$ratingCount}} Reviews)</a>
+                                                <a href="javascript:void(0)"  style="padding: 1%; font-size: small">({{$ratingCount}} Reviews)</a>
 
                                             </div>
                                         @endif
@@ -409,7 +409,7 @@
                                                     @for ($j = $avarageStarRating + 1; $j <= 5; $j++)
                                                         <i class="fas fa-star" style="color: lightgrey"></i>
                                                     @endfor
-                                                    <a href="#" style="font-size: large" class="rating-reviews">({{$ratingCount}} @lang('public.reviews'))</a>
+                                                    <a href="#" style="font-size: large" >({{$ratingCount}} @lang('public.reviews'))</a>
                                                 </div>
                                             </div>
                                         </div>
@@ -632,10 +632,10 @@
                                                                     <i class="fas fa-star" style="color: lightgrey"></i>
                                                                 @endfor
 
-                                                                <a href="product-default.html" class="rating-reviews">({{$relatedRatingCount}} @lang('public.reviews'))</a>
+                                                                <a href="product-default.html" >({{$relatedRatingCount}} @lang('public.reviews'))</a>
                                                             </div>
                                                         @else
-                                                            <span href="#" class="rating-reviews">@lang('public.no_review')</span>
+                                                            <span href="#" >@lang('public.no_review')</span>
                                                         @endif
                                                     </div>
                                                      @if(\Illuminate\Support\Facades\Auth::check())
@@ -783,10 +783,10 @@
                                                                     <i class="fas fa-star" style="color: lightgrey"></i>
                                                                 @endfor
 
-                                                                <a href="{{route('product.details',encrypt($eachProduct->id))}}" class="rating-reviews">({{$relatedRatingCount}} @lang('public.reviews')</a>
+                                                                <a href="{{route('product.details',encrypt($eachProduct->id))}}" >({{$relatedRatingCount}} @lang('public.reviews')</a>
                                                             </div>
                                                             @else
-                                                            <span href="#" class="rating-reviews">@lang('public.no_review')</span>
+                                                            <span href="#" >@lang('public.no_review')</span>
                                                             @endif
                                                             <div class="product-pa-wrapper">
                                                                  @if(\Illuminate\Support\Facades\Auth::check())

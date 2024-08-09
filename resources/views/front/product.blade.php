@@ -322,10 +322,10 @@
                                                             <i class="fas fa-star" style="color: lightgrey"></i>
                                                         @endfor
 
-                                                        <a href="product-default.html" class="rating-reviews">({{ $relatedRatingCount }} @lang('public.reviews'))</a>
+                                                        <a href="product-default.html" >({{ $relatedRatingCount }} @lang('public.reviews'))</a>
                                                     </div>
                                                 @else
-                                                    <span href="#" class="rating-reviews">@lang('public.no_review')</span>
+                                                    <span href="#" >@lang('public.no_review')</span>
                                                 @endif
                                             </div>
                                             @if(\Illuminate\Support\Facades\Auth::check())

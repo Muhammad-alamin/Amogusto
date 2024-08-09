@@ -508,7 +508,7 @@
                                                                 <i class="fas fa-star" style="color: lightgrey"></i>
                                                             @endfor
 
-                                                            <a href="{{route('product.details',encrypt($product->id))}}" class="rating-reviews">({{$relatedRatingCount}} reviews)</a>
+                                                            <a href="{{route('product.details',encrypt($product->id))}}" >({{$relatedRatingCount}} reviews)</a>
                                                         </div>
                                                     @else
                                                         <span href="{{route('product.details',encrypt($product->id))}}" >@lang('public.no_review')</span>
@@ -641,7 +641,7 @@
                                                         @for ($j = $relatedAvarageStarRating + 1; $j <= 5; $j++)
                                                             <i class="fas fa-star" style="color: lightgrey"></i>
                                                         @endfor
-                                                        <a href="{{ route('product.details', encrypt($product->id)) }}" class="rating-reviews">({{ $relatedRatingCount }} reviews)</a>
+                                                        <a href="{{ route('product.details', encrypt($product->id)) }}" >({{ $relatedRatingCount }} reviews)</a>
                                                     </div>
                                                 @else
                                                     <span href="{{ route('product.details', encrypt($product->id)) }}" >@lang('public.no_review')</span>
@@ -816,7 +816,7 @@
                                                             @for ($j = $relatedAvarageStarRating + 1; $j <= 5; $j++)
                                                                 <i class="fas fa-star" style="color: lightgrey"></i>
                                                             @endfor
-                                                            <a href="{{ route('product.details', encrypt($product->id)) }}" class="rating-reviews">({{ $relatedRatingCount }} reviews)</a>
+                                                            <a href="{{ route('product.details', encrypt($product->id)) }}" >({{ $relatedRatingCount }} reviews)</a>
                                                         </div>
                                                     @else
                                                         <span href="{{ route('product.details', encrypt($product->id)) }}" >@lang('public.no_review')</span>

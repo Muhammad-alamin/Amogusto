@@ -121,10 +121,10 @@
                                                             <i class="fas fa-star" style="color: lightgrey"></i>
                                                         @endfor
 
-                                                        <a href="product-default.html" class="rating-reviews">({{$relatedRatingCount}} reviews)</a>
+                                                        <a href="product-default.html" >({{$relatedRatingCount}} reviews)</a>
                                                     </div>
                                                 @else
-                                                    <span href="#" class="rating-reviews">No Review</span>
+                                                    <span href="#" >No Review</span>
                                                 @endif
 
                                             </div>
