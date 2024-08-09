@@ -359,10 +359,10 @@
                                                         @for($j = $relatedAvarageStarRating + 1; $j <= 5; $j++)
                                                             <i class="fas fa-star" style="color: lightgrey"></i>
                                                         @endfor
-                                                        <a href="{{ route('product.details', encrypt($product->id)) }}" class="rating-reviews">({{ $relatedRatingCount }} reviews)</a>
+                                                        <a href="{{ route('product.details', encrypt($product->id)) }}" >({{ $relatedRatingCount }} reviews)</a>
                                                     </div>
                                                 @else
-                                                    <span class="rating-reviews">@lang('public.no_review')</span>
+                                                    <span>@lang('public.no_review')</span>
                                                 @endif
                                             </div>
                                             <div class="product-price">
@@ -511,7 +511,7 @@
                                                             <a href="{{route('product.details',encrypt($product->id))}}" class="rating-reviews">({{$relatedRatingCount}} reviews)</a>
                                                         </div>
                                                     @else
-                                                        <span href="{{route('product.details',encrypt($product->id))}}" class="rating-reviews">@lang('public.no_review')</span>
+                                                        <span href="{{route('product.details',encrypt($product->id))}}" >@lang('public.no_review')</span>
                                                     @endif
                                                 </div>
                                                 @if(\Illuminate\Support\Facades\Auth::check())
@@ -644,7 +644,7 @@
                                                         <a href="{{ route('product.details', encrypt($product->id)) }}" class="rating-reviews">({{ $relatedRatingCount }} reviews)</a>
                                                     </div>
                                                 @else
-                                                    <span href="{{ route('product.details', encrypt($product->id)) }}" class="rating-reviews">@lang('public.no_review')</span>
+                                                    <span href="{{ route('product.details', encrypt($product->id)) }}" >@lang('public.no_review')</span>
                                                 @endif
                                             </div>
                                             @if(\Illuminate\Support\Facades\Auth::check())
@@ -819,7 +819,7 @@
                                                             <a href="{{ route('product.details', encrypt($product->id)) }}" class="rating-reviews">({{ $relatedRatingCount }} reviews)</a>
                                                         </div>
                                                     @else
-                                                        <span href="{{ route('product.details', encrypt($product->id)) }}" class="rating-reviews">@lang('public.no_review')</span>
+                                                        <span href="{{ route('product.details', encrypt($product->id)) }}" >@lang('public.no_review')</span>
                                                     @endif
                                                 </div>
                                                 @if(\Illuminate\Support\Facades\Auth::check())
