@@ -43,7 +43,7 @@
                                     }" data-options="{'relativeInput':true,'clipRelativeInput':true,'invertX':true,'invertY':true}" data-child-depth="0.2">
                                         {{-- <img src="" alt="Slider Image" width="729" height="570" class="layer" data-depth="0.2"> --}}
                                     </figure>
-                                    <div class="banner-content text-left y-50 ml-auto">
+                                    <div class="banner-content text-center y-50 mx-auto">
                                         <h5 class="banner-title font-weight-bolder text-dark mb-0 ls-25 slide-animate fadeInUpShorter show-content" data-animation-options="{
                                             'name': 'fadeInUpShorter',
                                             'duration': '1s',
@@ -51,7 +51,7 @@
                                         }" style="animation-duration: 1s; animation-delay: 0.4s;">
                                             Großhandel für die italienischen Top 10 Kaffeesorten mit Preisgarantie!
                                         </h5>
-                        
+
                                         @if(!empty($slider->description))
                                         <p class="font-weight-normal text-default ls-25 slide-animate" data-animation-options="{
                                             'name': 'fadeInUpShorter', 'duration': '1s'
@@ -65,6 +65,7 @@
                                             JETZT EINKAUFEN<i class="w-icon-long-arrow-right"></i>
                                         </a>
                                     </div>
+
                                     <!-- End of .banner-content -->
                                 </div>
                                 <!-- End of .container -->
