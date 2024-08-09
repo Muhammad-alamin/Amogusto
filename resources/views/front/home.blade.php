@@ -12,7 +12,7 @@
 
 </style>
 
- <style>
+<style>
                 
 /* Styles for smaller screens */
     @media (max-width: 768px) { /* Adjust the max-width to match your mobile breakpoint */
@@ -266,121 +266,120 @@
                     <div class="tab-content product-wrapper appear-animate">
                         <div class="tab-pane active pt-4" id="tab1-1">
                             <div class="row cols-xl-5 cols-md-4 cols-sm-3 cols-2">
-@foreach($featured_products as $product)
-    <div class="compare-col compare-product">
-        <div class="product text-center">
-            <figure class="product-media">
-                <a href="{{ route('product.details', encrypt($product->id)) }}">
-                    <img class="product-image" src="{{ asset('images/products/' . $product->product_thumbnail_image) }}" alt="Product"
-                         width="300" height="338" style="height: 300px;" />
-                </a>
-                <div class="product-action-horizontal">
-                    <input type="hidden" value="{{ $product->id }}" name="pro_id">
-                    <input type="hidden" value="{{ $product->brand_id }}" name="brand_id">
-                    <input type="hidden" value="{{ $product->category_id }}" name="category_id">
-                    <input type="hidden" value="{{ $product->product_name }}" name="pro_name">
-                    <input type="hidden" value="{{ $product->product_code }}" name="pro_code">
-                    <input type="hidden" id="price" value="{{ $product->product_regular_price }}" name="pro_price">
-                    @if($product->attributes->count() > 0)
-                        <a href="{{ route('product.details', encrypt($product->id)) }}" class="btn-product-icon w-icon-hamburger" title="Add to cart">
-                        </a>
-                    @elseif($product->product_quantity < 1)
-                        <a href="{{ route('product.details', encrypt($product->id)) }}" class="btn-product-icon w-icon-hamburger" title="Add to cart">
-                        </a>
-                    @else
-                        @php
-                            $countCartItem = $product->carts->count();
-                        @endphp
-                        <button type="button" class="btn-product-icon btn-cart @if($countCartItem > 0) w-icon-cart @else w-icon-cart @endif updateCart" title="Add to cart"
-                                data-cart_pro_id="{{ $product->id }}"
-                                @if($product->product_discount_price) data-productprice="{{ $product->product_discount_price }}" @else data-productprice="{{ $product->product_regular_price }}" @endif
-                                data-category_id="{{ $product->category_id }}"
-                                data-brand_id="{{ $product->brand_id }}"
-                                data-product_name="{{ $product->product_name }}"
-                                data-product_code="{{ $product->product_code }}">
-                        </button>
-                    @endif
-                    @php
-                        $countWishlist = $product->wishlists->count();
-                    @endphp
-                    @if(auth()->check())
-                        <button type="button" class="updateWishlist btn-product-icon btn-sm" data-pro_id="{{ $product->id }}">
-                            <i class=" @if($countWishlist > 0) w-icon-heart-full @else w-icon-heart @endif"></i>
-                        </button>
-                    @else
-                        <button type="button" class="userLogin btn-product-icon btn-sm">
-                            <i class="w-icon-heart"></i>
-                        </button>
-                    @endif
-                    @php
-                        $countComparelist = $product->comparisons->count();
-                    @endphp
-                    <button type="button" class="btn-product-icon btn-md btn-icon-left updateCompare" data-product_id="{{ $product->id }}">
-                        <i class="@if($countComparelist > 0) w-icon-check-solid @else w-icon-compare @endif"></i>
-                    </button>
-                </div>
-                <div class="product-label-group">
-                    @if($product->product_discount_percent > 0)
-                        <label class="product-label label-discount">{{ $product->product_discount_percent }}% Off</label>
-                    @elseif($product->product_discount_amount > 0)
-                        <label class="product-label label-discount" style="background-color: blueviolet">{{ $product->product_discount_amount }} Taka Off</label>
-                    @endif
-                    @if($product->attributes->count() > 0)
-                        <!-- Additional label logic if needed -->
-                    @elseif($product->product_quantity < 1)
-                        <label class="product-label label-discount" style="color: white; background-color: red">Stock Out</label>
-                    @endif
-                </div>
-            </figure>
-            <div class="product-details">
-                @if (app()->getLocale() == 'gr')
-                    <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_german }}</a></h4>
-                @elseif (app()->getLocale() == 'it')
-                    <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_italian }}</a></h4>
-                @elseif (app()->getLocale() == 'fr')
-                    <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_french }}</a></h4>
-                @elseif (app()->getLocale() == 'sp')
-                    <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_spanish }}</a></h4>
-                @else
-                    <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name }}</a></h4>
-                @endif
-                <div class="ratings-container">
-                    @if($product->ratings->where('rating_approval', 'Approved')->count() > 0)
-                        @php
-                            $relatedRatingSum = $product->ratings->where('rating_approval', 'Approved')->sum('rating');
-                            $relatedRatingCount = $product->ratings->where('rating_approval', 'Approved')->count();
-                            $relatedAvarageRating = round($relatedRatingSum / $relatedRatingCount, 2);
-                            $relatedAvarageStarRating = round($relatedRatingSum / $relatedRatingCount);
-                        @endphp
-                        <div class="ratings-container">
-                            @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
-                                <i class="fas fa-star" style="color: darkorange"></i>
-                            @endfor
-                            @for($j = $relatedAvarageStarRating + 1; $j <= 5; $j++)
-                                <i class="fas fa-star" style="color: lightgrey"></i>
-                            @endfor
-                            <a href="{{ route('product.details', encrypt($product->id)) }}" class="rating-reviews">({{ $relatedRatingCount }} reviews)</a>
-                        </div>
-                    @else
-                        <span class="rating-reviews">@lang('public.no_review')</span>
-                    @endif
-                </div>
-                <div class="product-price">
-                    @if($product->product_discount_price == null)
-                        <ins class="new-price">€ {{ $product->product_regular_price }}</ins>
-                    @else
-                        <ins class="new-price">€ {{ $product->product_discount_price }}</ins>
-                        <del class="old-price">€ {{ $product->product_regular_price }}</del>
-                    @endif
-                </div>
-            </div>
-            <div class="product-cat">
-                <a href="shop-banner-sidebar.html">Mindestbestellmenge 20 kg</a>
-            </div>
-        </div>
-    </div>
-@endforeach
-
+                            @foreach($featured_products as $product)
+                                <div class="compare-col compare-product">
+                                    <div class="product text-center">
+                                        <figure class="product-media">
+                                            <a href="{{ route('product.details', encrypt($product->id)) }}">
+                                                <img class="product-image" src="{{ asset('images/products/' . $product->product_thumbnail_image) }}" alt="Product"
+                                                    width="300" height="338" style="height: 300px;" />
+                                            </a>
+                                            <div class="product-action-horizontal">
+                                                <input type="hidden" value="{{ $product->id }}" name="pro_id">
+                                                <input type="hidden" value="{{ $product->brand_id }}" name="brand_id">
+                                                <input type="hidden" value="{{ $product->category_id }}" name="category_id">
+                                                <input type="hidden" value="{{ $product->product_name }}" name="pro_name">
+                                                <input type="hidden" value="{{ $product->product_code }}" name="pro_code">
+                                                <input type="hidden" id="price" value="{{ $product->product_regular_price }}" name="pro_price">
+                                                @if($product->attributes->count() > 0)
+                                                    <a href="{{ route('product.details', encrypt($product->id)) }}" class="btn-product-icon w-icon-hamburger" title="Add to cart">
+                                                    </a>
+                                                @elseif($product->product_quantity < 1)
+                                                    <a href="{{ route('product.details', encrypt($product->id)) }}" class="btn-product-icon w-icon-hamburger" title="Add to cart">
+                                                    </a>
+                                                @else
+                                                    @php
+                                                        $countCartItem = $product->carts->count();
+                                                    @endphp
+                                                    <button type="button" class="btn-product-icon btn-cart @if($countCartItem > 0) w-icon-cart @else w-icon-cart @endif updateCart" title="Add to cart"
+                                                            data-cart_pro_id="{{ $product->id }}"
+                                                            @if($product->product_discount_price) data-productprice="{{ $product->product_discount_price }}" @else data-productprice="{{ $product->product_regular_price }}" @endif
+                                                            data-category_id="{{ $product->category_id }}"
+                                                            data-brand_id="{{ $product->brand_id }}"
+                                                            data-product_name="{{ $product->product_name }}"
+                                                            data-product_code="{{ $product->product_code }}">
+                                                    </button>
+                                                @endif
+                                                @php
+                                                    $countWishlist = $product->wishlists->count();
+                                                @endphp
+                                                @if(auth()->check())
+                                                    <button type="button" class="updateWishlist btn-product-icon btn-sm" data-pro_id="{{ $product->id }}">
+                                                        <i class=" @if($countWishlist > 0) w-icon-heart-full @else w-icon-heart @endif"></i>
+                                                    </button>
+                                                @else
+                                                    <button type="button" class="userLogin btn-product-icon btn-sm">
+                                                        <i class="w-icon-heart"></i>
+                                                    </button>
+                                                @endif
+                                                @php
+                                                    $countComparelist = $product->comparisons->count();
+                                                @endphp
+                                                <button type="button" class="btn-product-icon btn-md btn-icon-left updateCompare" data-product_id="{{ $product->id }}">
+                                                    <i class="@if($countComparelist > 0) w-icon-check-solid @else w-icon-compare @endif"></i>
+                                                </button>
+                                            </div>
+                                            <div class="product-label-group">
+                                                @if($product->product_discount_percent > 0)
+                                                    <label class="product-label label-discount">{{ $product->product_discount_percent }}% Off</label>
+                                                @elseif($product->product_discount_amount > 0)
+                                                    <label class="product-label label-discount" style="background-color: blueviolet">{{ $product->product_discount_amount }} Taka Off</label>
+                                                @endif
+                                                @if($product->attributes->count() > 0)
+                                                    <!-- Additional label logic if needed -->
+                                                @elseif($product->product_quantity < 1)
+                                                    <label class="product-label label-discount" style="color: white; background-color: red">Stock Out</label>
+                                                @endif
+                                            </div>
+                                        </figure>
+                                        <div class="product-details">
+                                            @if (app()->getLocale() == 'gr')
+                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_german }}</a></h4>
+                                            @elseif (app()->getLocale() == 'it')
+                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_italian }}</a></h4>
+                                            @elseif (app()->getLocale() == 'fr')
+                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_french }}</a></h4>
+                                            @elseif (app()->getLocale() == 'sp')
+                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_spanish }}</a></h4>
+                                            @else
+                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name }}</a></h4>
+                                            @endif
+                                            <div class="ratings-container">
+                                                @if($product->ratings->where('rating_approval', 'Approved')->count() > 0)
+                                                    @php
+                                                        $relatedRatingSum = $product->ratings->where('rating_approval', 'Approved')->sum('rating');
+                                                        $relatedRatingCount = $product->ratings->where('rating_approval', 'Approved')->count();
+                                                        $relatedAvarageRating = round($relatedRatingSum / $relatedRatingCount, 2);
+                                                        $relatedAvarageStarRating = round($relatedRatingSum / $relatedRatingCount);
+                                                    @endphp
+                                                    <div class="ratings-container">
+                                                        @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
+                                                            <i class="fas fa-star" style="color: darkorange"></i>
+                                                        @endfor
+                                                        @for($j = $relatedAvarageStarRating + 1; $j <= 5; $j++)
+                                                            <i class="fas fa-star" style="color: lightgrey"></i>
+                                                        @endfor
+                                                        <a href="{{ route('product.details', encrypt($product->id)) }}" class="rating-reviews">({{ $relatedRatingCount }} reviews)</a>
+                                                    </div>
+                                                @else
+                                                    <span class="rating-reviews">@lang('public.no_review')</span>
+                                                @endif
+                                            </div>
+                                            <div class="product-price">
+                                                @if($product->product_discount_price == null)
+                                                    <ins class="new-price">€ {{ $product->product_regular_price }}</ins>
+                                                @else
+                                                    <ins class="new-price">€ {{ $product->product_discount_price }}</ins>
+                                                    <del class="old-price">€ {{ $product->product_regular_price }}</del>
+                                                @endif
+                                            </div>
+                                        </div>
+                                        <div class="product-cat">
+                                            <a href="shop-banner-sidebar.html">Mindestbestellmenge 20 kg</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
 
                             </div>
                         </div>
