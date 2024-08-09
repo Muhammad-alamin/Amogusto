@@ -36,26 +36,6 @@
         } )( document );
     </script>
 
-{{--    <link rel="preload" href="{{asset('front/assets/vendor/fontawesome-free/webfonts/fa-regular-400.woff2')}}" as="font" type="font/woff2"--}}
-{{--          crossorigin="anonymous">--}}
-{{--    <link rel="preload" href="{{asset('front/assets/vendor/fontawesome-free/webfonts/fa-solid-900.woff2')}}" as="font" type="font/woff2"--}}
-{{--          crossorigin="anonymous">--}}
-{{--    <link rel="preload" href="{{asset('front/assets/vendor/fontawesome-free/webfonts/fa-brands-400.woff2')}}" as="font" type="font/woff2"--}}
-{{--          crossorigin="anonymous">--}}
-{{--    <link rel="preload" href="{{asset('front/assets/fonts/wolmart87d5.woff?png09e')}}" as="font" type="font/woff" crossorigin="anonymous">--}}
-
-{{--    <!-- Vendor CSS -->--}}
-{{--    <link rel="stylesheet" type="text/css" href="{{asset('front/assets/vendor/fontawesome-free/css/all.min.css')}}">--}}
-{{--    <link rel="stylesheet" href="{{asset('front/assets/vendor/swiper/swiper-bundle.min.css')}}">--}}
-{{--    <link rel="stylesheet" type="text/css" href="{{asset('front/assets/vendor/animate/animate.min.css')}}">--}}
-
-{{--    <!-- Plugin CSS -->--}}
-{{--    <link rel="stylesheet" type="text/css" href="{{asset('front/assets/vendor/magnific-popup/magnific-popup.min.css')}}">--}}
-{{--    <link rel="stylesheet" type="text/css" href="{{asset('front/assets/vendor/photoswipe/photoswipe.min.css')}}">--}}
-{{--    <link rel="stylesheet" type="text/css" href="{{asset('front/assets/vendor/photoswipe/default-skin/default-skin.min.css')}}">--}}
-
-{{--    <!-- Default CSS -->--}}
-{{--    <link rel="stylesheet" type="text/css" href="{{asset('front/assets/css/style.min.css')}}">--}}
     <!-- include summernote css/js -->
     <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="{{asset('assets/css/custom.css')}}">

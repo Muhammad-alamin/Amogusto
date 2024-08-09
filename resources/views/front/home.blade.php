@@ -135,7 +135,7 @@
                     </div>
                     <div class="swiper-slide icon-box icon-box-side text-dark icon-box-money">
                         <span class="icon-box-icon icon-money">
-                            <i class="w-icon-money"></i>
+                            <i class=" w-icon-wallet2"></i>
                         </span>
                         <div class="icon-box-content">
                             <h4 class="icon-box-title">@lang('public.money_back')</h4>
