@@ -105,7 +105,7 @@ return [
     'secure_payment' => 'Preisgarantie',
     'secure_payment_details' => 'Wir garantieren Preisgarantie',
     'money_back_guarantee' => 'Preisgarantie',
-    'money_back_guarantee_details' => 'Jede Rückgabe innerhalb von 30 Tagen',
+    'money_back_guarantee_details' => 'Preisgarantie bei Nachweis eines günstigeren Lieferanten',
     'top_offers' => 'Top-Angebote',
     'reviews' => 'Bewertungen',
     'no_review' => 'Preise nach anmeldung sichtbar',

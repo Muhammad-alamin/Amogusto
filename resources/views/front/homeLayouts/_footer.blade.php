@@ -53,9 +53,7 @@
                         <h3 class="widget-title">@lang('public.help_support')</h3>
                         <ul class="widget-body">
                             <li><a href="javascript:void(0)">@lang('public.terms_conditions')</a></li>
-                            <li><a href="javascript:void(0)">@lang('public.product_returns')</a></li>
                             <li><a href="javascript:void(0)">@lang('public.order_history')</a></li>
-                            <li><a href="javascript:void(0)">@lang('public.shipping')</a></li>
                         </ul>
                     </div>
                 </div>
