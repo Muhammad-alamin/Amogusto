@@ -347,4 +347,13 @@ return [
 'addresses' => 'Adresses',
 'address_checkout_description' => 'Les adresses suivantes seront utilisées par défaut sur la page de paiement.',
 'edit_billing_address' => 'Modifier votre adresse de facturation',
+'home' => 'Accueil',
+    'shop' => 'Boutique',
+    'account' => 'Compte',
+    'cart' => 'Panier',
+    'top' => 'Haut',
+    'search' => 'Recherche',
+    'main_menu' => 'Menu Principal',
+    'categories' => 'Catégories',
+    'roasters' => 'Torréfacteurs',
 ];

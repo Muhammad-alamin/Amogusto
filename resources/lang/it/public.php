@@ -346,4 +346,13 @@ return [
 'addresses' => 'Indirizzi',
 'address_checkout_description' => 'I seguenti indirizzi saranno utilizzati nella pagina di checkout per impostazione predefinita.',
 'edit_billing_address' => 'Modifica il tuo indirizzo di fatturazione',
+'home' => 'Home',
+    'shop' => 'Negozio',
+    'account' => 'Account',
+    'cart' => 'Carrello',
+    'top' => 'In cima',
+    'search' => 'Cerca',
+    'main_menu' => 'Menu Principale',
+    'categories' => 'Categorie',
+    'roasters' => 'Torrefattori',
 ];

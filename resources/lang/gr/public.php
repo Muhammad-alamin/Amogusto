@@ -448,4 +448,13 @@ return [
     'state' => 'Bundesland',
     'zip_code' => 'Postleitzahl',
     'edit_billing_address' => 'Ihre Rechnungsadresse bearbeiten',
+    'home' => 'Startseite',
+    'shop' => 'Geschäft',
+    'account' => 'Konto',
+    'cart' => 'Warenkorb',
+    'top' => 'Oben',
+    'search' => 'Suche',
+    'main_menu' => 'Hauptmenü',
+    'categories' => 'Kategorien',
+    'roasters' => 'Röster',
 ];

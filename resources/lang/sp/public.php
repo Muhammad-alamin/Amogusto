@@ -286,4 +286,13 @@ return [
 'payment_method_cod' => 'Pago en efectivo',
 'payment_method_online' => 'Pago en línea',
 'back_to_list' => 'Volver a la lista',
+'home' => 'Inicio',
+    'shop' => 'Tienda',
+    'account' => 'Cuenta',
+    'cart' => 'Carrito',
+    'top' => 'Arriba',
+    'search' => 'Buscar',
+    'main_menu' => 'Menú Principal',
+    'categories' => 'Categorías',
+    'roasters' => 'Tostadores',
 ];

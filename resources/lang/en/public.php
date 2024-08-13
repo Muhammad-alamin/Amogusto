@@ -448,5 +448,13 @@ return [
     'state' => 'State',
     'zip_code' => 'Zip Code',
     'edit_billing_address' => 'Edit your billing address',
-
+'home' => 'Home',
+    'shop' => 'Shop',
+    'account' => 'Account',
+    'cart' => 'Cart',
+    'top' => 'Top',
+    'search' => 'Search',
+    'main_menu' => 'Main Menu',
+    'categories' => 'Categories',
+    'roasters' => 'Roasters',
 ];
