@@ -135,7 +135,7 @@
                         <i class="w-icon-cart"title="Cart">
                             <span class="cart-count">0</span>
                         </i>
-                        <span class="cart-label">Cart</span>
+                        <span class="cart-label">@lang('public.cart')</span>
                     </a>
                     <div class="dropdown-box">
                         <div class="cart-header" id="cartBox">
