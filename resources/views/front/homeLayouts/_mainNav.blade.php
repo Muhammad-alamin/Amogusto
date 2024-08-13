@@ -138,9 +138,9 @@
                         <span class="cart-label">@lang('public.cart')</span>
                     </a>
                     <div class="dropdown-box">
-                        <div class="cart-header" id="cartBox">
-                            <span>Shopping Cart</span>
-                            <a href="#" class="btn-close">Close<i class="w-icon-long-arrow-right"></i></a>
+                    <div class="cart-header" id="cartBox">
+                            <span>@lang('public.shopping_cart')</span>
+                            <a href="#" class="btn-close">@lang('public.close')<i class="w-icon-long-arrow-right"></i></a>
                         </div>
 
                         <div class="itemCart align-center cart-empty">
