@@ -375,7 +375,7 @@
                                         </div>
                                         @endif
                                     </div>
-                                    <div class="row cols-md-3">
+                                    <!-- <div class="row cols-md-3">
                                         <div class="mb-3">
                                             <h5 class="sub-title font-weight-bold"><span class="mr-3">1.</span>@lang('public.free_shipping_return')</h5>
                                             <p class="detail pl-5">@lang('public.free_shipping_return_desc')</p>
@@ -388,7 +388,7 @@
                                             <h5 class="sub-title font-weight-bold"><span>3.</span>@lang('public.special_financing')</h5>
                                             <p class="detail pl-5">@lang('public.special_financing_desc')</p>
                                         </div>
-                                    </div>
+                                    </div> -->
                                 </div>
                                 <div class="tab-pane" id="product-tab-reviews">
                                     <div class="row mb-4">
