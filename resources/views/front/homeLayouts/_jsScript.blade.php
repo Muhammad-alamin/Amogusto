@@ -7,40 +7,40 @@
 <script src="{{asset('front/assets/js/TimeCircles.js')}}"></script>
 <script src="https://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
 <script>
-    function loadMoreProduct(page) {
-        $.ajax({
-            type: "get",
-            url: "?page=" + page,
-            beforeSend: function (response) {
-                $('#ajax-load-more-product').show();
-                // $('#ajax-load-more-product').hide();
+    // function loadMoreProduct(page) {
+    //     $.ajax({
+    //         type: "get",
+    //         url: "?page=" + page,
+    //         beforeSend: function (response) {
+    //             $('#ajax-load-more-product').show();
+    //             // $('#ajax-load-more-product').hide();
 
-            }
-        })
+    //         }
+    //     })
 
-        .done(function (data) {
-            if (data.products == ""){
-                $('#ajax-load-more-product').html('<h4 style="margin-top: 20px;color: red ">No More Product Found</h4>');
-                return;
-            }
+    //     .done(function (data) {
+    //         if (data.products == ""){
+    //             $('#ajax-load-more-product').html('<h4 style="margin-top: 20px;color: red ">No More Product Found</h4>');
+    //             return;
+    //         }
 
-            $('#ajax-load-more-product').hide();
+    //         $('#ajax-load-more-product').hide();
 
-            $('#load-products').append(data.products);
-        })
+    //         $('#load-products').append(data.products);
+    //     })
 
-            .fail(function () {
-                alert('Something Went Wrong')
-            })
+    //         .fail(function () {
+    //             alert('Something Went Wrong')
+    //         })
 
-    }
-    var page = 1;
-    $(window).scroll(function () {
-        if($(window).scrollTop() + 100 + $(window).height() >= $(document).height()){
-            page ++ ;
-            loadMoreProduct(page);
-        }
-    });
+    // }
+    // var page = 1;
+    // $(window).scroll(function () {
+    //     if($(window).scrollTop() + 100 + $(window).height() >= $(document).height()){
+    //         page ++ ;
+    //         loadMoreProduct(page);
+    //     }
+    // });
 
     // $("#popular_products").click(function () {
     //
