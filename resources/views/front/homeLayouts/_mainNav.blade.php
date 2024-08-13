@@ -3,7 +3,7 @@
     /* Add this to your CSS file */
 @media (max-width: 768px) {
     .logo img {
-        width: 80px; /* Adjust the width as needed */
+        width: 120px; /* Adjust the width as needed */
         height: auto; /* Maintains the aspect ratio */
     }
 }
