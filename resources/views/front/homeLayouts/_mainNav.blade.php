@@ -71,8 +71,6 @@
                         </a>
                     </div>
                 </div>
-                <a href="javascript:void(0)" class="d-lg-show">@lang('public.blog')</a>
-                <a href="javascript:void(0)" class="d-lg-show">@lang('public.contact_us')</a>
                 @if (Route::has('login'))
                     @auth()
                         <a href="{{route('customer.dashboard',\Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id))}}" class="d-lg-show">@lang('public.my_account')</a>
