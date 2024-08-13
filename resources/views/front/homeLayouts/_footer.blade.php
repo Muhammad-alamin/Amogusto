@@ -26,7 +26,7 @@
         </div>
     </div>
     <div class="container">
-        <div class="footer-top">
+    <div class="footer-top">
             <div class="row">
                 <div class="col-lg-4 col-sm-6">
                     <div class="widget widget-about">
@@ -38,7 +38,6 @@
                             <p class="widget-about-title" style="margin-bottom: 0px!important;">Gustav-Mahler Promenade 5</p>
                             <p class="widget-about-title" style="margin-bottom: 0px!important;">AT 5020 Salzburg</p>
                             <br>
-
                             <div class="social-icons social-icons-colored">
                                 <a href="javascript:void(0)" class="social-icon social-facebook w-icon-facebook"></a>
                                 <a href="javascript:void(0)" class="social-icon social-twitter w-icon-twitter"></a>
@@ -53,10 +52,10 @@
                     <div class="widget">
                         <h3 class="widget-title">@lang('public.help_support')</h3>
                         <ul class="widget-body">
-                            <li><a href="{{ route('termsCondition') }}">@lang('public.terms_conditions')</a></li>
-                            <li><a href="{{ route('returns') }}">@lang('public.product_returns')</a></li>
-                            <li><a href="{{ route('customer.orders') }}">@lang('public.order_history')</a></li>
-                            <li><a href="{{ route('shipping') }}">@lang('public.shipping')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.terms_conditions')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.product_returns')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.order_history')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.shipping')</a></li>
                         </ul>
                     </div>
                 </div>
@@ -64,10 +63,10 @@
                     <div class="widget">
                         <h3 class="widget-title">@lang('public.customer_service')</h3>
                         <ul class="widget-body">
-                            <li><a href="{{ route('customer.orders') }}">@lang('public.my_account')</a></li>
-                            <li><a href="{{ route('faq') }}">@lang('public.faq')</a></li>
-                            <li><a href="{{ route('helpcenter') }}">@lang('public.help_center')</a></li>
-                            <li><a href="{{ route('trackOrder') }}">@lang('public.track_order')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.my_account')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.faq')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.help_center')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.track_order')</a></li>
                         </ul>
                     </div>
                 </div>
@@ -75,9 +74,9 @@
                     <div class="widget">
                         <h4 class="widget-title">@lang('public.corporation')</h4>
                         <ul class="widget-body">
-                            <li><a href="{{ route('aboutus') }}">@lang('public.about_us')</a></li>
-                            <li><a href="{{ route('investorrelation') }}">@lang('public.investor_relations')</a></li>
-                            <li><a href="{{ route('privacypolicy') }}">@lang('public.privacy_policy')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.about_us')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.investor_relations')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.privacy_policy')</a></li>
                         </ul>
                     </div>
                 </div>
@@ -85,9 +84,9 @@
                     <div class="widget">
                         <h4 class="widget-title">@lang('public.why_choose_us')</h4>
                         <ul class="widget-body">
-                            <li><a href="{{ route('shoppingguide') }}">@lang('public.shopping_guide')</a></li>
-                            <li><a href="{{ route('blog') }}">@lang('public.blog')</a></li>
-                            <li><a href="{{ route('contactus') }}">@lang('public.contact_us')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.shopping_guide')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.blog')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.contact_us')</a></li>
                         </ul>
                     </div>
                 </div>

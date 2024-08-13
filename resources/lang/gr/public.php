@@ -291,7 +291,7 @@ return [
     'got_question' => 'Haben Sie eine Frage?',
     'register_now' => 'Registrieren Sie sich jetzt, um weitere Informationen zu erhalten.',
     'help_support' => 'Hilfe & Support',
-    'terms_conditions' => 'AGB',
+    'terms_conditions' => 'Allgemeine Geschäftsbedingungen',
     'product_returns' => 'Produktrücksendungen',
     'order_history' => 'Bestellhistorie',
     'shipping' => 'Versand',
