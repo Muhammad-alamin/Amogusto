@@ -119,23 +119,25 @@
                     <i class="w-icon-compare" title="compare"></i>
                     <span class="compare-label d-lg-show">@lang('public.compare')</span>
                 </a>
-                <div class="dropdown cart-dropdown cart-offcanvas mr-0 mr-lg-2" >
+                <div class="dropdown cart-dropdown cart-offcanvas mr-0 mr-lg-2">
                     <div class="cart-overlay"></div>
                     <a href="javascript:void(0)" class="cart-toggle label-down link">
-                        <i class="w-icon-cart"title="@lang('public.cart')">
+                        <i class="w-icon-cart"title="Cart">
                             <span class="cart-count">0</span>
                         </i>
-                        <span class="cart-label">@lang('public.cart')</span>
+                        <span class="cart-label">Cart</span>
                     </a>
                     <div class="dropdown-box">
                         <div class="cart-header" id="cartBox">
-                            <span>@lang('public.shopping_cart')</span>
-                            <a href="#" class="btn-close">@lang('public.close')<i class="w-icon-long-arrow-right"></i></a>
+                            <span>Shopping Cart</span>
+                            <a href="#" class="btn-close">Close<i class="w-icon-long-arrow-right"></i></a>
                         </div>
 
                         <div class="itemCart align-center cart-empty">
 {{--                                <div class="product-detail">--}}
-{{--                                    <a href="product-default.html" class="product-name">@lang('public.product_name')</a>--}}
+{{--                                    <a href="product-default.html" class="product-name">Beige knitted--}}
+{{--                                        elas<br>tic--}}
+{{--                                        runner shoes</a>--}}
 {{--                                    <div class="price-box">--}}
 {{--                                        <span class="product-quantity">1</span>--}}
 {{--                                        <span class="product-price">$25.68</span>--}}
@@ -154,13 +156,13 @@
 
 {{--                        <div class="products">--}}
 {{--                            <div class="cart-total priceCart">--}}
-{{--                                <label>@lang('public.subtotal'):</label>--}}
+{{--                                <label>Subtotal:</label>--}}
 {{--                                <span class="price gTotal">$58.67</span>--}}
 {{--                            </div>--}}
 
 {{--                            <div class="cart-action">--}}
-{{--                                <a href="" class="btn btn-dark btn-outline btn-rounded">@lang('public.view_cart')</a>--}}
-{{--                                <a href="checkout.html" class="btn btn-primary  btn-rounded">@lang('public.checkout')</a>--}}
+{{--                                <a href="" class="btn btn-dark btn-outline btn-rounded">View Cart</a>--}}
+{{--                                <a href="checkout.html" class="btn btn-primary  btn-rounded">Checkout</a>--}}
 {{--                            </div>--}}
 {{--                        </div>--}}
                     </div>
