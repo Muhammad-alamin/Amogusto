@@ -1,3 +1,14 @@
+<style>
+
+    /* Add this to your CSS file */
+@media (max-width: 768px) {
+    .logo img {
+        width: 150px; /* Adjust the width as needed */
+        height: auto; /* Maintains the aspect ratio */
+    }
+}
+
+</style>
 <!-- Start of Header -->
 <header class="header">
     <div class="header-top">
