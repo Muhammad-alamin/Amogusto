@@ -34,7 +34,7 @@
                             <a href="{{route('customer.orders')}}" class="">@lang('public.orders')</a>
                         </li>
                         <li class="link-item">
-                            <a class="" href="">@lang('public.account_details')</a>
+                            <a class="{{ route('customer.account.details') }}" href="">@lang('public.account_details')</a>
                         </li>
                         <li class="link-item">
                             <a href="{{route('customer.address')}}">@lang('public.address')</a>
