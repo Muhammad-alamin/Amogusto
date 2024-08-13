@@ -9339,7 +9339,7 @@ body .product-popup {
 }
 
 .product.text-center .ratings-container {
-  text-align: start;
+  /* text-align: start; */
 }
 .product.text-center .ratings-container,
 .product.text-center .product-action {
