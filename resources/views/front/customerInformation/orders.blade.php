@@ -85,7 +85,7 @@
                                     </td>
                                     <td class="order-action">
                                         <a href="{{route('customer.orders.details', \Illuminate\Support\Facades\Crypt::encryptString($order->id))}}"
-                                           class="btn btn-outline">@lang('public.view')</a>
+                                           class="btn btn-outline btn-default btn-block btn-sm btn-rounded">@lang('public.view')</a>
                                     </td>
                                 </tr>
                             @endforeach
