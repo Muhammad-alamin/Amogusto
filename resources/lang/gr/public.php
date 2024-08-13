@@ -457,4 +457,10 @@ return [
     'main_menu' => 'Hauptmenü',
     'categories' => 'Kategorien',
     'roasters' => 'Röster',
+    'Pending' => 'Ausstehend',
+'Processing' => 'In Bearbeitung',
+'Shipped' => 'Versandt',
+'Canceled' => 'Storniert',
+'Delivered' => 'Geliefert',
+
 ];

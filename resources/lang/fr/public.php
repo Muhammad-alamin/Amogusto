@@ -356,4 +356,10 @@ return [
     'main_menu' => 'Menu Principal',
     'categories' => 'Catégories',
     'roasters' => 'Torréfacteurs',
+    'Pending' => 'En attente',
+'Processing' => 'En cours',
+'Shipped' => 'Expédié',
+'Canceled' => 'Annulé',
+'Delivered' => 'Livré',
+
 ];

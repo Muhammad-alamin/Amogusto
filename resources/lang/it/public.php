@@ -355,4 +355,10 @@ return [
     'main_menu' => 'Menu Principale',
     'categories' => 'Categorie',
     'roasters' => 'Torrefattori',
+    'Pending' => 'In attesa',
+'Processing' => 'In lavorazione',
+'Shipped' => 'Spedito',
+'Canceled' => 'Annullato',
+'Delivered' => 'Consegnato',
+
 ];

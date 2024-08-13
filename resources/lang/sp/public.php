@@ -295,4 +295,10 @@ return [
     'main_menu' => 'Menú Principal',
     'categories' => 'Categorías',
     'roasters' => 'Tostadores',
+    'Pending' => 'Pendiente',
+'Processing' => 'En proceso',
+'Shipped' => 'Enviado',
+'Canceled' => 'Cancelado',
+'Delivered' => 'Entregado',
+
 ];

@@ -79,7 +79,17 @@
                                 <tr>
                                     <td class="order-id">{{$order->order_id}}</td>
                                     <td class="order-date">{{$order->order_date}}</td>
-                                    <td class="order-status">{{$order->status}}</td>
+                                        @if($order->status == 'Pending')
+                                        <td class="order-status">@lang('public.Pending')</td>
+                                        @elseif($order->status == 'Processing')
+                                        <td class="order-status">@lang('public.Processing')</td>
+                                        @elseif($order->status == 'Shipped')
+                                        <td class="order-status">@lang('public.Shipped')</td>
+                                        @elseif($order->status == 'Canceled')
+                                        <td class="order-status">@lang('public.Canceled')</td>
+                                        @elseif($order->status == 'Delivered')
+                                        <td class="order-status">@lang('public.Delivered')</td>
+                                        @endif
                                     <td class="order-total">
                                         <span class="order-price">{{$order->grand_total}}</span>
                                     </td>

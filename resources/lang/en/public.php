@@ -457,4 +457,10 @@ return [
     'main_menu' => 'Main Menu',
     'categories' => 'Categories',
     'roasters' => 'Roasters',
+    'Pending' => 'Pending',
+'Processing' => 'Processing',
+'Shipped' => 'Shipped',
+'Canceled' => 'Canceled',
+'Delivered' => 'Delivered',
+
 ];
