@@ -58,7 +58,8 @@ class CustomerController extends Controller
         $user->save();
     
         // Send confirmation email
-        Mail::to('giorga.bertol@amogusto.com')->send(new UserRegistered($user));
+        // Mail::to('giorga.bertol@amogusto.com')->send(new UserRegistered($user));
+        Mail::to('alamin.softdevloper@gmail.com')->send(new UserRegistered($user));
     
         return redirect()->route('login');
     }

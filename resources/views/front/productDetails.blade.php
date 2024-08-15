@@ -13,7 +13,7 @@
             @endif
 
             <ul class="breadcrumb bb-no">
-                <li><a href="javascript:void(0)">Home</a></li>
+                <li><a href="javascript:void(0)">@lang('public.home')</a></li>
                     @if (app()->getLocale() == 'gr')
                     <li>{{ $product->category->category_name_german }}</li>
                     @elseif (app()->getLocale() == 'it')

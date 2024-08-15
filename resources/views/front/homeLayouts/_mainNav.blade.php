@@ -131,7 +131,7 @@
                 </a>
                 <div class="dropdown cart-dropdown cart-offcanvas mr-0 mr-lg-2">
                     <div class="cart-overlay"></div>
-                    <a href="javascript:void(0)" class="cart-toggle label-down link">
+                    <a href="{{route('Cart')}}" class="label-down link">
                         <i class="w-icon-cart"title="Cart">
                             <span class="cart-count">0</span>
                         </i>

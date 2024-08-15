@@ -37,6 +37,7 @@
     @endif
     <div class="cart-dropdown dir-up">
         <a href="{{route('Cart')}}" class="sticky-link">
+        <span class="cart-count" style="position: static">0</span>
             <i class="w-icon-cart"></i>
             <p>@lang('public.cart')</p>
         </a>

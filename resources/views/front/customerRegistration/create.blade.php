@@ -35,27 +35,27 @@
                                 <div class="tab-pane " id="">
                                     <div class="form-group">
                                         <label>@lang('public.username')</label>
-                                        <input type="text" class="form-control" name="username" id="username" oninvalid="this.setCustomValidity('Bitte füllen Sie dieses Feld aus')" required>
+                                        <input type="text" class="form-control" name="username" id="username"  required>
                                         @error('username')<i class="text-danger" style="color: red">{{ $message }}</i>@enderror
                                     </div>
                                     <div class="form-group">
                                         <label>@lang('public.email')</label>
-                                        <input type="email" class="form-control" name="email" id="email" oninvalid="this.setCustomValidity('Bitte füllen Sie dieses Feld aus')" required>
+                                        <input type="email" class="form-control" name="email" id="email"  required>
                                         @error('email')<i class="text-danger" style="color: red">{{ $message }}</i>@enderror
                                     </div>
                                     <div class="form-group">
                                         <label>@lang('public.mobile')</label>
-                                        <input type="text" class="form-control" name="mobile" id="mobile" oninvalid="this.setCustomValidity('Bitte füllen Sie dieses Feld aus')" required>
+                                        <input type="text" class="form-control" name="mobile" id="mobile" required>
                                         @error('mobile')<i class="text-danger" style="color: red">{{ $message }}</i>@enderror
                                     </div>
                                     <div class="form-group mb-0">
                                         <label>@lang('public.password')</label>
-                                        <input type="password" class="form-control" name="password" id="password" oninvalid="this.setCustomValidity('Bitte füllen Sie dieses Feld aus')" required>
+                                        <input type="password" class="form-control" name="password" id="password"  required>
                                         @error('password')<i class="text-danger" style="color: red">{{ $message }}</i>@enderror
                                     </div>
                                     <div class="form-group mb-0">
                                         <label>@lang('public.confirm_password')</label>
-                                        <input type="password" class="form-control" name="password_confirmation" id="confirmed_password" oninvalid="this.setCustomValidity('Bitte füllen Sie dieses Feld aus')" required>
+                                        <input type="password" class="form-control" name="password_confirmation" id="confirmed_password"  required>
                                     </div>
                                     <div class="form-checkbox d-flex align-items-center justify-content-between">
                                         <input type="checkbox" class="custom-checkbox" id="remember1" name="remember1">
