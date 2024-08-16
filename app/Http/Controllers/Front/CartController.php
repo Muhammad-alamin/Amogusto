@@ -23,85 +23,93 @@ class CartController extends Controller
         Session::forget('CouponAmount');
         Session::forget('CouponCode');
         $data = $request->all();
-//        echo "<pre>";print_r($data);die;
         $session_id = Session::get('session_id');
 
-            if (empty($session_id)){
-                $session_id = Str::random(40);
-                Session::put('session_id',$session_id);
-            }
-            if(isset($data['pro_size']))
-            {
-                $request->validate([
-                    'pro_colour' => 'required',
-                    'pro_size' => 'required'
+        if (empty($session_id)){
+            $session_id = Str::random(40);
+            Session::put('session_id',$session_id);
+        }
+
+        // Enforce a minimum quantity of 20 products to add to the cart
+        $minimumQuantity = 20;
+        if ($data['quantity'] < $minimumQuantity) {
+            Toastr::error("Sie müssen mindestens $minimumQuantity Produkte in den Warenkorb legen", 'Error', ["positionClass" => "toast-top-right"]);
+            return redirect()->back();
+        }
+
+        if(isset($data['pro_size'])) {
+            $request->validate([
+                'pro_colour' => 'required',
+                'pro_size' => 'required'
+            ]);
+
+            $sizeArr = explode('-', $data['pro_size']);
+            $colourArr = explode('-', $data['pro_colour']);
+
+            $attr_pro = Attributes::where(['product_id'=>$data['pro_id'],'attributes_size' => $sizeArr[1]])->first();
+
+            $countProducts = DB::table('carts')->where([
+                'pro_id'=>$data['pro_id'],
+                'pro_colour'=>$colourArr[1],
+                'pro_price'=>$data['pro_price'],
+                'pro_size'=>$sizeArr[1],
+                'session_id'=>$session_id
+            ])->count();
+
+            $products_quantity = Product::where(['id'=>$data['pro_id']])->first();
+
+            if($countProducts > 0) {
+                Toastr::error('Produkt ist bereits im Warenkorb.', 'Error', ["positionClass" => "toast-top-right"]);
+                return redirect()->back();
+            } elseif($data['quantity'] > $attr_pro->attributes_stock) {
+                Toastr::error('Lagerbestand nicht verfügbar', 'Error', ["positionClass" => "toast-top-right"]);
+                return redirect()->back();
+            } else {
+                DB::table('carts')->insert([
+                    'pro_id' => $data['pro_id'],
+                    'pro_name' => $data['pro_name'],
+                    'brand_id' => $data['brand_id'],
+                    'category_id' => $data['category_id'],
+                    'pro_code' => $data['pro_code'],
+                    'pro_price' => $data['pro_price'],
+                    'pro_colour' => $colourArr[1],
+                    'pro_size' => $sizeArr[1],
+                    'pro_quantity' => $data['quantity'],
+                    'session_id' => $session_id
                 ]);
-
-                $sizeArr = explode('-', $data['pro_size']);
-                $colourArr = explode('-', $data['pro_colour']);
-
-                $attr_pro = Attributes::where(['product_id'=>$data['pro_id'],'attributes_size' => $sizeArr[1]])->first();
-//                echo "<pre>";print_r($attr_pro);die;
-
-                $countProducts = DB::table('carts')->where(['pro_id'=>$data['pro_id'],'pro_colour'=>$colourArr[1],'pro_price'=>$data['pro_price'],
-                    'pro_size'=>$sizeArr[1],'session_id'=>$session_id])->count();
-
-                $products_quantity = Product::where(['id'=>$data['pro_id']])->first();
-                if($countProducts>0)
-                {
-                    Toastr::error('Product already exists in cart', 'Error', ["positionClass" => "toast-top-right"]);
-                    return redirect()->back();
-                }
-                elseif($data['quantity'] > $attr_pro->attributes_stock)
-                {
-                    Toastr::error('stock not available', 'Error', ["positionClass" => "toast-top-right"]);
-                    return redirect()->back();
-                }
-                else {
-                    DB::table('carts')->insert(['pro_id' => $data['pro_id'],
-                        'pro_name' => $data['pro_name'],
-                        'brand_id' => $data['brand_id'],
-                        'category_id' => $data['category_id'],
-                        'pro_code' => $data['pro_code'],
-                        'pro_price' => $data['pro_price'],
-                        'pro_colour' => $colourArr[1],
-                        'pro_size' => $sizeArr[1],
-                        'pro_quantity' => $data['quantity'],
-                        'session_id' => $session_id]);
             }
+        } else {
+            $countProducts = DB::table('carts')->where([
+                'pro_id'=>$data['pro_id'],
+                'session_id'=>$session_id
+            ])->count();
 
+            $products_qty = Product::where(['id'=>$data['pro_id']])->first();
+
+            if($countProducts > 0) {
+                Toastr::error('Produkt ist bereits im Warenkorb.', 'Error', ["positionClass" => "toast-top-right"]);
+                return redirect()->back();
+            } elseif ($data['quantity'] > $products_qty->product_quantity) {
+                Toastr::error('Lagerbestand nicht verfügbar', 'Error', ["positionClass" => "toast-top-right"]);
+                return redirect()->back();
+            } else {
+                DB::table('carts')->insert([
+                    'pro_id' => $data['pro_id'],
+                    'pro_name' => $data['pro_name'],
+                    'brand_id' => $data['brand_id'],
+                    'category_id' => $data['category_id'],
+                    'pro_code' => $data['pro_code'],
+                    'pro_price' => $data['pro_price'],
+                    'pro_quantity' => $data['quantity'],
+                    'session_id' => $session_id
+                ]);
             }
+        }
 
-            else
-                {
-
-                    $countProducts = DB::table('carts')->where(['pro_id'=>$data['pro_id'],'session_id'=>$session_id])->count();
-
-                    $products_qty = Product::where(['id'=>$data['pro_id']])->first();
-                    if($countProducts>0){
-                        Toastr::error('Product already exists in cart', 'Error', ["positionClass" => "toast-top-right"]);
-                        return redirect()->back();
-                    }
-                    elseif ($data['quantity'] > $products_qty->product_quantity)
-                    {
-                        Toastr::error('stock not available', 'Error', ["positionClass" => "toast-top-right"]);
-                        return redirect()->back();
-                    }
-                    else {
-                        DB::table('carts')->insert(['pro_id' => $data['pro_id'],
-                            'pro_name' => $data['pro_name'],
-                            'brand_id' => $data['brand_id'],
-                            'category_id' => $data['category_id'],
-                            'pro_code' => $data['pro_code'],
-                            'pro_price' => $data['pro_price'],
-                            'pro_quantity' => $data['quantity'],
-                            'session_id' => $session_id]);
-                    }
-            }
-
-        Toastr::success('Item added to your cart', 'Success', ["positionClass" => "toast-top-right"]);
+        Toastr::success('Artikel in Ihren Warenkorb gelegt.', 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->back();
     }
+
 
     public function ajaxCart(Request $request )
     {

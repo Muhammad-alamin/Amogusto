@@ -23,7 +23,7 @@ class WishlistController extends Controller
 
     }
     public function delete($id){
-        Toastr::success('Delete item successfully', 'Success', ["positionClass" => "toast-top-right"]);
+        Toastr::success('Artikel erfolgreich gelöscht.', 'Success', ["positionClass" => "toast-top-right"]);
         Wishlist::where('id',$id)->delete();
         return redirect()->back();
     }

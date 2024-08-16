@@ -157,7 +157,7 @@
 <script>
 
     $(".userLogin").click(function () {
-        Command: toastr["warning"]("Login to add products in your Wishlist")
+        Command: toastr["warning"]("Melden Sie sich an, um Produkte zu Ihrer Wunschliste hinzuzufügen.")
 
         toastr.options = {
             "closeButton": false,
@@ -189,7 +189,7 @@
             success:function (resp) {
                 if(resp.action== 'add'){
                     $('button[data-pro_id='+product_id+']').html('<i class="w-icon-heart-full"></i>');
-                    Command: toastr["success"]("Product added wishlist")
+                    Command: toastr["success"]("Produkt zur Wunschliste hinzugefügt.")
 
                     toastr.options = {
                         "closeButton": false,
@@ -211,7 +211,7 @@
                 }else if (resp.action== 'remove'){
                     $('button[data-pro_id='+product_id+']').html('<i class="w-icon-heart"></i>');
                     $('button[data-pro_id='+product_id+']').html('<i class="w-icon-heart"></i>');
-                    Command: toastr["error"]("Product remove from wishlist")
+                    Command: toastr["error"]("Produkt von der Wunschliste entfernt.")
 
                     toastr.options = {
                         "closeButton": false,
@@ -249,7 +249,7 @@
             success:function (resp) {
                 if(resp.action== 'add') {
                     $('button[data-product_id=' + product_id + ']').html('<i class="w-icon-check-solid"></i>');
-                    Command: toastr["success"]("Product added compare list")
+                    Command: toastr["success"]("Produkt zur Vergleichsliste hinzugefügt.")
 
                     toastr.options = {
                         "closeButton": false,
@@ -301,7 +301,7 @@
             success:function (resp) {
                 if(resp.action== 'add') {
                     $('button[data-cart_pro_id=' + product_id + ']').html('');
-                    Command: toastr["success"]("Item added to your cart")
+                    Command: toastr["success"]("Artikel in Ihren Warenkorb gelegt.")
 
                     toastr.options = {
                         "closeButton": false,
@@ -323,7 +323,7 @@
 
                 }
                 else{
-                    Command: toastr["error"]("The product has already added into cart")
+                    Command: toastr["error"]("Das Produkt wurde bereits in den Warenkorb gelegt.")
 
                     toastr.options = {
                         "closeButton": false,
@@ -457,7 +457,7 @@
                 success: function (response){
                     // console.log(response.status);
                     if (response.status == 200) {
-                        Command: toastr["success"]("Thanks for subscription")
+                        Command: toastr["success"]("Danke für Ihre Anmeldung.")
 
                         toastr.options = {
                             "closeButton": false,
@@ -526,7 +526,7 @@
                     if(response == 1)
                     {
                         window.location.replace('{{route('Cart')}}');
-                        Command: toastr["success"]("Login successfully")
+                        Command: toastr["success"]("Erfolgreich eingeloggt.")
 
                         toastr.options = {
                             "closeButton": false,
@@ -548,7 +548,7 @@
                     }
                     else if(response == 3)
                     {
-                        $("#err").hide().html("Username or Password  Incorrect. Please Check").fadeIn('slow');
+                        $("#err").hide().html("Benutzername oder Passwort ist falsch oder bitte wählen Sie das Captcha aus. Bitte überprüfen Sie dies.").fadeIn('slow');
                     }
                 }
             });
@@ -584,7 +584,7 @@
                     } else {
                         $('#save_msgList').html("");
                         window.location.replace('{{route('Cart')}}');
-                        Command: toastr["success"]("Registration successfully done")
+                        Command: toastr["success"]("Registrierung erfolgreich abgeschlossen.")
 
                         toastr.options = {
                             "closeButton": false,

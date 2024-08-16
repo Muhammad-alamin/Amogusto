@@ -79,7 +79,7 @@
                             </td>
                             <td class="wishlist-action">
                                 <div class="d-lg-flex">
-                                    <a href="{{route('product.details',$eachWishlist->product->id)}}"
+                                    <a href="{{route('product.details',encrypt($eachWishlist->product->id))}}"
                                        class="btn btn-quickview btn-outline btn-default btn-rounded btn-sm mb-2 mb-lg-0">@lang('public.view_details')</a>
                                     <form action="{{route('delete.wishlist.product',$eachWishlist->id)}}" onclick="return confirm('@lang('public.confirm_delete')')" method="post" enctype="multipart/form-data">
                                         @csrf

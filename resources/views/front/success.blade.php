@@ -30,7 +30,9 @@
                 </li>
                 <li>
                     <label>@lang('public.status')</label>
-                    <strong>{{Session::get('status')}}</strong>
+                    @if( Session::get('status') == 'Processing')
+                    <strong>@lang('public.Processing')</strong>
+                    @endif
                 </li>
                 <li>
                     <label>@lang('public.date')</label>
@@ -42,7 +44,9 @@
                 </li>
                 <li>
                     <label>@lang('public.payment_method')</label>
-                    <strong>{{Session::get('payment_method')}}</strong>
+                    @if( Session::get('payment_method') == 'card')
+                    <strong>@lang('public.card')</strong>
+                    @endif
                 </li>
             </ul>
             <!-- End of Order View -->

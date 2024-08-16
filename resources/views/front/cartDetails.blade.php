@@ -61,12 +61,7 @@
                         @endif
                     </div>
                     <div class="form-note-s2 text-center pt-4">@lang('public.new_on_platform') <a href="#ex2" rel="modal:open">@lang('public.create_account')</a></div>
-                    <br>
-                    <div class="form-group mb-0">
-                        {!! NoCaptcha::renderJs() !!}
-                        {!! NoCaptcha::display() !!}
-                        @error('g-recaptcha-response')<i class="text-danger" style="color: red">{{ $message }}</i>@enderror
-                    </div>
+                    
                     <button class="btn btn-primary">@lang('public.sign_in')</button>
                 </div>
             </div>
@@ -105,12 +100,7 @@
                     <a href="{{ route('password.request') }}">@lang('public.forgot_password')</a>
                 </div>
                 <div class="form-note-s2 text-center pt-4">@lang('public.already_account') <a href="#ex1" rel="modal:open">@lang('public.sign_in')</a></div>
-                <br>
-                <div class="form-group mb-0">
-                    {!! NoCaptcha::renderJs() !!}
-                    {!! NoCaptcha::display() !!}
-                    @error('g-recaptcha-response')<i class="text-danger" style="color: red">{{ $message }}</i>@enderror
-                </div>
+                
                 <button type="submit" value="submit" class="btn btn-primary">@lang('public.sign_up')</button>
             </div>
         </form>

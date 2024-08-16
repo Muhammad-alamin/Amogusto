@@ -74,12 +74,15 @@
     });
 
 
-    $(document).on('click','.btnItemUpdate',function () {
+    $(document).on('click', '.btnItemUpdate', function () {
+        var new_qty;
 
-        if($(this).hasClass('qtyMinus')){
+        if ($(this).hasClass('qtyMinus')) {
             var quantity = $(this).prev().prev().val();
-            if(quantity <= 1){
-                Command: toastr["error"]("item quantity must be 1 or greater!")
+
+            if (quantity <= 20) {
+                $(this).prop('disabled', true);
+                Command: toastr["error"]("Die Artikelmenge muss 20 oder größer sein!");
 
                 toastr.options = {
                     "closeButton": false,
@@ -97,32 +100,33 @@
                     "hideEasing": "linear",
                     "showMethod": "fadeIn",
                     "hideMethod": "fadeOut"
-                }
+                };
                 return false;
-            }
-            else{
-                new_qty = parseInt(quantity)-1;
+            } else {
+                $(this).prop('disabled', false); // Ensure the button is enabled when quantity is above 20
+                new_qty = parseInt(quantity) - 1;
             }
         }
-        if($(this).hasClass('qtyPlus')){
+
+        if ($(this).hasClass('qtyPlus')) {
             var quantity = $(this).prev().val();
-                new_qty = parseInt(quantity)+1;
+            new_qty = parseInt(quantity) + 1;
+            $('.qtyMinus').prop('disabled', false); // Enable the minus button since quantity will be above 20
         }
+
         var cartId = $(this).data('cartid');
+
         $.ajax({
-            data:{
+            data: {
                 "cartid": cartId,
                 "qty": new_qty,
                 "_token": "{{ csrf_token() }}",
             },
-            url:'/update-cart-item-qty-ajax',
+            url: '/update-cart-item-qty-ajax',
             type: 'post',
-            success:function (resp) {
-                // alert(data);
-                // $('#appendCartItem').html(resp.item);
-                if(resp.status == false){
-
-                    Command: toastr["error"]("product stock not available")
+            success: function (resp) {
+                if (resp.status == false) {
+                    Command: toastr["error"]("Produktbestand nicht verfügbar");
 
                     toastr.options = {
                         "closeButton": false,
@@ -140,17 +144,19 @@
                         "hideEasing": "linear",
                         "showMethod": "fadeIn",
                         "hideMethod": "fadeOut"
-                    }
+                    };
                 }
+
                 $('#appendCartItem').html(resp.item);
                 loadCart();
                 navCart();
             },
-            error:function () {
+            error: function () {
                 alert("Error");
             }
-        })
+        });
     });
+
 
     $(document).on('click','.remove-item-cart',function () {
 
@@ -209,7 +215,7 @@
     {{--})--}}
 
     $(".userLogin").click(function () {
-        Command: toastr["warning"]("Login to add products in your Wishlist")
+        Command: toastr["warning"]("Melden Sie sich an, um Produkte zu Ihrer Wunschliste hinzuzufügen.")
 
         toastr.options = {
             "closeButton": false,
@@ -241,7 +247,7 @@
             success:function (resp) {
                if(resp.action== 'add'){
                     $('button[data-pro_id='+product_id+']').html('<i class="w-icon-heart-full"></i>');
-                   Command: toastr["success"]("Product added wishlist")
+                   Command: toastr["success"]("Produkt zur Wunschliste hinzugefügt.")
 
                    toastr.options = {
                        "closeButton": false,
@@ -262,7 +268,7 @@
                    }
                }else if (resp.action== 'remove'){
                    $('button[data-pro_id='+product_id+']').html('<i class="w-icon-heart"></i>');
-                   Command: toastr["error"]("Product remove from wishlist")
+                   Command: toastr["error"]("Produkt von der Wunschliste entfernt.")
 
                    toastr.options = {
                        "closeButton": false,
@@ -300,7 +306,7 @@
             success:function (resp) {
                 if(resp.action== 'add') {
                     $('button[data-product_id=' + product_id + ']').html('<i class="w-icon-check-solid"></i>');
-                    Command: toastr["success"]("Product added compare list")
+                    Command: toastr["success"]("Produkt zur Vergleichsliste hinzugefügt.")
 
                     toastr.options = {
                         "closeButton": false,
@@ -352,7 +358,7 @@
             success:function (resp) {
                 if(resp.action== 'add') {
                     $('button[data-cart_pro_id=' + product_id + ']').html('');
-                    Command: toastr["success"]("Item added to your cart")
+                    Command: toastr["success"]("Artikel in Ihren Warenkorb gelegt.")
 
                     toastr.options = {
                         "closeButton": false,
@@ -373,7 +379,7 @@
                     }
                 }
                 else{
-                        Command: toastr["error"]("The product has already added into cart")
+                        Command: toastr["error"]("Das Produkt wurde bereits in den Warenkorb gelegt.")
 
                         toastr.options = {
                             "closeButton": false,
@@ -436,42 +442,49 @@
     //     $(".grand_total").html("$" +grand_total);
     // });
 
-    //calculate shipping charges and update grand total with ajax
+    // Calculate shipping charges and update grand total with AJAX
     $(document).ready(function () {
 
-        $("body").on("click",".delivery_charge_ajax",function(){
+    // Variable to store the previously selected shipping charge
+    var previousShippingCharge = 0;
 
-            // if(!confirm("Do you really want to do this?")) {
-            //     return false;
-            // }
+    $("body").on("click", ".delivery_charge_ajax", function () {
 
-            var delicharge = $(this).data("value");
-            // var id = $(this).attr('data-id');
-            var token = $("meta[name='csrf-token']").attr("content");
+        var newShippingCharge = $(this).data("value");
+        var token = $("meta[name='csrf-token']").attr("content");
 
-            $.ajax(
-                {
-                    method: 'POST',
-                    url:'/del-charge-ajax',
-                    data: {
-                        _token: token,
-                        delivery_Charge: delicharge,
-                    },
-                    success: function (data){
-                        // console.log(data);
+        $.ajax({
+            method: 'POST',
+            url: '/del-charge-ajax',
+            data: {
+                _token: token,
+                delivery_Charge: newShippingCharge,
+            },
+            success: function (data) {
+                // Get the current grand total
+                var total_price = $(".grand_total").text().replace('€', '').trim(); // Get current total price from the displayed grand total
+                var currentGrandTotal = parseFloat(total_price);
+                
+                // Calculate the new grand total
+                var grand_total = currentGrandTotal - previousShippingCharge + newShippingCharge;
 
-                    }
-                });
+                // Update the grand total
+                $(".grand_total").html("€" + grand_total.toFixed(2));
 
-            var shipping_charge = $(this).data("value");
-            var total_price = $(this).attr("total_amount");
-            var grand_total = total_price + shipping_charge;
-            $(".grand_total").html("€" +grand_total);
-
+                // Store the new shipping charge as the previous one
+                previousShippingCharge = newShippingCharge;
+            },
+            error: function (xhr, status, error) {
+                console.error("AJAX Error: " + status + " - " + error);
+                alert("There was an error processing your request. Please try again.");
+            }
         });
 
+    });
 
     });
+
+
     //
     // function loadMoreProduct(page) {
     //     $.ajax({
@@ -540,7 +553,7 @@
                 success: function (response){
                     // console.log(response.status);
                     if (response.status == 200) {
-                        Command: toastr["success"]("Thanks for subscription")
+                        Command: toastr["success"]("Danke für Ihre Anmeldung.")
 
                         toastr.options = {
                             "closeButton": false,
@@ -563,7 +576,7 @@
                         $('button[data-cart_pro_id=' + product_id + ']').html('');
                     }
                 },error:function () {
-                    Command: toastr["error"]("The email has already been taken")
+                    Command: toastr["error"]("Die E-Mail-Adresse ist bereits vergeben.")
 
                     toastr.options = {
                         "closeButton": false,
@@ -610,7 +623,7 @@
                     // console.log(response);
                     if(response == 1)
                     {
-                        Command: toastr["success"]("Login successfully")
+                        Command: toastr["success"]("Erfolgreich eingeloggt.")
 
                         toastr.options = {
                             "closeButton": false,
@@ -633,7 +646,7 @@
                     }
                     else if(response == 3)
                     {
-                        $("#err").hide().html("Username or Password  Incorrect or please select captcha . Please Check").fadeIn('slow');
+                        $("#err").hide().html("Benutzername oder Passwort ist falsch oder bitte wählen Sie das Captcha aus. Bitte überprüfen Sie dies.").fadeIn('slow');
                     }
                 }
             });
@@ -667,7 +680,7 @@
                             $('#save_msgList').append('<div style="color: red">' + err_value + '</div>');
                         });
                     } else {
-                        Command: toastr["success"]("Registration successfully done")
+                        Command: toastr["success"]("Registrierung erfolgreich abgeschlossen.")
 
                         toastr.options = {
                             "closeButton": false,

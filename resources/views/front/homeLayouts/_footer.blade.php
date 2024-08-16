@@ -26,7 +26,7 @@
         </div>
     </div>
     <div class="container">
-    <div class="footer-top">
+        <div class="footer-top">
             <div class="row">
                 <div class="col-lg-4 col-sm-6">
                     <div class="widget widget-about">
@@ -98,10 +98,35 @@
             <div class="footer-right">
                 <span class="payment-label mr-lg-8">@lang('public.safe_payment')</span>
                 <figure class="payment">
-                    <img src="{{asset('front/assets/images/ssl-mobile.png')}}" alt="payment" width="350" height="25" />
+                    <img src="{{asset('front/assets/images/ssl-mobile.webp')}}" alt="payment" width="350" height="25" />
                 </figure>
             </div>
         </div>
     </div>
 </footer>
 <!-- End of Footer -->
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/393333263488" class="whatsapp-button" target="_blank">
+    <img src="{{asset('front/assets/images/whatsapp-icon.png')}}" alt="WhatsApp" />
+</a>
+
+<!-- Add this CSS to style the floating button -->
+<style>
+.whatsapp-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366; /* WhatsApp green color */
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    z-index: 1000;
+}
+
+.whatsapp-button img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+</style>

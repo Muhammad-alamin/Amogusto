@@ -5,7 +5,7 @@
     <main class="main">
         <!-- Start of Page Header -->
         <div class="page-header">
-            <h1 class="page-title">Order status</h1>
+            <h1 class="page-title">@lang('public.order_status')</h1>
         </div>
         <!-- End of Page Header -->
 
@@ -13,9 +13,9 @@
         <nav class="breadcrumb-nav mb-10 pb-1">
             <div class="container">
                 <ul class="breadcrumb">
-                    <li><a href="demo1.html">Home</a></li>
-                    <li><a href="#">Elements</a></li>
-                    <li>Call To Action</li>
+                    <li><a href="demo1.html">@lang('public.home')</a></li>
+                    <li><a href="#">@lang('public.elements')</a></li>
+                    <li>@lang('public.call_to_action')</li>
                 </ul>
             </div>
         </nav>
@@ -27,8 +27,18 @@
                 <section class="cta-section mb-10 pt-1">
                     <div class="banner banner-newsletter show-code-action">
                         <div class="banner-content text-center">
-                            <h5 class="banner-title">Order Status :  {{$order_num->status}}</h5>
-                            <p class="text-center text-success">Note:  please login your account and check details. Thank you</p>
+                            @if($order_num->status == 'Pending')
+                                <h5 class="banner-title">@lang('public.order_status_message', ['status' => __('public.Pending')])</h5>
+                            @elseif($order_num->status == 'Processing')
+                                <h5 class="banner-title">@lang('public.order_status_message', ['status' => __('public.Processing')])</h5>
+                            @elseif($order_num->status == 'Shipped')
+                                <h5 class="banner-title">@lang('public.order_status_message', ['status' => __('public.Shipped')])</h5>
+                            @elseif($order_num->status == 'Canceled')
+                                <h5 class="banner-title">@lang('public.order_status_message', ['status' => __('public.Canceled')])</h5>
+                            @elseif($order_num->status == 'Delivered')
+                                <h5 class="banner-title">@lang('public.order_status_message', ['status' => __('public.Delivered')])</h5>
+                            @endif
+                            <p class="text-center text-success">@lang('public.note')</p>
                         </div>
                     </div>
                 </section>

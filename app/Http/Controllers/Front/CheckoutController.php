@@ -182,7 +182,7 @@ class CheckoutController extends Controller
         
                     // Create a new Stripe Checkout Session
                     $session = \Stripe\Checkout\Session::create([
-                        'shipping_address_collection' => ['allowed_countries' => ['US', 'CA']],
+                        'shipping_address_collection' => ['allowed_countries' => ['DE', 'IT', 'FR', 'ES']],
                         'shipping_options' => [
                             [
                                 'shipping_rate_data' => [
@@ -203,7 +203,7 @@ class CheckoutController extends Controller
                                 'quantity' => 1, // Adjust the quantity if necessary
                             ],
                         ],
-        
+                        'locale' => 'de', // Set locale to German
                         'metadata' => [
                             'order_id' =>  $order->order_id,
         

@@ -151,27 +151,6 @@
                                                 <input type="hidden" value="{{ $product->category_id }}" name="category_id">
                                                 <input type="hidden" value="{{ $product->product_name }}" name="pro_name">
                                                 <input type="hidden" value="{{ $product->product_code }}" name="pro_code">
-
-                                                @php
-                                                    $attributesCount = \App\Model\Attributes::where('product_id', $product->id)->count();
-                                                @endphp
-
-                                                @if($attributesCount > 0 || $product->product_quantity < 1)
-                                                    <a href="{{ route('product.details', encrypt($product->id)) }}" class="btn-product-icon w-icon-hamburger" title="@lang('public.add_to_cart')"></a>
-                                                @else
-                                                    @php
-                                                        $countCartItem = \App\Model\Cart::where(['pro_id' => $product->id, 'session_id' => \Illuminate\Support\Facades\Session::get('session_id')])->count();
-                                                    @endphp
-                                                    <button type="button" class="btn-product-icon btn-cart {{ $countCartItem > 0 ? 'w-icon-cart' : 'w-icon-cart' }} updateCart" title="@lang('public.add_to_cart')"
-                                                            data-cart_pro_id="{{ $product->id }}"
-                                                            data-productprice="{{ $product->product_discount_price ?? $product->product_regular_price }}"
-                                                            data-category_id="{{ $product->category_id }}"
-                                                            data-brand_id="{{ $product->brand_id }}"
-                                                            data-product_name="{{ $product->product_name }}"
-                                                            data-product_code="{{ $product->product_code }}">
-                                                    </button>
-                                                @endif
-
                                                 @php
                                                     $countWishlist = \Illuminate\Support\Facades\Auth::check() ? \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id])->count() : 0;
                                                 @endphp

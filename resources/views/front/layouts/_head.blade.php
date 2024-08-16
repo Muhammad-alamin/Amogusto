@@ -2,7 +2,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 
-    <title>Amogusto Ecommerce Marketplace</title>
+    <title>Amogusto E-Commerce-Marktplatz</title>
 
     <meta name="keywords" content="Amogusto Ecommerce Marketplace" />
     <meta name="description" content="Amogusto Ecommerce Marketplace">

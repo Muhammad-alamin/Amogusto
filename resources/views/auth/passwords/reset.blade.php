@@ -3,14 +3,15 @@
 
 <head>
     <base href="../../../">
-    <meta charset="utf-8">
-    <meta name="author" content="Softnio">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="A powerful and conceptual apps base dashboard template that especially build for developers and programmers.">
-    <!-- Fav Icon  -->
-    <link rel="shortcut icon" href="./images/favicon.png">
-    <!-- Page Title  -->
-    <title>Register | DashLite Admin Template</title>
+    <title>Amogusto E-Commerce-Marktplatz</title>
+
+    <meta name="keywords" content="Amogusto Ecommerce Marketplace">
+    <meta name="description" content="Amogusto Ecommerce Marketplace">
+    <meta name="author" content="Amogusto Ecommerce Marketplace">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ asset('assets/favicon.png') }}">
     <!-- StyleSheets  -->
     <link rel="stylesheet" href="./assets/css/dashlite.css?ver=2.2.0">
     <link id="skin-default" rel="stylesheet" href="./assets/css/theme.css?ver=2.2.0">
@@ -29,9 +30,9 @@
                         <div class="card-inner card-inner-lg">
                             <div class="nk-block-head">
                                 <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Reset Password</h4>
+                                    <h4 class="nk-block-title">Passwort zurücksetzen</h4>
                                     <div class="nk-block-des">
-                                        <p>Change your password</p>
+                                        <p>Ändern Sie Ihr Passwort</p>
                                     </div>
                                 </div>
                             </div>
@@ -39,7 +40,7 @@
                                 @csrf
                                 <input type="hidden" name="token" value="{{ $token }}">
                                 <div class="form-group">
-                                    <label class="form-label" for="name">Email</label>
+                                    <label class="form-label" for="name">E-Mail</label>
                                     <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ $email ?? old('email') }}" required autocomplete="email" autofocus>
 
                                     @error('email')
@@ -49,7 +50,7 @@
                                     @enderror
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label" for="password">Password</label>
+                                    <label class="form-label" for="password">Passwort</label>
                                     <div class="form-control-wrap">
                                         <a href="#" class="form-icon form-icon-right passcode-switch" data-target="password">
                                             <em class="passcode-icon icon-show icon ni ni-eye"></em>
@@ -59,28 +60,22 @@
 
                                         @error('password')
                                         <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
+                                            <strong>{{ $message }}</strong>
+                                        </span>
                                         @enderror
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label" for="email">Confirm Password</label>
+                                    <label class="form-label" for="email">Passwort bestätigen</label>
                                     <div class="form-control-wrap">
                                         <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
                                     </div>
                                 </div>
-                                <div class="form-group mb-0">
-                                    {!! NoCaptcha::renderJs() !!}
-                                    {!! NoCaptcha::display() !!}
-                                    @error('g-recaptcha-response')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
-                                </div>
-                                <br>
                                 <div class="form-group">
-                                    <button type="submit" class="btn btn-lg btn-primary btn-block">Submit</button>
+                                    <button type="submit" class="btn btn-lg btn-primary btn-block">Absenden</button>
                                 </div>
                             </form>
-                            <div class="form-note-s2 text-center pt-4"> Already have an account? <a href="{{route('login')}}"><strong>Sign in instead</strong></a>
+                            <div class="form-note-s2 text-center pt-4"> Haben Sie bereits ein Konto? <a href="{{ route('login') }}"><strong>Stattdessen anmelden</strong></a>
                             </div>
                         </div>
                     </div>

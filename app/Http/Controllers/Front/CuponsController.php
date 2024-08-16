@@ -109,7 +109,7 @@ class CuponsController extends Controller
             // echo "<pre>";print_r($data);die;
             $couponCount = Cupon::where('coupon_code',$data['coupon_code'])->count();
             if($couponCount == 0){
-                Toastr::error('this coupon is not valid', 'Error', ["positionClass" => "toast-top-right"]);
+                Toastr::error('Dieser Coupon ist nicht gültig.', 'Error', ["positionClass" => "toast-top-right"]);
                 return redirect()->back();
             }
             else{
@@ -117,14 +117,14 @@ class CuponsController extends Controller
                 $couponDetails = Cupon::where('coupon_code',$data['coupon_code'])->first();
                 //Coupon code status
                 if($couponDetails->status==0){
-                    Toastr::error('Coupon code is not active', 'Error', ["positionClass" => "toast-top-right"]);
+                    Toastr::error('Der Gutscheincode ist nicht aktiv.', 'Error', ["positionClass" => "toast-top-right"]);
                     return redirect()->back();
                 }
                 //Check coupon expiry date
                 $expiry_date = $couponDetails->expiry_date;
                 $current_date = date('d-m-Y');
                 if($expiry_date < $current_date){
-                    Toastr::error('Coupon Code is Expired', 'Error', ["positionClass" => "toast-top-right"]);
+                    Toastr::error('Der Gutscheincode ist abgelaufen.', 'Error', ["positionClass" => "toast-top-right"]);
                     return redirect()->back();
                 }
                 //Coupon is ready for discount
@@ -152,7 +152,7 @@ class CuponsController extends Controller
                 //Add Coupon code in session
                 Session::put('CouponAmount',$couponAmount);
                 Session::put('CouponCode',$data['coupon_code']);
-                Toastr::success('Coupon Code is Successfully Applied.You are Availing Discount', 'Success', ["positionClass" => "toast-top-right"]);
+                Toastr::success('Der Gutscheincode wurde erfolgreich angewendet. Sie profitieren von einem Rabatt.', 'Success', ["positionClass" => "toast-top-right"]);
                 return redirect()->back();
             }
         }

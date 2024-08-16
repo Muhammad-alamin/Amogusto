@@ -288,7 +288,7 @@ class HomeController extends Controller
 
     public function compareProductDelete($id){
         $compareProId = decrypt($id);
-        Toastr::success('Delete item successfully', 'Success', ["positionClass" => "toast-top-right"]);
+        Toastr::success('Artikel erfolgreich gelöscht.', 'Success', ["positionClass" => "toast-top-right"]);
         Compare::where('id',$compareProId)->delete();
         return redirect()->back();
     }
@@ -823,7 +823,7 @@ class HomeController extends Controller
             return view('front.track-order.details',compact('order_num',$order_num));
         }
         else{
-            Toastr::Error('No order found', 'Error', ["positionClass" => "toast-top-right"]);
+            Toastr::Error('Keine Bestellung gefunden.', 'Error', ["positionClass" => "toast-top-right"]);
             return redirect()->back();
         }
     }

@@ -52,8 +52,8 @@
                     <div class="widget">
                         <h3 class="widget-title">@lang('public.help_support')</h3>
                         <ul class="widget-body">
-                        <li><a href="javascript:void(0)">@lang('public.terms_conditions')</a></li>
-                        <li><a href="javascript:void(0)">@lang('public.order_history')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.terms_conditions')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.order_history')</a></li>
                         </ul>
                     </div>
                 </div>
@@ -98,10 +98,35 @@
             <div class="footer-right">
                 <span class="payment-label mr-lg-8">@lang('public.safe_payment')</span>
                 <figure class="payment">
-                    <img src="{{asset('front/assets/images/ssl-mobile.png')}}" alt="payment" width="350" height="25" />
+                    <img src="{{asset('front/assets/images/ssl-mobile.webp')}}" alt="payment" width="350" height="25" style="height: auto" />
                 </figure>
             </div>
         </div>
     </div>
 </footer>
 <!-- End of Footer -->
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/393333263488" class="whatsapp-button" target="_blank">
+    <img src="{{asset('front/assets/images/whatsapp-icon.png')}}" alt="WhatsApp" />
+</a>
+
+<!-- Add this CSS to style the floating button -->
+<style>
+.whatsapp-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366; /* WhatsApp green color */
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    z-index: 1000;
+}
+
+.whatsapp-button img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+</style>

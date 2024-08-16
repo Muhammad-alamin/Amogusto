@@ -36,7 +36,7 @@
                                 </form>
                                 <div class="product text-center">
                                     <figure class="product-media">
-                                        <a href="{{route('product.details',$eachCompareProduct->product->id)}}">
+                                        <a href="{{route('product.details',  encrypt($eachCompareProduct->product->id))}}">
                                             <img src="{{asset('images/products/'.$eachCompareProduct->product->product_thumbnail_image)}}" alt="Product" width="228"
                                                  height="257" style="height: 300px;"/>
                                         </a>
@@ -48,22 +48,7 @@
                                             <input type="hidden" value="{{$eachCompareProduct->product->product_code}}" name="pro_code">
                                             <input type="hidden" id="price" value="{{$eachCompareProduct->product->product_regular_price}}" name="pro_price">
                                             <?php $attributes = \App\Model\Attributes::where('product_id',$eachCompareProduct->product->id)->count(); ?>
-                                            @if($attributes > 0 )
-                                                <a href="{{route('product.details',$eachCompareProduct->product->id)}}" class="btn-product-icon w-icon-hamburger " title="@lang('public.add_to_cart')">
-                                                </a>
-                                            @elseif($eachCompareProduct->product->product_quantity < 1)
-                                                <a href="{{route('product.details',$eachCompareProduct->product->id)}}" class="btn-product-icon w-icon-hamburger " title="@lang('public.add_to_cart')">
-                                                </a>
-                                            @else
-                                                <button type="button" class="btn-product-icon btn-cart w-icon-cart updateCart" title="@lang('public.add_to_cart')"
-                                                        data-cart_pro_id="{{$eachCompareProduct->product->id}}"
-                                                        @if($eachCompareProduct->product->product_discount_price) data-productprice="{{$eachCompareProduct->product->product_discount_price}}" @else data-productprice="{{$eachCompareProduct->product->product_regular_price}}" @endif
-                                                        data-category_id="{{$eachCompareProduct->product->category_id}}"
-                                                        data-brand_id="{{$eachCompareProduct->product->brand_id}}"
-                                                        data-product_name="{{$eachCompareProduct->product->product_name}}"
-                                                        data-product_code="{{$eachCompareProduct->product->product_code}}">
-                                                </button>
-                                            @endif
+                                            
                                             @php($countWishlist = 0 )
                                             @if(\Illuminate\Support\Facades\Auth::check())
                                                 @php($countWishlist = \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $eachCompareProduct->product->id ])->count())
@@ -75,7 +60,7 @@
                                             @endif
                                         </div>
                                     <div class="product-details">
-                                        <h3 class="product-name"><a href="product-default.html">{{$eachCompareProduct->product->product_name}}</a></h3>
+                                        <h3 class="product-name"><a href="javascript:void(0)">{{$eachCompareProduct->product->product_name}}</a></h3>
                                     </div>
                                 </div>
                             </div>
