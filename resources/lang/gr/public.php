@@ -482,5 +482,12 @@ return [
 'url_misspelling' => 'Möglicherweise gibt es einen Tippfehler in der eingegebenen URL, oder die von Ihnen gesuchte Seite existiert möglicherweise nicht mehr',
 'go_back_home' => 'Zurück zur Startseite',
 'card' => 'Karte',
+'dashboard_greeting' => 'Hallo, Willkommen in Ihrem Konto.',
+    'recent_orders' => 'Ihre letzten Bestellungen ansehen',
+    'dashboard_manage' => 'verwalten Sie Ihre',
+    'shipping_billing_addresses' => 'Versand- und Rechnungsadressen',
+    'and' => 'und',
+    'edit_password_account_details' => 'bearbeiten Sie Ihr Passwort und Ihre Kontodetails',
+    'not_used' => 'Nicht verwendet',
 
 ];

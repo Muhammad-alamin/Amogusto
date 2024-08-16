@@ -28,13 +28,13 @@
                 <div class="tab tab-vertical ">
                     <ul class="nav nav-tabs mb-6">
                         <li class="link-item">
-                            <a href="{{ route('customer.dashboard', encrypt(auth()->user()->id)) }}" class="">@lang('public.dashboard')</a>
+                            <a href="{{ route('customer.dashboard', encrypt(auth()->user()->id)) }}">@lang('public.dashboard')</a>
                         </li>
                         <li class="link-item">
-                            <a href="{{ route('customer.orders') }}" class="">@lang('public.orders')</a>
+                            <a href="{{ route('customer.orders') }}">@lang('public.orders')</a>
                         </li>
                         <li class="link-item">
-                            <a class="" href="">@lang('public.account_details')</a>
+                            <a href="{{ route('customer.edit', encrypt(auth()->user()->id)) }}">@lang('public.account_details')</a>
                         </li>
                         <li class="link-item">
                             <a href="{{ route('customer.address') }}">@lang('public.address')</a>
@@ -43,12 +43,10 @@
                             <a href="{{ route('wishlist') }}">@lang('public.wishlist')</a>
                         </li>
                         <li class="link-item">
-                            <a class="" href="{{ route('logout') }}"
-                               onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
+                            <a href="{{ route('logout') }}"
+                               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                 <em class="icon ni ni-signout"></em><span>@lang('public.logout')</span>
                             </a>
-
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                 @csrf
                             </form>

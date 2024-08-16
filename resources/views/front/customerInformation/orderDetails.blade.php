@@ -34,7 +34,7 @@
                             <a href="{{ route('customer.orders') }}">@lang('public.orders')</a>
                         </li>
                         <li class="link-item">
-                            <a href="">@lang('public.account_details')</a>
+                            <a href="{{ route('customer.edit', encrypt(auth()->user()->id)) }}">@lang('public.account_details')</a>
                         </li>
                         <li class="link-item">
                             <a href="{{ route('customer.address') }}">@lang('public.address')</a>
@@ -43,7 +43,8 @@
                             <a href="{{ route('wishlist') }}">@lang('public.wishlist')</a>
                         </li>
                         <li class="link-item">
-                            <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                            <a href="{{ route('logout') }}"
+                               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                 <em class="icon ni ni-signout"></em><span>@lang('public.logout')</span>
                             </a>
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
@@ -194,11 +195,17 @@
                                     </tr>
                                     <tr>
                                         <th>@lang('public.coupon_code'):</th>
-                                        <td>{{ $orders->coupon_code }}</td>
+                                        @if($orders->coupon_code == 'Not Used')
+                                        <td>@lang('public.not_used')</td>
+                                        @else
+                                        <td>{{$orders->coupon_code}}</td>
+                                        @endif
                                     </tr>
                                     <tr>
                                         <th>@lang('public.payment_method'):</th>
-                                        <td>@lang('public.payment_method_' . $orders->payment_method)</td>
+                                        @if($orders->payment_method == 'card')
+                                        <td>@lang('public.card')</td>
+                                        @endif
                                     </tr>
                                     <tr class="total">
                                         <th class="border-no">@lang('public.total'):</th>

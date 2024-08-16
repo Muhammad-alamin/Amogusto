@@ -482,5 +482,11 @@ return [
     'something_went_wrong' => 'Something Went Wrong Here',
     'url_misspelling' => 'There may be a misspelling in the URL entered, or the page you are looking for may no longer exist',
     'go_back_home' => 'Go Back Home',
+    'dashboard_greeting' => 'Hello, Welcome to your account.',
+    'recent_orders' => 'View your recent orders',
+    'dashboard_manage' => 'manage your',
+    'shipping_billing_addresses' => 'shipping and billing addresses',
+    'and' => 'and',
+    'edit_password_account_details' => 'edit your password and account details',
 
 ];

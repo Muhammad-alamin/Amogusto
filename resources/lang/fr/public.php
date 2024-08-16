@@ -382,5 +382,12 @@ return [
     'url_misspelling' => 'Il peut y avoir une erreur dans l\'URL saisie, ou la page que vous recherchez n\'existe plus',
     'go_back_home' => 'Retour à l\'accueil',
     'card' => 'Carte',
+    'dashboard_greeting' => 'Bonjour, Bienvenue dans votre compte.',
+    'recent_orders' => 'Voir vos commandes récentes',
+    'dashboard_manage' => 'gérer votre',
+    'shipping_billing_addresses' => 'adresses de livraison et de facturation',
+    'and' => 'et',
+    'edit_password_account_details' => 'modifiez votre mot de passe et les détails de votre compte',
+    'not_used' => 'Non utilisé',
 
 ];

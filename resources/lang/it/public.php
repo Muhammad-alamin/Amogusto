@@ -380,5 +380,12 @@ return [
 'url_misspelling' => 'Potrebbe esserci un errore di battitura nell\'URL inserito, oppure la pagina che stai cercando potrebbe non esistere più',
 'go_back_home' => 'Torna alla Home',
 'card' => 'Carta',
+'dashboard_greeting' => 'Ciao, Benvenuto nel tuo account.',
+'recent_orders' => 'Visualizza i tuoi ordini recenti',
+'dashboard_manage' => 'gestisci il tuo',
+'shipping_billing_addresses' => 'indirizzi di spedizione e fatturazione',
+'and' => 'e',
+'edit_password_account_details' => 'modifica la tua password e i dettagli dell\'account',
+'not_used' => 'Non usato',
 
 ];

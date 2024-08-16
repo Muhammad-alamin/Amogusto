@@ -320,5 +320,12 @@ return [
     'url_misspelling' => 'Puede haber un error tipográfico en la URL ingresada, o la página que busca puede que ya no exista',
     'go_back_home' => 'Volver a Inicio',
     'card' => 'Tarjeta',
+    'dashboard_greeting' => 'Hola, Bienvenido a tu cuenta.',
+    'recent_orders' => 'Ver tus pedidos recientes',
+    'dashboard_manage' => 'gestiona tu',
+    'shipping_billing_addresses' => 'direcciones de envío y facturación',
+    'and' => 'y',
+    'edit_password_account_details' => 'edita tu contraseña y los detalles de la cuenta',
+    'not_used' => 'No utilizado',
 
 ];

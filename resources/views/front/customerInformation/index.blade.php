@@ -34,7 +34,7 @@
                             <a href="{{route('customer.orders')}}" >@lang('public.orders')</a>
                         </li>
                         <li class="link-item">
-                           <a class="" href="{{route('customer.edit',encrypt($userId->id))}}">@lang('public.account_details')</a>
+                           <a class="" href="{{route('customer.edit',encrypt(auth()->user()->id))}}">@lang('public.account_details')</a>
                         </li>
                         <li class="link-item">
                             <a href="{{route('customer.address')}}">@lang('public.address')</a>
@@ -77,7 +77,7 @@
                                 @lang('public.dashboard_greeting') <a href="{{route('customer.orders')}}"
                                                                                  class="text-primary link-to-tab">@lang('public.recent_orders')</a>,
                                 @lang('public.dashboard_manage') <a href="{{route('customer.address')}}" class="text-primary link-to-tab">@lang('public.shipping_billing_addresses')</a>, @lang('public.and')
-                                <a href="{{route('customer.edit',encrypt($userId->id))}}" class="text-primary link-to-tab">@lang('public.edit_password_account_details')</a>.
+                                <a href="{{route('customer.edit',encrypt(auth()->user()->id))}}" class="text-primary link-to-tab">@lang('public.edit_password_account_details')</a>.
                             </p>
 
                             <div class="row">
@@ -94,7 +94,7 @@
                                     </a>
                                 </div>
                                 <div class="col-lg-4 col-md-6 col-sm-4 col-xs-6 mb-4">
-                                    <a href="{{route('customer.edit',encrypt($userId->id))}}" class="link-to-tab">
+                                    <a href="{{route('customer.edit',encrypt(auth()->user()->id))}}" class="link-to-tab">
                                         <div class="icon-box text-center">
                                                 <span class="icon-box-icon icon-account">
                                                     <i class="w-icon-user"></i>
