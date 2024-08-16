@@ -128,17 +128,17 @@ class CustomerController extends Controller
                     return redirect()->route('login');
                 }
                 else{
-                    Toastr::error('New password and confirm password does not match', 'error', ["positionClass" => "toast-top-right"]);
+                    Toastr::error('Neues Passwort und Bestätigungspasswort stimmen nicht überein.', 'error', ["positionClass" => "toast-top-right"]);
                     return redirect()->back();
                 }
 
             }
             else{
-                Toastr::error('Old password not match', 'error', ["positionClass" => "toast-top-right"]);
+                Toastr::error('Altes Passwort stimmt nicht überein.', 'error', ["positionClass" => "toast-top-right"]);
                 return redirect()->back();
             }
             $data->save();
-            Toastr::success('Information updated successfully', 'Success', ["positionClass" => "toast-top-right"]);
+            Toastr::success('Informationen erfolgreich aktualisiert', 'Success', ["positionClass" => "toast-top-right"]);
             return redirect()->back();
         }
     }
