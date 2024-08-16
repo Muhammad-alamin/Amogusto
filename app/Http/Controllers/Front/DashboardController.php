@@ -64,7 +64,7 @@ class DashboardController extends Controller
    }
 
    public function edit($id){
-       $user_id = Crypt::decryptString($id);
+       $user_id = decrypt($id);
        $data ['users'] = User::find($user_id);
        return view('front.customerInformation.editAddress',$data);
    }
@@ -76,7 +76,7 @@ class DashboardController extends Controller
        }
        else
        {
-           $user_id = Crypt::decryptString($id);
+           $user_id = decrypt($id);
 
            $cusAdd = User::find($user_id);
 
