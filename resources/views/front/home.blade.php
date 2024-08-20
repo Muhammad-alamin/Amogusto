@@ -131,7 +131,7 @@
                             <!--<h4 class="icon-box-title">@lang('public.secure_payment')</h4>-->
                             <!--<p class="text-default">@lang('public.ensure_secure_payment')</p>-->
                             <h4 class="icon-box-title">Sichere Zahlung</h4>
-                            <p class="text-default"></p>
+                            <p class="text-default">Preise nach Anmeldung sichtbar</p>
                         </div>
                     </div>
                     <div class="swiper-slide icon-box icon-box-side text-dark icon-box-money">
