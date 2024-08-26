@@ -62,7 +62,7 @@
                                         <a href="{{route('front.shop')}}" class="btn btn-dark btn-outline btn-rounded btn-icon-right slide-animate" data-animation-options="{
                                             'name': 'fadeInUpShorter', 'duration': '1s'
                                         }">
-                                            JETZT EINKAUFEN<i class="w-icon-long-arrow-right"></i>
+                                        JETZT SPAREN<i class="w-icon-long-arrow-right"></i>
                                         </a>
                                     </div>
 
@@ -131,7 +131,7 @@
                             <!--<h4 class="icon-box-title">@lang('public.secure_payment')</h4>-->
                             <!--<p class="text-default">@lang('public.ensure_secure_payment')</p>-->
                             <h4 class="icon-box-title">Sichere Zahlung</h4>
-                            <p class="text-default">Preise nach Anmeldung sichtbar</p>
+                            <p class="text-default">Garantierter Käuferschutz durch Paypal</p>
                         </div>
                     </div>
                     <div class="swiper-slide icon-box icon-box-side text-dark icon-box-money">
