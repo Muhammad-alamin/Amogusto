@@ -52,7 +52,7 @@
                     <div class="widget">
                         <h3 class="widget-title">@lang('public.help_support')</h3>
                         <ul class="widget-body">
-                            <li><a href="javascript:void(0)">@lang('public.terms_conditions')</a></li>
+                            <li><a href="{{ route('termsCondition') }}">@lang('public.terms_conditions')</a></li>
                             <li><a href="{{ route('customer.orders') }}">@lang('public.order_history')</a></li>
                         </ul>
                     </div>
@@ -73,7 +73,7 @@
                         <h4 class="widget-title">@lang('public.corporation')</h4>
                         <ul class="widget-body">
                             <li><a href="{{ route('aboutus') }}">@lang('public.about_us')</a></li>
-                            <li><a href="javascript:void(0)">@lang('public.privacy_policy')</a></li>
+                            <li><a href="{{ route('privacypolicy') }}">@lang('public.privacy_policy')</a></li>
                         </ul>
                     </div>
                 </div>

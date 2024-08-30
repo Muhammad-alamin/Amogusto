@@ -5,8 +5,8 @@
         <!-- Start of Page Header -->
         <div class="page-header">
             <div class="container">
-                <h1 class="page-title mb-0">Help & Support</h1>
-                <h4 class="page-subtitle">Terms & Condition</h4>
+                <h1 class="page-title mb-0">Hilfe und Support</h1>
+                <h4 class="page-subtitle">@lang('public.terms_conditions')</h4>
             </div>
         </div>
         <!-- End of Page Header -->
@@ -15,9 +15,9 @@
         <nav class="breadcrumb-nav">
             <div class="container">
                 <ul class="breadcrumb">
-                    <li><a href="{{  route('Home') }}">Home</a></li>
-                    <li>Help & Support</li>
-                    <li>Terms & Condition</li>
+                    <li><a href="{{  route('Home') }}">@lang('public.home')</a></li>
+                    <li>Hilfe und Support</li>
+                    <li>@lang('public.terms_conditions')</li>
                 </ul>
             </div>
         </nav>
@@ -27,430 +27,317 @@
         <div class="page-content pt-2">
             <div class="container">
                 <div class="tab tab-vertical row gutter-lg">
-                    <ul class="nav nav-tabs mb-6" role="tablist">
+                <ul class="nav nav-tabs mb-6" role="tablist">
                         <li class="link-item">
-                            <a href="{{ route('termsCondition') }}" class=" active">Terms & Condition</a>
+                            <a href="javascript:void(0)" class="active">@lang('public.terms_conditions')</a>
                         </li>
                         <li class="link-item">
-                            <a href="{{ route('returns')}}" class="">Returns</a>
+                            <a href="javascript:void(0)" class="">@lang('public.returns')</a>
                         </li>
                         <li class="link-item">
-                            <a href="{{ route('shipping')}}" class="">Shipping</a>
+                            <a href="javascript:void(0)" class="">@lang('public.shipping')</a>
                         </li>
-                        {{-- <li class="link-item">
-                            <a href="javascript:void(0)" class="">Paymnet Method</a>
-                        </li>
-                        <li class="link-item">
-                            <a href="{{ route('sell') }}" class="">How to Sell</a>
-                        </li>
-                        <li class="link-item">
-                            <a href="{{ route('aboutUs') }}" class="">About Us</a>
-                        </li> --}}
                     </ul>
 
                     <div class="tab-content mb-6">
                         <div class="tab-pane active in" id="account-dashboard">
-                            <p class="mb-4">Welcome to eFlipp, a platform for buying and selling second-hand textbooks and other items. By accessing and using our website, you agree to comply with the following terms and conditions:
-
-                            </p>
-                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
-                                1. Use of Website : </span>
-                                <span style="font-size: 1.4rem;">You may use the website to browse,
-                                 purchase, and sell second-hand textbooks
-                                  in accordance with our policies and procedures.
-                                   You may not use the website for any other purposes,
-                                    including but not limited to spamming, soliciting,
-                                     or engaging in any illegal activity.</span>
-                        </div>
-
-                        <div class="tab-pane active in" id="account-dashboard">
-
-                                     <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
-                                        2. User Accounts :
-                                    </span>
-                                        <span style="font-size: 1.4rem;">To use some features of the website, you may be required to create a user account.
-                                             You are responsible for maintaining the confidentiality of your account information,
-                                              and you agree to notify us immediately of any unauthorized use of your account.
-                                        </span>
-                        </div>
-
-                        <div class="tab-pane active in" id="account-dashboard">
+                            <h2>AGB | Prokauf Handels GmbH</h2>
+                            <p class="mb-4">Willkommen bei eFlipp, einer Plattform zum Kauf und Verkauf von gebrauchten Lehrbüchern und anderen Artikeln. Durch den Zugriff auf unsere Website und deren Nutzung erklären Sie sich mit den folgenden Allgemeinen Geschäftsbedingungen einverstanden:</p>
 
                             <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
-                               3.
-                           </span>
-                           <span style="font-size: 1.4rem;">By selling textbooks on eFlipp, you agree to comply with the following terms and conditions:</span>
-
-
-                        <ul class="list-style-none list-type-check">
-                            <li style="font-size: 1.4rem;"> <span class="font-weight-bold" style="font-size: 1.4rem;">Eligibility to Sell: </span> To sell textbooks on eFlipp, you must be at least 18 years of age and have the legal right to sell the textbooks. You must also comply with all applicable laws and regulations related to the sale of second-hand goods.</li>
+                                § 1 Geltungsbereich
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                (1) Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Geschäftsbeziehungen zwischen uns und unseren Kunden, die im Folgenden auch als „Käufer“ bezeichnet werden.
+                            </span>
                             <br>
-                            <li style="font-size: 1.4rem;"> <span class="font-weight-bold" style="font-size: 1.4rem;">Listing Textbooks: </span> When listing textbooks for sale on eFlipp, you must provide accurate and complete information about the textbook, including its condition, edition, and ISBN. You are responsible for ensuring that the textbook is in the condition described in the listing.</li>
-                            <br>
-                            <li style="font-size: 1.4rem;"> <span class="font-weight-bold" style="font-size: 1.4rem;">Pricing: </span> You are responsible for setting the price for the textbooks you list for sale on eFlipp. You agree to price your textbooks competitively and to update your prices as necessary to remain competitive.</li>
-                            <br>
-                            <li style="font-size: 1.4rem;"> <span class="font-weight-bold" style="font-size: 1.4rem;">Sales and Fulfillment: </span> When a customer purchases a textbook from you on eFlipp, you are responsible for fulfilling the order in a timely and professional manner. You agree to ship the textbook within 4-7 business days of receiving the order, and to provide tracking information to the customer. Late shipping will be feed at R12. Pargo will be used for deliveries. </li>
-                            <br>
-                            <li style="font-size: 1.4rem;"> <span class="font-weight-bold" style="font-size: 1.4rem;">Returns and Refunds: </span> You are responsible for handling returns and refunds in accordance with eFlipp's Returns Policy. You agree to accept returns and issue refunds for eligible textbooks, and to communicate with customers in a professional and timely manner regarding returns and refunds.</li>
-                            <br>
-                            <li style="font-size: 1.4rem;"> <span class="font-weight-bold" style="font-size: 1.4rem;">Prohibited Items: </span> You may not list or sell any textbooks that are prohibited by law, including but not limited to counterfeit textbooks, stolen textbooks, or textbooks that infringe on intellectual property rights. You are responsible for ensuring that the textbooks you list for sale on eFlipp do not violate any laws or regulations.</li>
-                            <br>
-                            <li style="font-size: 1.4rem;"> <span class="font-weight-bold" style="font-size: 1.4rem;">Intellectual Property: </span> You may not use any copyrighted material, including but not limited to images or text, in your listings or communications with customers without the proper permissions or licenses.</li>
-                            <br>
-                            <li style="font-size: 1.4rem;"> <span class="font-weight-bold" style="font-size: 1.4rem;">Termination of Seller: </span> Account We reserve the right to terminate your seller account on eFlipp at any time for any reason, including but not limited to violation of these terms and conditions or our policies and procedures.</li>
-                        </ul>
-
-                        </div>
-
-                        <div class="tab-pane active in" id="account-dashboard">
+                            <span style="font-size: 1.4rem;">
+                                (2) Unsere AGB finden ausschließlich Anwendung. Abweichende, entgegenstehende oder ergänzende AGB des Käufers werden nur dann und insoweit Vertragsbestandteil, als wir ihrer Geltung ausdrücklich zugestimmt haben. Dieses Zustimmungserfordernis gilt unabhängig von unserem Wissen über die AGB des Käufers.
+                            </span>
+                            <br><br>
 
                             <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
-                               4. Purchasing Textbooks  :
-                           </span>
-                               <span style="font-size: 1.4rem;">When purchasing textbooks on our website, you agree to pay the listed price, plus any applicable taxes and shipping fees. You are responsible for verifying the condition and description of the textbooks before making a purchase.
-                               </span>
-                        </div>
-
-                        <div class="tab-pane active in" id="account-dashboard">
-
-                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
-                               5. Intellectual Property :
-                           </span>
-                               <span style="font-size: 1.4rem;">The content on our website, including but not limited to text, images, and logos, is the property of eFlipp and is protected by intellectual property laws. You may not use or reproduce any content from our website without our prior written consent.
-                               </span>
-                        </div>
-
-                        <div class="tab-pane active in" id="account-dashboard">
-
-                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
-                               6. Disclaimer of Warranties  :
-                           </span>
-                               <span style="font-size: 1.4rem;">We make no warranties or representations about the accuracy, completeness, or suitability of the information on our website. We are not responsible for any errors or omissions in the content on our website, and we do not guarantee the quality or condition of any textbooks or other items sold on our platform.
-                               </span>
-                        </div>
-
-                        <div class="tab-pane active in" id="account-dashboard">
+                                § 2 Vertragspartner
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                Der Kaufvertrag kommt zustande mit:
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                Prokauf Handels GmbH<br>
+                                Gustav Mahler Promenade 5<br>
+                                5020 Salzburg<br>
+                                Österreich<br>
+                                Vertreten durch die Geschäftsführung<br>
+                                Eingetragen im Handelsregister des zuständigen Gerichts in Salzburg.<br>
+                                (im Folgenden auch: „Anbieter“).
+                            </span>
+                            <br><br>
 
                             <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
-                                7.	Limitation of Liability :
-                           </span>
-                               <span style="font-size: 1.4rem;">We are not liable for any damages arising from your use of our website, including but not limited to direct, indirect, incidental, or consequential damages. Our liability is limited to the maximum extent permitted by law.
-                               </span>
-                        </div>
-
-                        <div class="tab-pane active in" id="account-dashboard">
+                                § 3 Vertragsschluss; Registrierung und Gastzugang
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                (1) Sofern nicht anders angegeben, können Sie alle Waren in unserem Online-Shop unter www.amogusto.com bestellen. Alle Angebote in unserem Online-Shop sind unverbindlich und stellen kein rechtliches Angebot dar. Durch das Hinzufügen der ausgewählten Waren in den Warenkorb und das Anklicken des Kästchens „AGB akzeptieren“ sowie durch das Klicken des Buttons „zahlungspflichtig bestellen“ unterbreiten Sie ein verbindliches Angebot zum Abschluss eines Kaufvertrages über die ausgewählten Waren. Vor dem Absenden können Sie jederzeit Waren im Warenkorb ändern.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (2) Nach Eingang der Bestellung erhalten Sie von uns eine automatisch generierte Übersicht Ihrer Bestellung. Dies stellt eine unverbindliche Bestellbestätigung dar. Wir informieren Sie, dass Ihre Bestellung bei uns eingegangen ist. Der rechtsverbindliche Vertrag kommt erst mit unserer Annahme zustande, was entweder durch unsere Auftragsbestätigung oder durch die Auslieferung der Produkte an Sie erfolgt.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (3) Für die Durchführung Ihrer Bestellung muss zunächst ein Benutzerkonto mit Gewerbenachweis auf unserer Webseite erstellt werden. Dazu müssen Sie Ihre E-Mail-Adresse angeben und ein Passwort wählen.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (4) Sie sind allein verantwortlich für die Richtigkeit und Aktualität Ihrer angegebenen Daten.
+                            </span>
+                            <br><br>
 
                             <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
-                                8.	Modification of Terms and Condition  :
-                           </span>
-                               <span style="font-size: 1.4rem;">We may modify these terms and conditions at any time, and your continued use of our website constitutes your acceptance of the modified terms.
-                               </span>
-                        </div>
-
-                        <div class="tab-pane active in" id="account-dashboard">
+                                § 4 Persönliche Angaben in der Bestellung oder im Web-Shop
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                Mit der Absendung der Bestellung oder Ihrer Registrierung im Web-Shop versichern Sie, dass alle von Ihnen gemachten Angaben, insbesondere Name, Anschrift und E-Mail-Adresse, der Wahrheit entsprechen. Bei Änderungen kontaktieren Sie uns bitte umgehend unter der E-Mail-Adresse: gioriga.bertol@amogusto.com oder über unser Kontaktformular.
+                            </span>
+                            <br><br>
 
                             <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
-                                9.	Governing Law  :
-                           </span>
-                               <span style="font-size: 1.4rem;">These terms and conditions are governed by and construed in accordance with the laws of the GCIS and any disputes arising from your use of our website will be resolved by the GCIS.
-                               </span>
-                        </div>
+                                § 5 Bezahlung
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                Folgende Zahlungsmethoden stehen Ihnen zur Verfügung:
+                            </span>
+                            <ul class="list-style-none list-type-check">
+                                <li style="font-size: 1.4rem;">
+                                    <span class="font-weight-bold" style="font-size: 1.4rem;">PayPal: </span>
+                                    Sie bezahlen den Rechnungsbetrag über den Online-Zahlungsdienstleister PayPal. Hierfür müssen Sie entweder registriert sein oder sich registrieren.
+                                </li>
+                                <br>
+                                <li style="font-size: 1.4rem;">
+                                    <span class="font-weight-bold" style="font-size: 1.4rem;">Vorkasse: </span>
+                                    Bei Auswahl der Vorkasse nennen wir Ihnen in der Auftragsbestätigung unsere Bankverbindung, auf die Sie den Betrag überweisen.
+                                </li>
+                                <br>
+                                <li style="font-size: 1.4rem;">
+                                    <span class="font-weight-bold" style="font-size: 1.4rem;">Kreditkarte: </span>
+                                    Sie übermitteln uns bei der Bestellung Ihre Kreditkartendaten. Nach der Legitimation fordern wir Ihr Kreditkartenunternehmen zur Einleitung der Zahlung auf.
+                                </li>
+                                <br>
+                                <li style="font-size: 1.4rem;">
+                                    <span class="font-weight-bold" style="font-size: 1.4rem;">BillPay Lastschrift: </span>
+                                    Nach erfolgreicher Prüfung erteilen Sie BillPay ein SEPA-Lastschriftmandat.
+                                </li>
+                                <br>
+                                <li style="font-size: 1.4rem;">
+                                    <span class="font-weight-bold" style="font-size: 1.4rem;">Sofort: </span>
+                                    Sie werden auf die Webseite von Sofort GmbH weitergeleitet und müssen sich legitimieren.
+                                </li>
+                                <br>
+                                <li style="font-size: 1.4rem;">
+                                    <span class="font-weight-bold" style="font-size: 1.4rem;">Giropay: </span>
+                                    Sie werden auf die Webseite Ihrer Bank weitergeleitet und müssen sich legitimieren.
+                                </li>
+                                <br>
+                                <li style="font-size: 1.4rem;">
+                                    <span class="font-weight-bold" style="font-size: 1.4rem;">Amazon Pay: </span>
+                                    Im Bestellprozess werden Sie auf die Webseite von Amazon weitergeleitet, um dort zu bezahlen.
+                                </li>
+                                <br>
+                                <li style="font-size: 1.4rem;">
+                                    <span class="font-weight-bold" style="font-size: 1.4rem;">Klarna: </span>
+                                    Wir bieten verschiedene Zahlungsmöglichkeiten über Klarna an, einschließlich Rechnung und Ratenkauf.
+                                </li>
+                                <br>
+                                <li style="font-size: 1.4rem;">
+                                    <span class="font-weight-bold" style="font-size: 1.4rem;">Kauf auf Rechnung über BillPay: </span>
+                                    Nach erfolgreicher Prüfung können Sie die Rechnung direkt an BillPay zahlen.
+                                </li>
+                            </ul>
+                            <br><br>
 
-                        <div class="tab-pane active in" id="account-dashboard">
-                               <span style="font-size: 1.4rem;">By using eFlipp, you acknowledge that you have read and understood these terms and conditions, and you agree to comply with them. If you do not agree with these terms and conditions, please do not use our website.
-                               </span>
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 6 Preise und Versandkosten
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                (1) Die angegebenen Preise sind Gesamtpreise und enthalten die gesetzliche Mehrwertsteuer sowie alle weiteren Preisbestandteile in der Endabrechnung.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (2) Zusätzlich berechnen wir die in der Artikelbeschreibung ausdrücklich angegebenen Versandkosten.
+                            </span>
+                            <br><br>
+
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 7 Einlösen von Gutscheinen
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                (1) Gutscheine können im Web-Shop unter www.amogusto.com durch Eingabe des darauf angegebenen Codes eingelöst werden.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (2) Gutscheine können auf das gesamte Sortiment angewendet werden, jedoch nicht in Kombination mit Rabattcodes oder anderen Gutscheinen.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (3) Gutscheine sind nur vor Abschluss des Bestellvorgangs einlösbar. Eine nachträgliche Einlösung ist nicht möglich.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (4) Gutscheine sind drei Jahre ab Ausstellungsdatum gültig.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (5) Gutscheine können auch auf Waren angewendet werden, deren Wert über dem Gutscheinwert liegt.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (6) Das Guthaben eines Gutscheins wird nicht in Bargeld ausgezahlt.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (7) Bei Ausübung des Widerrufsrechts wird das Wertguthaben nach Rückgabe der Ware nicht erstattet.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (8) Das aktuelle Guthaben eines Gutscheins kann über unsere E-Mail-Adresse service@prokauf.de angefragt werden.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (9) Der Gutschein ist übertragbar, wir können an den jeweiligen Inhaber leisten.
+                            </span>
+                            <br><br>
+
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 8 Lieferung
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                Die Ware wird spätestens am dritten Werktag nach Zahlungseingang an die vom Käufer angegebene Lieferadresse versendet.
+                            </span>
+                            <br><br>
+
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 9 Abschluss eines Abonnement-Vertrags, Laufzeit und Kündigung
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                (1) Für bestimmte Waren kann ein Abonnement-Vertrag geschlossen werden. Dieser kommt zustande, wenn Sie die Option „Im Abo bestellen“ auswählen und ein Lieferintervall festlegen.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (2) Der Vertrag wird auf unbestimmte Zeit geschlossen.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (3) Sie können den Vertrag jederzeit ohne Kündigungsfrist beenden, indem Sie den Anweisungen auf der Webseite folgen.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (4) Wir können den Vertrag ebenfalls mit einer angemessenen Frist kündigen.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (5) Mit Wirksamwerden der Kündigung endet der Vertrag.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (6) Verkäufe, die vor Eingang der Kündigung vorbereitet wurden, bleiben von der Kündigung unberührt.
+                            </span>
+                            <br><br>
+
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 10 Eigentumsvorbehalt
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                Die bestellte Ware bleibt bis zur vollständigen Zahlung in unserem Eigentum.
+                            </span>
+                            <br><br>
+
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 11 Gewährleistung
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                Es gelten die gesetzlichen Gewährleistungsbestimmungen.
+                            </span>
+                            <br><br>
+
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 12 Haftung
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                (1) Für Schäden, die durch vorsätzliches oder grob fahrlässiges Verhalten unsererseits oder unserer Erfüllungsgehilfen verursacht wurden, haften wir unbeschränkt.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (2) In anderen Fällen haften wir nur bei Verletzung wesentlicher Vertragspflichten bis zur Höhe des vorhersehbaren Schadens.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (3) Die Haftungsausschlüsse gelten auch für unsere gesetzlichen Vertreter.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (4) Diese Haftungsbeschränkungen gelten nicht bei Arglist oder Schäden an Leben, Körper oder Gesundheit.
+                            </span>
+                            <br><br>
+
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 13 Transportbeschädigungen
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                Bitte reklamieren Sie offensichtliche Transportschäden sofort beim Paketdienst und kontaktieren Sie uns umgehend.
+                            </span>
+                            <br><br>
+
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 14 Vertragstextspeicherung
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                Wir speichern den Vertragstext und senden Ihnen diesen nach Vertragsschluss per E-Mail zu.
+                            </span>
+                            <br><br>
+
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 15 Vertragssprache
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                Die für den Vertragsschluss zur Verfügung stehende Sprache ist Deutsch.
+                            </span>
+                            <br><br>
+
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 16 Änderungsvorbehalt
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                (1) Wir behalten uns vor, diese AGB jederzeit zu ändern.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (2) Änderungen werden Ihnen mindestens zwei Monate vor Inkrafttreten mitgeteilt.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (3) Bei Ablehnung der Änderungen können beide Parteien den Vertrag außerordentlich kündigen.
+                            </span>
+                            <br><br>
+
+                            <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
+                                § 17 Schlussbestimmungen
+                            </span>
+                            <span style="font-size: 1.4rem;">
+                                (1) Es gilt das Recht der Republik Österreich mit Ausnahme des UN-Kaufrechts.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (2) Für Streitigkeiten ist der Sitz des Anbieters zuständig, sofern der Käufer Kaufmann ist.
+                            </span>
+                            <br>
+                            <span style="font-size: 1.4rem;">
+                                (3) Der Vertrag bleibt auch bei rechtlicher Unwirksamkeit einzelner Punkte in Kraft.
+                            </span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- End of PageContent -->
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <section class="title-section mb-5 " style="margin-bottom: 2.3rem;">
-            <div class="tab tab-with-title tab-nav-center tab-nav-underline tab-line-grow">
-                <ul class="nav nav-tabs" role="tablist">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#tab-31">Getting Started</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#tab-32">Price & Fees</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#tab-33">Listings</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#tab-34">Orders</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#tab-35">Returns</a>
-                    </li>
-                </ul>
-            </div>
-            <div class="tab-content" style="margin-right: 20px;">
-                <div class="tab-pane active" id="tab-31">
-                    <section class="mb-10 without-bg-section pb-1">
-                        <div class="accordion accordion-boxed accordion-gutter-md accordion-plus show-code-action">
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-1" class="expand">Why Choose Us?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-1" style="display: none;">
-                                    <p class="mb-0">➢ eFlipp is a user-friendly platform that doesn’t require a lot of admin work to start selling on.
-                                        <p>
-                                            ➢ It is built for all the youth entrepreneurs and people who are seeking to sell their second-hand
-                                        goods.
-                                        </p>
-                                        <p>
-                                            ➢ Our goal is to make room on your shelfs by taking care all the goods you don’t need. And to
-                                        provide a marketplace for this generation.
-                                        </p>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-2" class="expand">Who can sell on eflipp?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-2">
-                                    <p class="mb-0">➢ Students and anyone bellow 30 who is willing to sell their product or goods.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">How can I get started?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ eYou can register today for your selling account, by clicking become a seller and follow the
-                                        procedures which takes less than 2 minutes
-                                        <p>
-                                            ➢ Once approved you can start listing your products which will be reviewed in 24 hours and just
-                                            like that your product will be made available to all potential buyers
-                                        </p>
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">Who decides the price of the products?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ As a seller, you control the price of your products, you control the selling price of your products
-                                        and discount price
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">Will I get charged for selling products on Eflipp.com?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ No. Eflipp does not charge anything for listing any of your products online. There are no hidden
-                                        selling costs. You will only pay a small commission depending on the category of your product.
-
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">Who takes care of the delivery of my product?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ Pargo will be available as well as Person to person delivery. Easily drop of our product to your
-                                        nearest pargo pick up point.
-
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">How and when will I get paid?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ You will be paid after you request a withdrawal from your sale. Withdrawals are made available
-                                        after order has been fulfilled.
-
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">How many listings are required to start selling?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ There’s no limitation to the number of products you want to sell.
-
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-
-                <div class="tab-pane" id="tab-32">
-                    <section class="mb-10 without-bg-section pb-1">
-                        <div class="accordion accordion-boxed accordion-gutter-md accordion-plus show-code-action">
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">Who decides the price of the products?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ As a seller, you control the price of your products, you control the selling price of your products
-                                        and discount price
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">Who takes care of the delivery of my product?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ Pargo will be available as well as Person to person delivery. Easily drop of our product to your
-                                        nearest pargo pick up point.
-
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">How many listings are required to start selling?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ There’s no limitation to the number of products you want to sell.
-
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-
-                <div class="tab-pane" id="tab-33">
-                    <section class="mb-10 without-bg-section pb-1">
-                        <div class="accordion accordion-boxed accordion-gutter-md accordion-plus show-code-action">
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-2" class="expand">Who can sell on eflipp?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-2">
-                                    <p class="mb-0">➢ Students and anyone bellow 30 who is willing to sell their product or goods.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">How can I get started?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ eYou can register today for your selling account, by clicking become a seller and follow the
-                                        procedures which takes less than 2 minutes
-                                        <p>
-                                            ➢ Once approved you can start listing your products which will be reviewed in 24 hours and just
-                                            like that your product will be made available to all potential buyers
-                                        </p>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">Will I get charged for selling products on Eflipp.com?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ No. Eflipp does not charge anything for listing any of your products online. There are no hidden
-                                        selling costs. You will only pay a small commission depending on the category of your product.
-
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">How many listings are required to start selling?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ There’s no limitation to the number of products you want to sell.
-
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-
-                <div class="tab-pane" id="tab-34">
-                    <section class="mb-10 without-bg-section pb-1">
-                        <div class="accordion accordion-boxed accordion-gutter-md accordion-plus show-code-action">
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">Will I get charged for selling products on Eflipp.com?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ No. Eflipp does not charge anything for listing any of your products online. There are no hidden
-                                        selling costs. You will only pay a small commission depending on the category of your product.
-
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">Who takes care of the delivery of my product?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ Pargo will be available as well as Person to person delivery. Easily drop of our product to your
-                                        nearest pargo pick up point.
-
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">How and when will I get paid?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ You will be paid after you request a withdrawal from your sale. Withdrawals are made available
-                                        after order has been fulfilled.
-
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-
-                <div class="tab-pane" id="tab-35">
-                    <section class="mb-10 without-bg-section pb-1">
-                        <div class="accordion accordion-boxed accordion-gutter-md accordion-plus show-code-action">
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">Will I get charged for selling products on Eflipp.com?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ No. Eflipp does not charge anything for listing any of your products online. There are no hidden
-                                        selling costs. You will only pay a small commission depending on the category of your product.
-
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <a href="#collapse2-3" class="expand">Who takes care of the delivery of my product?</a>
-                                </div>
-                                <div class="card-body collapsed" id="collapse2-3">
-                                    <p class="mb-0">➢ Pargo will be available as well as Person to person delivery. Easily drop of our product to your
-                                        nearest pargo pick up point.
-
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>
-        </section>
-    </main>
-    <!-- End of Main -->
-@endsection
+    </div>
+</section>
