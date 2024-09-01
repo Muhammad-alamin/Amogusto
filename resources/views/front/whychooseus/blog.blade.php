@@ -42,7 +42,7 @@
                     <div class="tab-content mb-6">
                         <div class="tab-pane active in" id="account-dashboard">
                             <!-- New Blog Content -->
-                            <p class="mb-4"><strong># Der perfekte Kaffee für Ihr Geschäft: Warum Qualität entscheidend ist</strong></p>
+                            <p class="mb-4"><strong> Der perfekte Kaffee für Ihr Geschäft: Warum Qualität entscheidend ist</strong></p>
 
                             <p class="mb-4"><strong>Kaffee als Erfolgsfaktor</strong></p>
                             <p class="mb-4">Kaffee ist mehr als nur ein Getränk – er ist ein Erlebnis. Für Café, Restaurant, Bar, Hotel und Supermarkt, wo der Genuss im Mittelpunkt steht, ist die Wahl des richtigen Kaffees entscheidend. In diesem Blogbeitrag erfahren Sie, warum die Qualität des Kaffees für Ihre Kundenzufriedenheit und Ihren Geschäftserfolg unverzichtbar ist und wie wir Sie als vertrauenswürdiger Partner im Kaffeevertrieb unterstützen können.</p>

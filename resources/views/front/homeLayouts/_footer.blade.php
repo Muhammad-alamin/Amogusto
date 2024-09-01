@@ -62,8 +62,8 @@
                         <h3 class="widget-title">@lang('public.customer_service')</h3>
                         <ul class="widget-body">
                             <li><a href="{{ route('customer.orders') }}">@lang('public.my_account')</a></li>
-                            <li><a href="javascript:void(0)">@lang('public.faq')</a></li>
-                            <li><a href="javascript:void(0)">@lang('public.help_center')</a></li>
+                            <!-- <li><a href="javascript:void(0)">@lang('public.faq')</a></li>
+                            <li><a href="javascript:void(0)">@lang('public.help_center')</a></li> -->
                             <li><a href="{{ route('trackOrder') }}">@lang('public.track_order')</a></li>
                         </ul>
                     </div>
@@ -81,9 +81,9 @@
                     <div class="widget">
                         <h4 class="widget-title">@lang('public.why_choose_us')</h4>
                         <ul class="widget-body">
-                            <li><a href="javascript:void(0)">@lang('public.shopping_guide')</a></li>
+                            <li><a href="javascript:void(0)">Impressum</a></li>
                             <li><a href="{{ route('blog') }}">@lang('public.blog')</a></li>
-                            <li><a href="javascript:void(0)">@lang('public.contact_us')</a></li>
+                            <li><a href="{{ route('contactus') }}">@lang('public.contact_us')</a></li>
                         </ul>
                     </div>
                 </div>

@@ -41,7 +41,7 @@
 
                     <div class="tab-content mb-6">
                         <div class="tab-pane active in" id="account-dashboard">
-                            <p class="mb-4">### Warum Sie uns wählen sollten: Eine Geschichte über Leidenschaft und Qualität</p>
+                            <p class="mb-4">Warum Sie uns wählen sollten: Eine Geschichte über Leidenschaft und Qualität</p>
                             <p class="mb-4">Die Geschichte unserer Firma beginnt nicht in einem großen Büro oder in einem Konferenzraum voller Vorschläge, sondern in einem kleinen Auto, das leise über die serpentinenreichen Straßen zwischen Deutschland und Italien rollt. Unser Gründer, eine Person mit unerschütterlicher Leidenschaft für gute Qualität und echten Geschmack, machte auf seinen Reisen regelmäßig Halt an einer unscheinbaren Tankstelle direkt nach der italienischen Grenze. </p>
                             <p class="mb-4">Es ist ein vertrauter Anblick: Er steigt aus, streicht sich die Jacke glatt und geht, in der Erwartung, sich mit einer Tasse Kaffee zu belohnen, die kurzweiligen Minuten der Reise zu überbrücken. Doch was ihn dort erwartet, ist mehr als nur ein flüchtiger Kaffee – es ist ein kleinen Stück Italien. </p>
                             <p class="mb-4">Jedes Mal, wenn er diesen ersten Schluck nimmt, wird er von einem reichen, vollmundigen Aroma empfangen, das ihn sofort an die malerischen Gassen von Florenz und die geschäftigen Plätze Roms erinnert. Der Kaffee, frisch gebrüht und mit viel Liebe zubereitet, schmeckt so gut, dass jede Tasse wie ein kleines Meisterwerk wirkt - eine ganz besondere Geste, die dem hektischen Alltag einen Hauch von italienischer Gelassenheit verleiht.</p>

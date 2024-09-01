@@ -42,7 +42,6 @@
                     <div class="tab-content mb-6">
                         <div class="tab-pane active in" id="account-dashboard">
                             <h2>AGB | Prokauf Handels GmbH</h2>
-                            <p class="mb-4">Willkommen bei eFlipp, einer Plattform zum Kauf und Verkauf von gebrauchten Lehrbüchern und anderen Artikeln. Durch den Zugriff auf unsere Website und deren Nutzung erklären Sie sich mit den folgenden Allgemeinen Geschäftsbedingungen einverstanden:</p>
 
                             <span class="mr-3 font-weight-bold text-default section-desc mx-auto" style="font-size: 1.4rem;">
                                 § 1 Geltungsbereich
