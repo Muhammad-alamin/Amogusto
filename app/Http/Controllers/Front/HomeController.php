@@ -950,10 +950,31 @@ class HomeController extends Controller
     {
         return view('front.whychooseus.blog');
     }
-    public function contactus()
-    {
-        return view('front.whychooseus.contactus');
+    public function contactus(Request $request)
+{
+    if ($request->isMethod('post')) {
+        $request->validate([
+            'username' => 'required|string|max:255',
+            'email_1' => 'required|email|max:255',
+            'message' => 'required|string|max:1000',
+        ]);
+
+        // Save the form data to the database
+        \DB::table('contact_us')->insert([
+            'customer_name' => $request->input('username'),
+            'customer_email' => $request->input('email_1'),
+            'description' => $request->input('message'),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        // Redirect back with a success message
+        return redirect()->route('contactus')->with('success', 'Ihre Nachricht wurde erfolgreich gesendet.');
     }
+
+    return view('front.whychooseus.contactus');
+}
+
 
 }
 

@@ -48,23 +48,40 @@
                         </li> --}}
                     </ul>
 
-                    <div class="tab-content mb-6">
+                            <div class="tab-content mb-6">
                                 <h4 class="title mb-3">Schicken Sie Uns Eine Nachricht</h4>
-                                <form class="form contact-us-form" action="#" method="post">
-                                    <div class="form-group">
-                                        <label for="username">Ihr Name</label>
-                                        <input type="text" id="username" name="username" class="form-control">
+                                <br>
+                                <!-- Display success or error messages -->
+                                @if(session('success'))
+                                <div class="alert alert-success">{{ session('success') }}</div>
+                                @endif
+
+                                @if($errors->any())
+                                    <div class="alert alert-danger">
+                                        <ul>
+                                            @foreach($errors->all() as $error)
+                                                <li>{{ $error }}</li>
+                                            @endforeach
+                                        </ul>
                                     </div>
-                                    <div class="form-group">
-                                        <label for="email_1">Ihre E-Mail</label>
-                                        <input type="email" id="email_1" name="email_1" class="form-control">
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="message">Ihre Nachricht</label>
-                                        <textarea id="message" name="message" cols="30" rows="5" class="form-control"></textarea>
-                                    </div>
-                                    <button type="submit" class="btn btn-dark btn-rounded">Jetzt Senden</button>
-                                </form>
+                                @endif
+                                <br>
+                                <form class="form contact-us-form" action="{{ route('contactus') }}" method="post">
+                                @csrf
+                                <div class="form-group">
+                                    <label for="username">Ihr Name</label>
+                                    <input type="text" id="username" name="username" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email_1">Ihre E-Mail</label>
+                                    <input type="email" id="email_1" name="email_1" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Ihre Nachricht</label>
+                                    <textarea id="message" name="message" cols="30" rows="5" class="form-control" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-dark btn-rounded">Jetzt Senden</button>
+                            </form>
                     </div>
                 </div>
             </div>

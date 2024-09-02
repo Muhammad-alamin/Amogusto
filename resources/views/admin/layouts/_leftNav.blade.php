@@ -266,6 +266,12 @@
                             </li>
                         </ul><!-- .nk-menu-sub -->
                     </li><!-- .nk-menu-item -->
+                    <li class="nk-menu-item">
+                        <a href="{{route('admin.customerMessage')}}" class="nk-menu-link @if(request()->routeIs('admin.customerMessage'))  active @endif">
+                            <span class="nk-menu-icon"><em class="icon ni ni-setting"></em></span>
+                            <span class="nk-menu-text">Customer Message</span>
+                        </a>
+                    </li><!-- .nk-menu-item -->
 
                     <li class="nk-menu-item">
                         <a href="{{route('backups.index')}}" class="nk-menu-link @if(request()->routeIs('backups.index'))  active @endif">

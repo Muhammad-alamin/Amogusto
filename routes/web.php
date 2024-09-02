@@ -41,6 +41,14 @@ Route::resource('registration','RegistrationController');
 //admin route
 Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
 
+
+    //customer Message
+    Route::get('admin/customer-message','Admin\CustomerMessageController@index')->name('admin.customerMessage');
+    Route::get('admin/send-message/customer/{id}','Admin\CustomerMessageController@show')->name('admin.sendMessage.customer');
+    Route::get('admin/message/details/{id}', 'Admin\CustomerMessageController@details')->name('admin.customerMessage.details');
+//    Route::get('customer/delete/{id}','Admin\CustomerMessageController@delete')->name('delete.customer.message');
+    Route::post( 'admin/customer-send-email','Admin\CustomerMessageController@sendEmail')->name('admin.customer.send.message');
+    
     //backup Controller
     Route::resource('backups','Admin\BackupController');
     Route::get('backups/download/{file_name}','Admin\BackupController@download')->name('backups.download');
@@ -422,7 +430,7 @@ Route::get('privacy-policy','Front\HomeController@privacypolicy')->name('privacy
 //WHY CHOOSE US
 Route::get('shopping-guide','Front\HomeController@shoppingguide')->name('shoppingguide');
 Route::get('blog','Front\HomeController@blog')->name('blog');
-Route::get('contact-us','Front\HomeController@contactus')->name('contactus');
+Route::match(['get', 'post'], 'contact-us', 'Front\HomeController@contactus')->name('contactus');
 
 
 //Localaization
