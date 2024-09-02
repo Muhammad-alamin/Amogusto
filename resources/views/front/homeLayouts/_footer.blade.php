@@ -72,6 +72,7 @@
                     <div class="widget">
                         <h4 class="widget-title">@lang('public.corporation')</h4>
                         <ul class="widget-body">
+                            <li><a href="{{ route('investorrelation') }}">Impressum</a></li>
                             <li><a href="{{ route('aboutus') }}">@lang('public.about_us')</a></li>
                             <li><a href="{{ route('privacypolicy') }}">@lang('public.privacy_policy')</a></li>
                         </ul>
@@ -81,7 +82,6 @@
                     <div class="widget">
                         <h4 class="widget-title">@lang('public.why_choose_us')</h4>
                         <ul class="widget-body">
-                            <li><a href="javascript:void(0)">Impressum</a></li>
                             <li><a href="{{ route('blog') }}">@lang('public.blog')</a></li>
                             <li><a href="{{ route('contactus') }}">@lang('public.contact_us')</a></li>
                         </ul>

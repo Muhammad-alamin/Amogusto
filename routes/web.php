@@ -416,7 +416,7 @@ Route::get('help/center','Front\HomeController@helpcenter')->name('helpcenter');
 
 //CORPORATION
 Route::get('about-us','Front\HomeController@aboutus')->name('aboutus');
-Route::get('investor/relation','Front\HomeController@investorrelation')->name('investorrelation');
+Route::get('Impressum','Front\HomeController@investorrelation')->name('investorrelation');
 Route::get('privacy-policy','Front\HomeController@privacypolicy')->name('privacypolicy');
 
 //WHY CHOOSE US
