@@ -722,27 +722,44 @@ class HomeController extends Controller
 
     }
 
-    public function search(Request $request){
-
+    public function search(Request $request)
+    {
         $append = [];
+        $searchTerm = $request->input('product_search');
 
-//        $products = Product::where('product_name', 'LIKE','%'.$searchingData.'%');
+        // Initialize the product query
         $products = Product::orderBy('id', 'desc');
 
-        if ($request->product_search != null) {
-            $products = $products->where(function($query) use($request) {
-                return $query->where('product_name', 'like', '%' . $request->product_search . '%');
+        // Check if there's any search term provided
+        if ($searchTerm != null) {
+            $products = $products->where(function ($query) use ($searchTerm) {
+                // Search products by name in different languages
+                $query->where('product_name', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('product_name_german', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('product_name_italian', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('product_name_french', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('product_name_spanish', 'like', '%' . $searchTerm . '%')
+                    // Also search products by brand name
+                    ->orWhereHas('brand', function ($q) use ($searchTerm) {
+                        $q->where('brand_name', 'like', '%' . $searchTerm . '%');
+                    });
             });
-            $append['product_search'] = $request->product_search;
+
+            // Append the search term for maintaining it in pagination links
+            $append['product_search'] = $searchTerm;
         }
-//       $searchingData = $request->input('product_search');
-       $products = $products->paginate(12)->appends($append);
-//        echo "<pre>";print_r($data);die;
+
+        // Paginate the results and append the search query to the links
+        $products = $products->paginate(12)->appends($append);
+
+        // Load other necessary data
         $categories = Category::orderBy('id', 'desc')->get();
         $brand = Brand::orderBy('id', 'desc')->get();
-        return view('front.product', compact('products', 'categories','brand'));
-//        return view('front.product_search.view')->with('products',$products);
+
+        // Return the view with the data
+        return view('front.product', compact('products', 'categories', 'brand'));
     }
+
 
     public function categories(){
        $data ['categories'] = Category::all();

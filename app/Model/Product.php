@@ -21,9 +21,9 @@ class Product extends Model
         return $this->hasMany(Cart::class, 'pro_id');
 
     }
-        public function brand(){
-        return $this->belongsTo(Brand::class);
-
+    public function brand()
+    {
+        return $this->belongsTo(Brand::class, 'brand_id');
     }
 
     public function brandCommission(){

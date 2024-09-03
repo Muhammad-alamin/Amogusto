@@ -61,11 +61,11 @@
     <a href="#" class="mobile-menu-close"><i class="close-icon"></i></a>
 
     <div class="mobile-menu-container scrollable">
-        <form action="{{ route('front.product.search') }}" method="get" class="input-wrapper">
-            <input type="text" class="form-control" name="product_search" id="product_search" value="{{ request('product_search') }}"  autocomplete="off"
-                   placeholder="@lang('public.search')" required />
-            <button class="btn btn-search" name="searchBtn" type="submit">
-                <i class="w-icon-search"></i>
+        <form method="get" action="{{ route('front.product.search') }}" class="header-search hs-expanded hs-round d-none d-md-flex input-wrapper">
+
+            <input type="text" class="form-control" name="product_search" id="product_search"
+                placeholder="@lang('public.search_placeholder')" value="{{ request('product_search') }}" required />
+            <button class="btn btn-search" name="searchBtn" type="submit"><i class="w-icon-search"></i>
             </button>
         </form>
         <div class="tab">
