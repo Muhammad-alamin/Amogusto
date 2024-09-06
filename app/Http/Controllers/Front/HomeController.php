@@ -195,7 +195,7 @@ class HomeController extends Controller
                 ->where('product_approval', 'Approved')
                 ->where('category_id', $list->id)
                 ->where('product_status', 'Active')
-                ->orderBy('id', 'DESC')
+                ->orderBy('id', 'ASC')
                 ->limit(10)
                 ->get();
             });
