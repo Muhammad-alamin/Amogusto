@@ -723,67 +723,71 @@ class HomeController extends Controller
     }
 
     public function search(Request $request)
-    {
-        $append = [];
-        $searchTerm = $request->input('product_search');
+{
+    $append = [];
+    $searchTerm = trim($request->input('product_search'));
 
-        // Initialize the product query
-        $products = Product::orderBy('id', 'desc');
+    // Initialize the product query
+    $products = Product::orderBy('id', 'desc');
 
-        // Check if there's any search term provided
-        if ($searchTerm != null) {
-            // Split the search term to find potential brand and product parts
-            $searchParts = explode(' ', $searchTerm, 2);
-            
-            if (count($searchParts) > 1) {
-                // If there are two parts, assume the first part is the brand and the second is the product
-                $brandSearch = $searchParts[0];
-                $productSearch = $searchParts[1];
+    if (!empty($searchTerm)) {
+        // Split the search term into parts
+        $searchParts = explode(' ', $searchTerm);
 
-                $products = $products->where(function ($query) use ($brandSearch, $productSearch) {
-                    // Search products by brand
-                    $query->whereHas('brand', function ($q) use ($brandSearch) {
-                        $q->where('brand_name', 'like', '%' . $brandSearch . '%');
-                    })
-                    // Search products by product name
-                    ->where(function ($query) use ($productSearch) {
-                        $query->where('product_name', 'like', '%' . $productSearch . '%')
-                            ->orWhere('product_name_german', 'like', '%' . $productSearch . '%')
-                            ->orWhere('product_name_italian', 'like', '%' . $productSearch . '%')
-                            ->orWhere('product_name_french', 'like', '%' . $productSearch . '%')
-                            ->orWhere('product_name_spanish', 'like', '%' . $productSearch . '%');
+        // If more than one part is present
+        if (count($searchParts) > 1) {
+            // Assume the first part is the brand and the rest is the product
+            $brandTerm = $searchParts[0];
+            $productTerm = implode(' ', array_slice($searchParts, 1));
+
+            $products = $products->where(function ($query) use ($brandTerm, $productTerm) {
+                $query->where(function ($subQuery) use ($brandTerm) {
+                    // Search for products where the brand name matches
+                    $subQuery->whereHas('brand', function ($q) use ($brandTerm) {
+                        $q->where('brand_name', 'like', '%' . $brandTerm . '%');
                     });
+                })->where(function ($subQuery) use ($productTerm) {
+                    // Search for products where the product name matches
+                    $subQuery->where('product_name', 'like', '%' . $productTerm . '%')
+                        ->orWhere('product_name_german', 'like', '%' . $productTerm . '%')
+                        ->orWhere('product_name_italian', 'like', '%' . $productTerm . '%')
+                        ->orWhere('product_name_french', 'like', '%' . $productTerm . '%')
+                        ->orWhere('product_name_spanish', 'like', '%' . $productTerm . '%');
                 });
-            } else {
-                // If there's only one part, search for it as a product name and brand
-                $products = $products->where(function ($query) use ($searchTerm) {
-                    $query->where('product_name', 'like', '%' . $searchTerm . '%')
-                        ->orWhere('product_name_german', 'like', '%' . $searchTerm . '%')
-                        ->orWhere('product_name_italian', 'like', '%' . $searchTerm . '%')
-                        ->orWhere('product_name_french', 'like', '%' . $searchTerm . '%')
-                        ->orWhere('product_name_spanish', 'like', '%' . $searchTerm . '%')
-                        // Also search products by brand name
-                        ->orWhereHas('brand', function ($q) use ($searchTerm) {
-                            $q->where('brand_name', 'like', '%' . $searchTerm . '%');
-                        });
-                });
-            }
-
-            // Append the search term for maintaining it in pagination links
-            $append['product_search'] = $searchTerm;
+            });
+        } else {
+            // Single term - search for both brand and product name
+            $products = $products->where(function ($query) use ($searchTerm) {
+                $query->where('product_name', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('product_name_german', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('product_name_italian', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('product_name_french', 'like', '%' . $searchTerm . '%')
+                    ->orWhere('product_name_spanish', 'like', '%' . $searchTerm . '%')
+                    ->orWhereHas('brand', function ($q) use ($searchTerm) {
+                        $q->where('brand_name', 'like', '%' . $searchTerm . '%');
+                    });
+            });
         }
 
-        // Paginate the results and append the search query to the links
-        $products = $products->paginate(12)->appends($append);
-
-        // Load other necessary data
-        $categories = Category::orderBy('id', 'desc')->get();
-        $brand = Brand::orderBy('id', 'desc')->get();
-
-        // Return the view with the data
-        return view('front.product', compact('products', 'categories', 'brand'));
+        // Append the search term for maintaining it in pagination links
+        $append['product_search'] = $searchTerm;
     }
 
+    // Paginate the results and append the search query to the links
+    $products = $products->paginate(12)->appends($append);
+
+    // Load other necessary data
+    $categories = Category::orderBy('id', 'desc')->get();
+    $brand = Brand::orderBy('id', 'desc')->get();
+
+    // Return the view with the data
+    return view('front.product', compact('products', 'categories', 'brand'));
+}
+
+    
+
+
+    
 
 
     public function categories(){
