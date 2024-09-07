@@ -2668,7 +2668,7 @@
                                             @foreach($userCart as $cartItem)
                                             <tr class="bb-no">
                                                 <td class="product-name">{{ $cartItem->pro_name }}<i class="fas fa-times"></i><span class="product-quantity">{{ $cartItem->pro_quantity }}</span></td>
-                                                <td class="product-total">€ {{ $cartItem->pro_price * $cartItem->pro_quantity }}</td>
+                                                <td class="product-total">€ {{ number_format($cartItem->pro_price * $cartItem->pro_quantity,2) }}</td>
                                             </tr>
                                             <?php $product_amount = $cartItem->pro_price * $cartItem->pro_quantity ?>
                                             <?php $total_amount = $total_amount + ($cartItem->pro_price * $cartItem->pro_quantity); ?>
@@ -2691,7 +2691,7 @@
                                                     <b>@lang('public.subtotal')</b>
                                                 </td>
                                                 <td>
-                                                    <b>€ {{ $total = $total_amount - Session::get('CouponAmount') }}</b>
+                                                    <b>€ {{ number_format($total = $total_amount - Session::get('CouponAmount'),2) }}</b>
                                                 </td>
                                             </tr>
                                         </tbody>

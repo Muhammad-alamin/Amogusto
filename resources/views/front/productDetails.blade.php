@@ -192,13 +192,12 @@
                                         @if(\Illuminate\Support\Facades\Auth::check())
                                             <div class="product-price">
                                                 @if($product->product_discount_price == null)
-                                                    <ins class="new-price">€ {{$product->product_regular_price}}</ins>
-    
+                                                    <ins class="new-price">€ {{ number_format($product->product_regular_price, 2) }}</ins>
                                                 @elseif(count($attribute_products) > 0)
                                                     <div id="getPrice" class="product-price" ><ins class="new-price">Please Select Varient</ins></div>
                                                 @else
-                                                    <ins class="new-price">€ {{$product->product_discount_price}}</ins>
-                                                    <del class="old-price">€ {{$product->product_regular_price}}</del>
+                                                    <ins class="new-price">€ {{ number_format($product->product_discount_price, 2) }}</ins>
+                                                    <del class="old-price">€ {{ number_format($product->product_regular_price, 2) }}</del>
                                                 @endif
                                             </div>
                                         @endif
@@ -208,6 +207,31 @@
                                                 <span class="product-category"><a href="javascript:void(0)">{{$product->product_content}}</a></span>
                                             </div>
                                         </div>
+                                        <!-- Display specific messages -->
+                                        @if(Session::has('error_minimum_quantity'))
+                                            <p style="color: red;">
+                                                @lang('public.minimum_quantity')
+                                            </p>
+                                        @endif
+
+                                        @if(Session::has('error_product_exists'))
+                                            <p style="color: red;">
+                                                @lang('public.product_exists')
+                                            </p>
+                                        @endif
+
+                                        @if(Session::has('error_stock_not_available'))
+                                            <p style="color: red;">
+                                                @lang('public.stock_not_available')
+                                            </p>
+                                        @endif
+
+                                        @if(Session::has('success'))
+                                            <p style="color: green;">
+                                                @lang('public.product_added')
+                                            </p>
+                                        @endif
+
                                         @if($avarageStarRating>0)
                                             <div class="ratings-container">
                                                 @for($star = 1; $star <= $avarageStarRating; $star++)
@@ -285,7 +309,7 @@
                                         <div class="social-links-wrapper">
                                             <div class="social-links">
                                                 <div class="social-icons social-no-color border-thin">
-                                                    <a href="javascript:void(0)" class="social-icon social-facebook w-icon-facebook"></a>
+                                                    <a href="https://www.facebook.com/profile.php?id=61565342429701" class="social-icon social-facebook w-icon-facebook"></a>
                                                     <a href="javascript:void(0)" class="social-icon social-twitter w-icon-twitter"></a>
                                                     <a href="javascript:void(0)" class="social-icon social-pinterest fab fa-pinterest-p"></a>
                                                     <a href="javascript:void(0)" class="social-icon social-whatsapp fab fa-whatsapp"></a>
@@ -641,10 +665,10 @@
                                                      @if(\Illuminate\Support\Facades\Auth::check())
                                                         <div class="product-price">
                                                             @if($related_product->product_discount_price == null)
-                                                                <ins class="new-price">€ {{ $related_product->product_regular_price }}</ins>
+                                                                <ins class="new-price">€ {{ number_format($related_product->product_regular_price , 2)  }}</ins>
                                                             @else
-                                                                <ins class="new-price">€ {{ $related_product->product_discount_price }}</ins>
-                                                                <del class="old-price">€ {{ $related_product->product_regular_price}}</del>
+                                                                <ins class="new-price">€ {{ number_format($related_product->product_discount_price , 2)  }}</ins>
+                                                                <del class="old-price">€ {{ number_format($related_product->product_regular_price , 2) }}</del>
                                                             @endif
                                                         </div>
                                                     @endif
@@ -792,10 +816,10 @@
                                                                  @if(\Illuminate\Support\Facades\Auth::check())
                                                                     <div class="product-price">
                                                                         @if($eachProduct->product_discount_price == null)
-                                                                        <ins class="new-price">€ {{number_format($eachProduct->product_regular_price)}}</ins>
+                                                                        <ins class="new-price">€ {{number_format($eachProduct->product_regular_price,2)}}</ins>
                                                                         @else
-                                                                        <ins class="new-price">€ {{number_format($eachProduct->product_discount_price)}}</ins>
-                                                                        <del class="old-price">€ {{number_format($eachProduct->product_regular_price)}}</del>
+                                                                        <ins class="new-price">€ {{number_format($eachProduct->product_discount_price,2)}}</ins>
+                                                                        <del class="old-price">€ {{number_format($eachProduct->product_regular_price,2)}}</del>
                                                                         @endif
                                                                     </div>
                                                                 @endif

@@ -494,7 +494,10 @@ return [
     'save_now' => 'SAVE NOW',
     'secure_payment_home' => 'Secure Payment',
     'buyer_protection' => 'Guaranteed Buyer Protection through PayPal',
-
+    'product_added' => 'Product added to your cart.',
+    'product_exists' => 'Product already in the cart.',
+    'stock_not_available' => 'Stock not available.',
+    'minimum_quantity' => 'You must add at least 20 products to the cart.',
 
 
 

@@ -501,6 +501,10 @@ return [
     'save_now' => 'JETZT SPAREN',
     'secure_payment_home' => 'Sichere Zahlung',
     'buyer_protection' => 'Garantierter Käuferschutz durch Paypal',
+    'product_added' => 'Produkt in Ihren Warenkorb gelegt.',
+    'product_exists' => 'Produkt bereits im Warenkorb.',
+    'stock_not_available' => 'Lagerbestand nicht verfügbar.',
+    'minimum_quantity' => 'Sie müssen mindestens 20 Produkte in den Warenkorb legen.',
 
 
 

@@ -297,10 +297,10 @@
                                             @if(\Illuminate\Support\Facades\Auth::check())
                                                 <div class="product-price">
                                                     @if($eachProduct->product_discount_price == null)
-                                                        <ins class="new-price">€ {{ $eachProduct->product_regular_price }}</ins>
+                                                        <ins class="new-price">€ {{ number_format($eachProduct->product_regular_price,2) }}</ins>
                                                     @else
-                                                        <ins class="new-price">€ {{ $eachProduct->product_discount_price }}</ins>
-                                                        <del class="old-price">€ {{ $eachProduct->product_regular_price }}</del>
+                                                        <ins class="new-price">€ {{ number_format($eachProduct->product_discount_price,2) }}</ins>
+                                                        <del class="old-price">€ {{ number_format($eachProduct->product_regular_price,2) }}</del>
                                                     @endif
                                                 </div>
                                             @endif

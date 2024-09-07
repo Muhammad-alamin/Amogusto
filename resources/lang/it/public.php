@@ -393,6 +393,10 @@ return [
 'save_now' => 'RISPARMIA ORA',
 'secure_payment_home' => 'Pagamento sicuro',
 'buyer_protection' => 'Protezione dell’acquirente garantita da PayPal',
+'product_added' => 'Prodotto aggiunto al carrello.',
+    'product_exists' => 'Prodotto già nel carrello.',
+    'stock_not_available' => 'Stock non disponibile.',
+    'minimum_quantity' => 'Devi aggiungere almeno 20 prodotti al carrello.',
 
 
 

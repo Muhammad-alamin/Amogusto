@@ -395,6 +395,10 @@ return [
     'save_now' => 'ÉCONOMISEZ MAINTENANT',
     'secure_payment_home' => 'Paiement sécurisé',
     'buyer_protection' => 'Protection de l’acheteur garantie par PayPal',
+    'product_added' => 'Produit ajouté à votre panier.',
+    'product_exists' => 'Produit déjà dans le panier.',
+    'stock_not_available' => 'Stock non disponible.',
+    'minimum_quantity' => 'Vous devez ajouter au moins 20 produits au panier.',
 
 
 

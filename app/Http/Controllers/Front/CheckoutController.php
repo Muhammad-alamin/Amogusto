@@ -51,6 +51,7 @@ class CheckoutController extends Controller
 
                     $data = $request->all();
                     $user_email = Auth::user()->email;
+                    $user = Auth::user(); // Get the authenticated user
         //        echo "<pre>";print_r($data);die;
         
         
@@ -77,7 +78,7 @@ class CheckoutController extends Controller
                     $shippingAddress->shipping_zip = $request->shipping_zip;
                     $shippingAddress->shipping_notes = $request->shipping_notes;
                     $shippingAddress->save();
-        
+
                     $user_id = Auth::user()->id;
                     $user_email = Auth::user()->email;
                     $vendor_id  = Brand::where('id',$data['brand_id'])->first();
@@ -173,6 +174,17 @@ class CheckoutController extends Controller
                 $shippingAddress->shipping_notes = $request->shipping_notes;
                 $shippingAddress->save();
         
+                // Update the users table with billing details if fields are empty
+                $user->address = empty($user->address) ? $request->billing_address : $user->address;
+                $user->city = empty($user->city) ? $request->billing_city : $user->city;
+                $user->state = empty($user->state) ? $request->billing_state : $user->state;
+                $user->zip = empty($user->zip) ? $request->billing_zip : $user->zip;
+                $user->country = empty($user->country) ? $request->billing_country : $user->country; // Ensure this field exists in your form data
+                $user->mobile = empty($user->mobile) ? $request->billing_mobile : $user->mobile;
+
+                // Save the user model
+                $user->save();
+
                 // Set your Stripe API key
                 Stripe::setApiKey(config('services.stripe.secret'));
                     $encryptedOrderId = encrypt($order->id); // Encrypt the order ID

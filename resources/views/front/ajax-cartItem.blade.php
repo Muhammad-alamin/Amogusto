@@ -36,7 +36,7 @@
                                         <span>[{{ $cart->pro_colour }}]</span>
                                     @endif
                                 </td>
-                                <td class="product-price" style="padding-left: 40px"><span class="amount mobile-view">€ {{ $cart->pro_price }}</span></td>
+                                <td class="product-price" style="padding-left: 40px"><span class="amount mobile-view">€ {{ number_format($cart->pro_price,2) }}</span></td>
                                 <td class="product-quantity" style="padding-left: 20px">
                                     <div class="input-group">
                                         <input class="form-control" type="number" value="{{ $cart->pro_quantity }}">
@@ -45,7 +45,7 @@
                                     </div>
                                 </td>
                                 <td class="product-subtotal">
-                                    <span class="amount" style="padding-left: 40px">€ {{ $cart->pro_price * $cart->pro_quantity }} </span>
+                                    <span class="amount" style="padding-left: 40px">€ {{ number_format($cart->pro_price * $cart->pro_quantity,2) }} </span>
                                 </td>
                                 <td>
                                     <button type="submit" class="remove-item-cart" data-cart_id="{{ $cart->id }}"><i class="fas fa-times"></i></button>
@@ -78,7 +78,7 @@
                                 <h3 class="cart-title text-uppercase">@lang('public.cart_totals')</h3>
                                 <div class="cart-subtotal d-flex align-items-center justify-content-between">
                                     <label class="ls-25">@lang('public.subtotal')</label>
-                                    <span>€ {{ $total_amount }} </span>
+                                    <span>€ {{ number_format($total_amount,2) }} </span>
                                 </div>
                                 <br>
                                 <div class="cart-subtotal d-flex align-items-center justify-content-between">
@@ -103,13 +103,13 @@
                         <h3 class="cart-title text-uppercase">@lang('public.cart_totals')</h3>
                         <div class="cart-subtotal d-flex align-items-center justify-content-between">
                             <label class="ls-25">@lang('public.subtotal')</label>
-                            <span>€ {{ $total_amount }}</span>
+                            <span>€ {{ number_format($total_amount,2) }}</span>
                         </div>
 
                         <hr class="divider mb-6">
                         <div class="order-total d-flex justify-content-between align-items-center">
                             <label>@lang('public.total')</label>
-                            <span class="ls-50">€ {{ $total_amount }}</span>
+                            <span class="ls-50">€ {{ number_format($total_amount,2) }}</span>
                         </div>
                         @if(\Illuminate\Support\Facades\Auth::check())
                             <button type="submit" class="btn btn-block btn-dark btn-icon-right btn-rounded btn-checkout">

@@ -67,7 +67,7 @@
                                                 <span>{{$product->category_name}}</span>
                                             </td>
                                             <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
-                                                <span>{{$product->product_regular_price}}</span>
+                                                <span>{{ number_format($product->product_regular_price,2) }}</span>
                                             </td>
                                             <td class="nk-tb-col tb-col-lg">
                                                     <img src="{{asset('images/products/'. $product->product_thumbnail_image)}}" class="img-fluid" alt="" style="height: 20px; width: 20px;">

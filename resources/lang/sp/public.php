@@ -333,6 +333,10 @@ return [
     'save_now' => 'AHORRA AHORA',
     'secure_payment_home' => 'Pago seguro',
     'buyer_protection' => 'Protección del comprador garantizada por PayPal',
+    'product_added' => 'Producto añadido a tu carrito.',
+    'product_exists' => 'Producto ya en el carrito.',
+    'stock_not_available' => 'Stock no disponible.',
+    'minimum_quantity' => 'Debes añadir al menos 20 productos al carrito.',
 
 
 

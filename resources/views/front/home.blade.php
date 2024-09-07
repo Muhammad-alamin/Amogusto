@@ -281,7 +281,7 @@
                                                 <input type="hidden" value="{{ $product->category_id }}" name="category_id">
                                                 <input type="hidden" value="{{ $product->product_name }}" name="pro_name">
                                                 <input type="hidden" value="{{ $product->product_code }}" name="pro_code">
-                                                <input type="hidden" id="price" value="{{ $product->product_regular_price }}" name="pro_price">
+                                                <input type="hidden" id="price" value="{{ number_format($product->product_regular_price,2) }}" name="pro_price">
                                                 @php
                                                     $countWishlist = $product->wishlists->count();
                                                 @endphp
@@ -349,10 +349,10 @@
                                             </div>
                                             <div class="product-price">
                                                 @if($product->product_discount_price == null)
-                                                    <ins class="new-price">€ {{ $product->product_regular_price }}</ins>
+                                                    <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
                                                 @else
-                                                    <ins class="new-price">€ {{ $product->product_discount_price }}</ins>
-                                                    <del class="old-price">€ {{ $product->product_regular_price }}</del>
+                                                    <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
+                                                    <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del>
                                                 @endif
                                             </div>
                                         </div>
@@ -481,10 +481,10 @@
                                                 @if(\Illuminate\Support\Facades\Auth::check())
                                                 <div class="product-price">
                                                     @if($product->product_discount_price == null)
-                                                        <ins class="new-price">€ {{ $product->product_regular_price }}</ins>
+                                                        <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
                                                     @else
-                                                        <ins class="new-price">€ {{ $product->product_discount_price }}</ins>
-                                                        <del class="old-price">€ {{$product->product_regular_price}}</del>
+                                                        <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
+                                                        <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del>
                                                     @endif
                                                 </div>
                                                 @endif
@@ -526,7 +526,7 @@
                                                 <input type="hidden" value="{{ $product->category_id }}" name="category_id">
                                                 <input type="hidden" value="{{ $product->product_name }}" name="pro_name">
                                                 <input type="hidden" value="{{ $product->product_code }}" name="pro_code">
-                                                <input type="hidden" id="price" value="{{ $product->product_regular_price }}" name="pro_price">
+                                                <input type="hidden" id="price" value="{{ number_format($product->product_regular_price,2) }}" name="pro_price">
                                                 <?php $attributes = \App\Model\Attributes::where('product_id', $product->id)->count(); ?>
                                                 
                                                 @php($countWishlist = 0)
@@ -599,10 +599,10 @@
                                             @if(\Illuminate\Support\Facades\Auth::check())
                                                 <div class="product-price">
                                                     @if($product->product_discount_price == null)
-                                                        <ins class="new-price">€ {{ $product->product_regular_price }}</ins>
+                                                        <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
                                                     @else
-                                                        <ins class="new-price">€ {{ $product->product_discount_price }}</ins>
-                                                        <del class="old-price">€ {{ $product->product_regular_price }}</del>
+                                                        <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
+                                                        <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del>
                                                     @endif
                                                 </div>
                                             @endif
@@ -686,7 +686,7 @@
                                                     <input type="hidden" value="{{ $product->category_id }}" name="category_id">
                                                     <input type="hidden" value="{{ $product->product_name }}" name="pro_name">
                                                     <input type="hidden" value="{{ $product->product_code }}" name="pro_code">
-                                                    <input type="hidden" id="price" value="{{ $product->product_regular_price }}" name="pro_price">
+                                                    <input type="hidden" id="price" value="{{ number_format($product->product_regular_price,2) }}" name="pro_price">
                                                     <?php $attributes = \App\Model\Attributes::where('product_id', $product->id)->count(); ?>
                                                     
                                                     @php($countWishlist = 0)
@@ -759,10 +759,10 @@
                                                 @if(\Illuminate\Support\Facades\Auth::check())
                                                     <div class="product-price">
                                                         @if($product->product_discount_price == null)
-                                                            <ins class="new-price">€ {{ $product->product_regular_price }}</ins>
+                                                            <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
                                                         @else
-                                                            <ins class="new-price">€ {{ $product->product_discount_price }}</ins>
-                                                            <del class="old-price">€ {{ $product->product_regular_price }}</del>
+                                                            <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
+                                                            <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del>
                                                         @endif
                                                     </div>
                                                 @endif
