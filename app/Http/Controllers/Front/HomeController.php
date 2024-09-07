@@ -723,28 +723,35 @@ class HomeController extends Controller
     }
 
     public function search(Request $request)
-    {
-        $append = [];
-        $searchTerm = trim($request->input('product_search'));
-    
-        // Initialize the product query
-        $products = Product::orderBy('id', 'desc');
-    
-        if (!empty($searchTerm)) {
-            // Split the search term into parts
+{
+    $append = [];
+    $searchTerm = trim($request->input('product_search'));
+
+    // Initialize the product query
+    $products = Product::orderBy('id', 'desc');
+
+    if (!empty($searchTerm)) {
+        // Check if the entire search term matches a brand name first
+        $brand = Brand::where('brand_name', 'like', '%' . $searchTerm . '%')->first();
+
+        if ($brand) {
+            // If a brand match is found, filter products by this brand
+            $products = $products->whereHas('brand', function ($query) use ($brand) {
+                $query->where('brand_name', $brand->brand_name);
+            });
+        } else {
+            // If no direct brand match, split the search term into parts
             $searchParts = explode(' ', $searchTerm);
-    
-            // If there are multiple parts, we will assume the first part is for brand and the rest for product name
+
             if (count($searchParts) > 1) {
+                // Assume first part is for brand, and the rest for product name
                 $brandTerm = $searchParts[0];
                 $productTerm = implode(' ', array_slice($searchParts, 1));
-    
-                // Query for both brand and product name
+
+                // Search for products with matching brand and product name
                 $products = $products->where(function ($query) use ($brandTerm, $productTerm) {
-                    $query->where(function ($subQuery) use ($brandTerm) {
-                        $subQuery->whereHas('brand', function ($q) use ($brandTerm) {
-                            $q->where('brand_name', 'like', '%' . $brandTerm . '%');
-                        });
+                    $query->whereHas('brand', function ($subQuery) use ($brandTerm) {
+                        $subQuery->where('brand_name', 'like', '%' . $brandTerm . '%');
                     })->where(function ($subQuery) use ($productTerm) {
                         $subQuery->where('product_name', 'like', '%' . $productTerm . '%')
                             ->orWhere('product_name_german', 'like', '%' . $productTerm . '%')
@@ -754,38 +761,35 @@ class HomeController extends Controller
                     });
                 });
             } else {
-                // Single term - check if it's a brand or product name
+                // Single term - check if it matches either a brand or a product name
                 $products = $products->where(function ($query) use ($searchTerm) {
-                    $query->where(function ($q) use ($searchTerm) {
-                        // Search for product names
-                        $q->where('product_name', 'like', '%' . $searchTerm . '%')
-                            ->orWhere('product_name_german', 'like', '%' . $searchTerm . '%')
-                            ->orWhere('product_name_italian', 'like', '%' . $searchTerm . '%')
-                            ->orWhere('product_name_french', 'like', '%' . $searchTerm . '%')
-                            ->orWhere('product_name_spanish', 'like', '%' . $searchTerm . '%');
-                    })->orWhere(function ($q) use ($searchTerm) {
-                        // Search for brands
-                        $q->whereHas('brand', function ($query) use ($searchTerm) {
-                            $query->where('brand_name', 'like', '%' . $searchTerm . '%');
+                    $query->where('product_name', 'like', '%' . $searchTerm . '%')
+                        ->orWhere('product_name_german', 'like', '%' . $searchTerm . '%')
+                        ->orWhere('product_name_italian', 'like', '%' . $searchTerm . '%')
+                        ->orWhere('product_name_french', 'like', '%' . $searchTerm . '%')
+                        ->orWhere('product_name_spanish', 'like', '%' . $searchTerm . '%')
+                        ->orWhereHas('brand', function ($subQuery) use ($searchTerm) {
+                            $subQuery->where('brand_name', 'like', '%' . $searchTerm . '%');
                         });
-                    });
                 });
             }
-    
-            // Append the search term for maintaining it in pagination links
-            $append['product_search'] = $searchTerm;
         }
-    
-        // Paginate the results and append the search query to the links
-        $products = $products->paginate(12)->appends($append);
-    
-        // Load other necessary data
-        $categories = Category::orderBy('id', 'desc')->get();
-        $brand = Brand::orderBy('id', 'desc')->get();
-    
-        // Return the view with the data
-        return view('front.product', compact('products', 'categories', 'brand'));
+
+        // Append the search term for maintaining it in pagination links
+        $append['product_search'] = $searchTerm;
     }
+
+    // Paginate the results and append the search query to the links
+    $products = $products->paginate(12)->appends($append);
+
+    // Load other necessary data
+    $categories = Category::orderBy('id', 'desc')->get();
+    $brand = Brand::orderBy('id', 'desc')->get();
+
+    // Return the view with the data
+    return view('front.product', compact('products', 'categories', 'brand'));
+}
+
     
 
 
