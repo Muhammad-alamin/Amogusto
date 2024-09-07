@@ -66,7 +66,7 @@ return [
     'orders_over_99' => 'For all orders over $99',
     'secure_payment' => 'Secure Payment',
     'ensure_secure_payment' => 'We ensure secure payment',
-    'money_back' => 'Money Back Guarantee',
+    'money_back' => 'Price Guarantee',
     'money_back_30_days' => 'Any back within 30 days',
     'customer_support' => 'Customer Support',
     'call_or_email' => 'Call or email us 24/7',
@@ -104,7 +104,7 @@ return [
     'free_shipping_details' => 'For all orders over $99',
     'secure_payment' => 'Secure Payment',
     'secure_payment_details' => 'We ensure secure payment',
-    'money_back_guarantee' => 'Money Back Guarantee',
+    'money_back_guarantee' => 'Price Guarantee',
     'money_back_guarantee_details' => 'Any back within 30 days',
     'top_offers' => 'Top Offers',
     'reviews' => 'reviews',
@@ -488,5 +488,16 @@ return [
     'shipping_billing_addresses' => 'shipping and billing addresses',
     'and' => 'and',
     'edit_password_account_details' => 'edit your password and account details',
+    'payment_cancel' => 'Payment cancel',
+    'brand_name' => 'Roaster',
+    'wholesale_coffee' => 'Wholesale for the top 10 Italian coffee varieties with price guarantee!',
+    'save_now' => 'SAVE NOW',
+    'secure_payment_home' => 'Secure Payment',
+    'buyer_protection' => 'Guaranteed Buyer Protection through PayPal',
+
+
+
+
+
 
 ];

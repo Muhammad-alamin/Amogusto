@@ -327,5 +327,17 @@ return [
     'and' => 'y',
     'edit_password_account_details' => 'edita tu contraseña y los detalles de la cuenta',
     'not_used' => 'No utilizado',
+    'payment_cancel' => 'Pago cancelado',
+    'brand_name' => 'Tostador',
+    'wholesale_coffee' => 'Venta al por mayor de las 10 mejores variedades de café italiano con garantía de precio!',
+    'save_now' => 'AHORRA AHORA',
+    'secure_payment_home' => 'Pago seguro',
+    'buyer_protection' => 'Protección del comprador garantizada por PayPal',
+
+
+
+
+
+
 
 ];

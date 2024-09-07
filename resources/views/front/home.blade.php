@@ -49,7 +49,7 @@
                                             'duration': '1s',
                                             'delay': '.4s'
                                         }" style="animation-duration: 1s; animation-delay: 0.4s;">
-                                            Großhandel für die italienischen Top 10 Kaffeesorten mit Preisgarantie!
+                                            @lang('public.wholesale_coffee')
                                         </h5>
 
                                         @if(!empty($slider->description))
@@ -62,7 +62,7 @@
                                         <a href="{{route('front.shop')}}" class="btn btn-dark btn-outline btn-rounded btn-icon-right slide-animate" data-animation-options="{
                                             'name': 'fadeInUpShorter', 'duration': '1s'
                                         }">
-                                        JETZT SPAREN<i class="w-icon-long-arrow-right"></i>
+                                        @lang('public.save_now')<i class="w-icon-long-arrow-right"></i>
                                         </a>
                                     </div>
 
@@ -130,8 +130,8 @@
                         <div class="icon-box-content">
                             <!--<h4 class="icon-box-title">@lang('public.secure_payment')</h4>-->
                             <!--<p class="text-default">@lang('public.ensure_secure_payment')</p>-->
-                            <h4 class="icon-box-title">Sichere Zahlung</h4>
-                            <p class="text-default">Garantierter Käuferschutz durch Paypal</p>
+                            <h4 class="icon-box-title">@lang('public.secure_payment_home')</h4>
+                            <p class="text-default">@lang('public.buyer_protection')</p>
                         </div>
                     </div>
                     <div class="swiper-slide icon-box icon-box-side text-dark icon-box-money">
@@ -211,10 +211,10 @@
                                 'slidesPerView': 4
                             },
                             '992': {
-                                'slidesPerView': 6
+                                'slidesPerView': 5
                             },
                             '1200': {
-                                'slidesPerView': 8
+                                'slidesPerView': 5
                             }
                             }
                         }">

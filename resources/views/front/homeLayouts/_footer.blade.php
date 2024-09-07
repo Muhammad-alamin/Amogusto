@@ -39,7 +39,7 @@
                             <p class="widget-about-title" style="margin-bottom: 0px!important;">AT 5020 Salzburg</p>
                             <br>
                             <div class="social-icons social-icons-colored">
-                                <a href="javascript:void(0)" class="social-icon social-facebook w-icon-facebook"></a>
+                                <a href="https://www.facebook.com/profile.php?id=61565342429701" class="social-icon social-facebook w-icon-facebook"></a>
                                 <a href="javascript:void(0)" class="social-icon social-twitter w-icon-twitter"></a>
                                 <a href="javascript:void(0)" class="social-icon social-instagram w-icon-instagram"></a>
                                 <a href="javascript:void(0)" class="social-icon social-youtube w-icon-youtube"></a>
@@ -95,7 +95,7 @@
                     @lang('public.company_name'). @lang('public.all_rights_reserved').</p>
             </div>
             <div class="footer-right">
-                <span class="payment-label mr-lg-8">@lang('public.safe_payment')</span>
+                <!-- <span class="payment-label mr-lg-8">@lang('public.safe_payment')</span> -->
                 <figure class="payment">
                     <img src="{{asset('front/assets/images/ssl-mobile.webp')}}" alt="payment" width="350" height="25" />
                 </figure>

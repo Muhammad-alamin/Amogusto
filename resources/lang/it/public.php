@@ -387,5 +387,17 @@ return [
 'and' => 'e',
 'edit_password_account_details' => 'modifica la tua password e i dettagli dell\'account',
 'not_used' => 'Non usato',
+'payment_cancel' => 'Pagamento annullato',
+'brand_name' => 'Tostatore',
+'wholesale_coffee' => 'Commercio all\'ingrosso delle 10 migliori varietà di caffè italiano con garanzia di prezzo!',
+'save_now' => 'RISPARMIA ORA',
+'secure_payment_home' => 'Pagamento sicuro',
+'buyer_protection' => 'Protezione dell’acquirente garantita da PayPal',
+
+
+
+
+
+
 
 ];

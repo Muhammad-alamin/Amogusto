@@ -99,7 +99,7 @@ return [
     'add_to_wishlist' => 'Zur Wunschliste hinzufügen',
     'add_to_compare' => 'Zum Vergleich hinzufügen',
     'reviews' => 'Bewertungen',
-    'no_review' => 'Preise nach anmeldung sichtbar',
+    'no_review' => 'Preise nach Anmeldung sichtbar',
     'free_shipping_returns' => 'Kostenloser Versand & Rücksendung',
     'free_shipping_details' => 'Für alle Bestellungen über $99',
     'secure_payment' => 'Preisgarantie',
@@ -108,7 +108,7 @@ return [
     'money_back_guarantee_details' => 'Preisgarantie bei Nachweis eines günstigeren Lieferanten',
     'top_offers' => 'Top-Angebote',
     'reviews' => 'Bewertungen',
-    'no_review' => 'Preise nach anmeldung sichtbar',
+    'no_review' => 'Preise nach Anmeldung sichtbar',
     'no_featured_product' => 'Kein Feature Produkt',
     'category' => 'Kategorie',
     'sku' => 'Artikelnummer',
@@ -236,7 +236,7 @@ return [
     'checkout' => 'Auschecken',
     'related_products' => 'Verwandte Produkte',
     'reviews' => 'Bewertungen',
-    'no_review' => 'Preise nach anmeldung sichtbar',
+    'no_review' => 'Preise nach Anmeldung sichtbar',
     'no_product_from_vendor' => 'Keine Produkte von diesem Anbieter!',
     'discover_now' => 'Jetzt entdecken',
     'content' => 'Inhalt',
@@ -269,7 +269,7 @@ return [
     'stock_out' => 'Nicht auf Lager',
     'ratings_reviews' => 'Bewertungen & Rezensionen',
     'reviews' => 'Rezensionen',
-    'no_review' => 'Preise nach anmeldung sichtbar',
+    'no_review' => 'Preise nach Anmeldung sichtbar',
     'color' => 'Farbe',
     'size' => 'Größe',
     'empty_compare_list' => 'Ihre Vergleichsliste ist leer',
@@ -495,5 +495,15 @@ return [
     'terms_conditions' => 'Allgemeine Geschäftsbedingungen',
     'returns' => 'Rückgaben',
     'shipping' => 'Versand',
+    'payment_cancel' => 'Zahlung abgebrochen',
+    'brand_name' => 'Röster',
+    'wholesale_coffee' => 'Großhandel für die italienischen Top 10 Kaffeesorten mit Preisgarantie!',
+    'save_now' => 'JETZT SPAREN',
+    'secure_payment_home' => 'Sichere Zahlung',
+    'buyer_protection' => 'Garantierter Käuferschutz durch Paypal',
+
+
+
+
 
 ];

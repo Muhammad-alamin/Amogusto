@@ -126,7 +126,7 @@
                     </li>
                     @endforeach
                     <li class="has-submenu">
-                        <a href="javascript:void(0)" class="category-link" style="color: white;">@lang('public.roasters')</a>
+                        <a href="javascript:void(0)" class="category-link" style="color: white;">@lang('public.brand_name')</a>
                         <ul class="submenu">
                             @php
                                 $brands = DB::table('brands')->get();

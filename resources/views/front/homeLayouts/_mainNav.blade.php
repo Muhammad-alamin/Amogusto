@@ -1,12 +1,24 @@
 <style>
 
-    /* Add this to your CSS file */
+.logo-img {
+    max-width: 200px; /* Adjust max width as per your design */
+    height: auto; /* Maintains aspect ratio */
+    transition: all 0.3s ease; /* Smooth transition effect */
+}
+
 @media (max-width: 768px) {
     .logo img {
         width: 140px; /* Adjust the width as needed */
         height: auto; /* Maintains the aspect ratio */
     }
 }
+
+@media (max-width: 576px) {
+    .logo-img {
+        max-width: 120px; /* Even smaller size for mobile */
+    }
+}
+
 
 </style>
 
@@ -102,7 +114,7 @@
                 <a href="#" class="mobile-menu-toggle  w-icon-hamburger" aria-label="menu-toggle">
                 </a>
                 <a href="{{ route('Home') }}" class="logo ml-lg-0">
-                    <img src="{{asset('front/assets/images/logo.webp')}}" alt="logo" width="300" height="45" />
+                    <img src="{{ asset('front/assets/images/logo.webp') }}" alt="logo" class="logo-img" />
                 </a>
                 <form method="get" action="{{ route('front.product.search') }}" class="header-search hs-expanded hs-round d-none d-md-flex input-wrapper">
 
@@ -223,7 +235,7 @@
                                 </li>
                                 @endforeach
                                 <li class="has-submenu">
-                                    <a href="javascript:void(0)" class="category-link" style="color: black;">Röster</a>
+                                    <a href="javascript:void(0)" class="category-link" style="color: black;">@lang('public.brand_name')</a>
                                     <ul class="submenu">
                                         @foreach(get_brands() as $brand)
                                             <li><a href="{{ route('brand.product', encrypt($brand->id)) }}">{{ $brand->brand_name }}</a></li>
