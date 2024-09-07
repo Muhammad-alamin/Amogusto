@@ -732,18 +732,42 @@ class HomeController extends Controller
 
         // Check if there's any search term provided
         if ($searchTerm != null) {
-            $products = $products->where(function ($query) use ($searchTerm) {
-                // Search products by name in different languages
-                $query->where('product_name', 'like', '%' . $searchTerm . '%')
-                    ->orWhere('product_name_german', 'like', '%' . $searchTerm . '%')
-                    ->orWhere('product_name_italian', 'like', '%' . $searchTerm . '%')
-                    ->orWhere('product_name_french', 'like', '%' . $searchTerm . '%')
-                    ->orWhere('product_name_spanish', 'like', '%' . $searchTerm . '%')
-                    // Also search products by brand name
-                    ->orWhereHas('brand', function ($q) use ($searchTerm) {
-                        $q->where('brand_name', 'like', '%' . $searchTerm . '%');
+            // Split the search term to find potential brand and product parts
+            $searchParts = explode(' ', $searchTerm, 2);
+            
+            if (count($searchParts) > 1) {
+                // If there are two parts, assume the first part is the brand and the second is the product
+                $brandSearch = $searchParts[0];
+                $productSearch = $searchParts[1];
+
+                $products = $products->where(function ($query) use ($brandSearch, $productSearch) {
+                    // Search products by brand
+                    $query->whereHas('brand', function ($q) use ($brandSearch) {
+                        $q->where('brand_name', 'like', '%' . $brandSearch . '%');
+                    })
+                    // Search products by product name
+                    ->where(function ($query) use ($productSearch) {
+                        $query->where('product_name', 'like', '%' . $productSearch . '%')
+                            ->orWhere('product_name_german', 'like', '%' . $productSearch . '%')
+                            ->orWhere('product_name_italian', 'like', '%' . $productSearch . '%')
+                            ->orWhere('product_name_french', 'like', '%' . $productSearch . '%')
+                            ->orWhere('product_name_spanish', 'like', '%' . $productSearch . '%');
                     });
-            });
+                });
+            } else {
+                // If there's only one part, search for it as a product name and brand
+                $products = $products->where(function ($query) use ($searchTerm) {
+                    $query->where('product_name', 'like', '%' . $searchTerm . '%')
+                        ->orWhere('product_name_german', 'like', '%' . $searchTerm . '%')
+                        ->orWhere('product_name_italian', 'like', '%' . $searchTerm . '%')
+                        ->orWhere('product_name_french', 'like', '%' . $searchTerm . '%')
+                        ->orWhere('product_name_spanish', 'like', '%' . $searchTerm . '%')
+                        // Also search products by brand name
+                        ->orWhereHas('brand', function ($q) use ($searchTerm) {
+                            $q->where('brand_name', 'like', '%' . $searchTerm . '%');
+                        });
+                });
+            }
 
             // Append the search term for maintaining it in pagination links
             $append['product_search'] = $searchTerm;
@@ -759,6 +783,7 @@ class HomeController extends Controller
         // Return the view with the data
         return view('front.product', compact('products', 'categories', 'brand'));
     }
+
 
 
     public function categories(){
