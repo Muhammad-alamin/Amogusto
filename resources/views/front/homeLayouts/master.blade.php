@@ -92,7 +92,7 @@
                         $categories = DB::table('categories')->get();
                     @endphp
                     @foreach($categories as $category)
-                    <li class="has-submenu">
+                    <li class="has-submenu" style="position: relative; !important">
                         @if (app()->getLocale() == 'gr')
                             <a href="{{ route('category.product', encrypt($category->id)) }}" class="category-link" style="color: white;">{{ $category->category_name_german }}</a>
                         @elseif (app()->getLocale() == 'it')
@@ -107,7 +107,7 @@
                         @php
                             $child_sub_cat = DB::table('child_sub_categories')->where('parent_category_id',$category->id)->get();
                         @endphp
-                        <ul class="submenu">
+                        <ul class="submenu" style="position: relative; !important">
                             @foreach ($child_sub_cat as $each_cild_sub)
                             @if (app()->getLocale() == 'gr')
                                 <li><a href="{{ route('childSubCategory.product', encrypt($each_cild_sub->id)) }}">{{ $each_cild_sub->child_sub_cat_name_german }}</a></li>
@@ -125,9 +125,9 @@
                         </ul>
                     </li>
                     @endforeach
-                    <li class="has-submenu">
+                    <li class="has-submenu" style="position: relative; !important">
                         <a href="javascript:void(0)" class="category-link" style="color: white;">@lang('public.brand_name')</a>
-                        <ul class="submenu">
+                        <ul class="submenu" style="position: relative; !important">
                             @php
                                 $brands = DB::table('brands')->get();
                             @endphp

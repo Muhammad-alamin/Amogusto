@@ -748,6 +748,7 @@ class HomeController extends Controller
                 $brandTerm = $searchParts[0];
                 $productTerm = implode(' ', array_slice($searchParts, 1));
 
+                dd($productTerm);
                 // Search for products with matching brand and product name
                 $products = $products->where(function ($query) use ($brandTerm, $productTerm) {
                     $query->whereHas('brand', function ($subQuery) use ($brandTerm) {
@@ -791,8 +792,6 @@ class HomeController extends Controller
 }
 
     
-
-
     public function categories(){
        $data ['categories'] = Category::all();
        return view('front.all-categories',$data);
