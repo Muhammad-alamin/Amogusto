@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Model\DeliveryCharge;
+use App\ShippingCharge; // Assuming the correct namespace and model name
 use Illuminate\Http\Request;
 
 class DeliveryChargeController extends Controller
@@ -15,8 +15,8 @@ class DeliveryChargeController extends Controller
      */
     public function index()
     {
-        $data ['deliveryCharge'] = DeliveryCharge::all();
-        return view('admin.delivery_charge.index',$data);
+        $data['deliveryCharges'] = ShippingCharge::all(); // Fetch all shipping charges
+        return view('admin.delivery_charge.index', $data);
     }
 
     /**
@@ -37,37 +37,22 @@ class DeliveryChargeController extends Controller
      */
     public function store(Request $request)
     {
-        if (auth()->user()->demo_id == 1) {
-            session()->flash('error', 'Demo account are not change anything! thanks');
-            return redirect()->route('delivery_charge.index');
-        }
-        else
-        {
-            $request->validate([
-                'delivery_location' => 'required',
-                'delivery_amount' => 'required'
-            ]);
+        // Validate the form inputs
+        $request->validate([
+            'delivery_product_quantity' => 'required|numeric',
+            'range' => 'required|string',
+            'delivery_product_price' => 'required|numeric',
+        ]);
 
-            $deliveryCharge = new DeliveryCharge();
+        // Save the new shipping charge
+        $shippingCharge = new ShippingCharge();
+        $shippingCharge->delivery_product_quantity = $request->delivery_product_quantity;
+        $shippingCharge->range = $request->range;
+        $shippingCharge->delivery_product_price = $request->delivery_product_price;
+        $shippingCharge->save();
 
-            $deliveryCharge->delivery_location = $request->delivery_location;
-            $deliveryCharge->delivery_amount = $request->delivery_amount;
-
-            $deliveryCharge->save();
-            session()->flash('success', 'Shipping Charge Created Successfully');
-            return redirect()->route('delivery_charge.index');
-        }
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
+        session()->flash('success', 'Shipping Charge Created Successfully');
+        return redirect()->route('delivery_charge.index');
     }
 
     /**
@@ -78,9 +63,8 @@ class DeliveryChargeController extends Controller
      */
     public function edit($id)
     {
-        $d_id = decrypt($id);
-        $deliveryCharge = DeliveryCharge::find($d_id);
-        return view('admin.delivery_charge.edit')->with('deliveryCharge',$deliveryCharge);
+        $deliveryCharge = ShippingCharge::findOrFail(decrypt($id));
+        return view('admin.delivery_charge.edit', compact('deliveryCharge'));
     }
 
     /**
@@ -92,26 +76,22 @@ class DeliveryChargeController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if (auth()->user()->demo_id == 1) {
-            session()->flash('error', 'Demo account are not change anything! thanks');
-            return redirect()->route('delivery_charge.index');
-        }
-        else
-        {
-            $d_id = decrypt($id);
-            $request->validate([
-                'delivery_location' => 'required',
-                'delivery_amount' => 'required'
-            ]);
+        // Validate the form inputs
+        $request->validate([
+            'delivery_product_quantity' => 'required|numeric',
+            'range' => 'required|string',
+            'delivery_product_price' => 'required|numeric',
+        ]);
 
-            $deliveryCharge = DeliveryCharge::find($d_id);
-            $deliveryCharge->delivery_location = $request->delivery_location;
-            $deliveryCharge->delivery_amount = $request->delivery_amount;
+        // Update the existing shipping charge
+        $shippingCharge = ShippingCharge::findOrFail(decrypt($id));
+        $shippingCharge->delivery_product_quantity = $request->delivery_product_quantity;
+        $shippingCharge->range = $request->range;
+        $shippingCharge->delivery_product_price = $request->delivery_product_price;
+        $shippingCharge->save();
 
-            $deliveryCharge->save();
-            session()->flash('success', 'Shipping Charge Updated Successfully');
-            return redirect()->route('delivery_charge.index');
-        }
+        session()->flash('success', 'Shipping Charge Updated Successfully');
+        return redirect()->route('delivery_charge.index');
     }
 
     /**
@@ -120,22 +100,12 @@ class DeliveryChargeController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
-    {
-
-    }
     public function delete($id)
     {
-        if (auth()->user()->demo_id == 1) {
-            session()->flash('error', 'Demo account are not change anything! thanks');
-            return redirect()->route('delivery_charge.index');
-        }
-        else
-        {
-            $d_id = decrypt($id);
-            DeliveryCharge::destroy($d_id);
-            session()->flash('success', 'Shipping Charge Deleted Successfully');
-            return redirect()->route('delivery_charge.index');
-        }
+        $shippingCharge = ShippingCharge::findOrFail(decrypt($id));
+        $shippingCharge->delete();
+
+        session()->flash('success', 'Shipping Charge Deleted Successfully');
+        return redirect()->route('delivery_charge.index');
     }
 }

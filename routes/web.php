@@ -123,6 +123,15 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
     Route::resource('delivery_charge', 'Admin\DeliveryChargeController');
     Route::get('admin/delivery_charge/delete/{id}', 'Admin\DeliveryChargeController@delete')->name('admin.delivery_charge.delete');
 
+        //vat
+        Route::get('admin/vat/create', 'Admin\VatController@create')->name('admin.vat.create');
+        Route::post('admin/vat/store', 'Admin\VatController@store')->name('admin.vat.store');
+        Route::get('admin/vat/list', 'Admin\VatController@index')->name('admin.vat.index');
+        Route::get('admin/vat/edit/{id}', 'Admin\VatController@edit')->name('admin.vat.edit');
+        Route::post('admin/vat/update/{id}', 'Admin\VatController@update')->name('admin.vat.update');
+        Route::get('admin/vat/delete/{id}', 'Admin\VatController@delete')->name('admin.vat.delete');
+
+    
     //Sub Category
     Route::resource('sub-category', 'Admin\SubCategoryController');
 
@@ -384,6 +393,8 @@ Route::middleware('auth','prevent-back-history')->group(function (){
     Route::get('/address','Front\DashboardController@address')->name('customer.address');
     Route::get('/edit-address/{id}','Front\DashboardController@edit')->name('customer.edit.address');
     Route::post('/address/update/{id}','Front\DashboardController@update')->name('customer.address.update');
+    Route::post('/get-vat-rate', 'Front\CheckoutController@getVatRate');
+
 });
 
 //Product Search

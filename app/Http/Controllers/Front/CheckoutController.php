@@ -7,7 +7,7 @@ use App\Model\BillingAddress;
 use App\Model\Brand;
 use App\Model\Cart;
 use App\Model\Category;
-use App\Model\DeliveryCharge;
+use App\ShippingCharge;
 use App\Model\Order;
 use App\Model\OrderDetails;
 use App\Model\Product;
@@ -18,34 +18,105 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Stripe\Stripe;
+use App\Model\Vat;
+
 
 
 class CheckoutController extends Controller
 {
-    public function index(Request $request){
+//     public function index(Request $request){
+//             $data = $request->all();
+// //        echo "<pre>";print_r($data);die;
+//         $session_id = Session::get('session_id');
+//         if (Auth::check()){
+//             $user_id = Auth::user()->id;
+//             $userInformation = User::findorFail($user_id);
+// //            $delivery_charge = $request['delivery_charge'];
+//             $delivery_charge = DeliveryCharge::all();;
+//             $user_email = Auth::user()->email;
+//             $userDetails = User::find($user_id);
+//             $userCart = DB::table('carts')->where(['session_id' =>$session_id])->get();
+//             $cartItem = Cart::where('session_id',$session_id)->sum('pro_quantity');
+//             foreach($userCart as $key=>$product){
+//                 $productDetails = Product::where('id',$product->pro_id)->first();
+//                 $userCart[$key]->image = $productDetails->product_thumbnail_image;
+//             }
+//            // return view('wayshop.products.order_review')->with(compact('userDetails','shippingDetails','userCart'));
+//             return view('front.checkout')->with(compact('userInformation','userDetails','userCart','delivery_charge','cartItem') );
+//         }
+//         else{
+//             return view('front.checkout');
+//         }
+//     }
+
+        public function index(Request $request)
+        {
             $data = $request->all();
-//        echo "<pre>";print_r($data);die;
-        $session_id = Session::get('session_id');
-        if (Auth::check()){
-            $user_id = Auth::user()->id;
-            $userInformation = User::findorFail($user_id);
-//            $delivery_charge = $request['delivery_charge'];
-            $delivery_charge = DeliveryCharge::all();;
-            $user_email = Auth::user()->email;
-            $userDetails = User::find($user_id);
-            $userCart = DB::table('carts')->where(['session_id' =>$session_id])->get();
-            $cartItem = Cart::where('session_id',$session_id)->sum('pro_quantity');
-            foreach($userCart as $key=>$product){
-                $productDetails = Product::where('id',$product->pro_id)->first();
-                $userCart[$key]->image = $productDetails->product_thumbnail_image;
+            $session_id = Session::get('session_id');
+
+            if (Auth::check()) {
+                $user_id = Auth::user()->id;
+                $userInformation = User::findOrFail($user_id);
+                $delivery_charge = ShippingCharge::all(); // Fetch all shipping charges
+                $user_email = Auth::user()->email;
+                $userDetails = User::find($user_id);
+                $userCart = DB::table('carts')->where(['session_id' => $session_id])->get();
+                $cartItem = Cart::where('session_id', $session_id)->sum('pro_quantity');
+
+                // Attach product images to each cart item
+                foreach ($userCart as $key => $product) {
+                    $productDetails = Product::where('id', $product->pro_id)->first();
+                    $userCart[$key]->image = $productDetails->product_thumbnail_image;
+                }
+
+                // Calculate total cart quantity
+                $total_quantity = $userCart->sum('pro_quantity');
+
+                // Determine applicable shipping charge
+                $shipping_charge = 0;
+                foreach ($delivery_charge as $charge) {
+                    if ($charge->range === '<=' && $total_quantity <= $charge->delivery_product_quantity) {
+                        $shipping_charge = $charge->delivery_product_price;
+                        break;
+                    } elseif ($charge->range === '=' && $total_quantity == $charge->delivery_product_quantity) {
+                        $shipping_charge = $charge->delivery_product_price;
+                        break;
+                    } elseif ($charge->range === '>=' && $total_quantity >= $charge->delivery_product_quantity) {
+                        $shipping_charge = $charge->delivery_product_price;
+                        break;
+                    }
+                }
+
+                // Calculate total amount and grand total
+                $total_amount = $userCart->sum(function ($cartItem) {
+                    return $cartItem->pro_price * $cartItem->pro_quantity;
+                });
+
+                $coupon_amount = Session::get('CouponAmount', 0);
+                $grand_total = $total_amount - $coupon_amount + $shipping_charge;
+
+                return view('front.checkout')->with(compact('userInformation', 'userDetails', 'userCart', 'delivery_charge', 'cartItem', 'shipping_charge', 'grand_total'));
+            } else {
+                return view('front.checkout');
             }
-           // return view('wayshop.products.order_review')->with(compact('userDetails','shippingDetails','userCart'));
-            return view('front.checkout')->with(compact('userInformation','userDetails','userCart','delivery_charge','cartItem') );
         }
-        else{
-            return view('front.checkout');
+
+
+        public function getVatRate(Request $request)
+        {
+            $country = $request->input('country');
+
+            // Retrieve VAT rate based on the country
+            $vat = Vat::where('tax_location', $country)->first();
+            
+            // Return the VAT percentage as JSON
+            if ($vat) {
+                return response()->json(['vat_percentage' => $vat->tax_percentage]);
+            } else {
+                return response()->json(['vat_percentage' => 0]); // Default if not found
+            }
         }
-    }
+
 
         public function store(Request $request){
 
@@ -61,6 +132,7 @@ class CheckoutController extends Controller
                     $billingAddress->name = $request->billing_name;
                     $billingAddress->email = $request->billing_email;
                     $billingAddress->mobile = $request->billing_mobile;
+                    $billingAddress->country = $request->billing_country;
                     $billingAddress->address = $request->billing_address;
                     $billingAddress->city = $request->billing_city;
                     $billingAddress->state = $request->billing_state;
@@ -95,7 +167,13 @@ class CheckoutController extends Controller
                         $coupon_amount = Session::get('CouponAmount');
                     }
         
-                    $main_total = $data['grand_total'] + $data['ajax_delivery_charge'];
+                    $main_total = $data['grand_total'] - $data['shipping_charge'];
+
+                     // Retrieve VAT rate based on the country
+                    $vat = Vat::where('tax_location', $request->billing_country)->first();
+                    // Calculate VAT Percentage and Amount
+                    $vat_percentage = $vat->tax_percentage; // For example, VAT is 20%
+                    $vat_amount = number_format(($main_total * $vat_percentage) / 100, 2, '.', ''); // Format to two decimal places
         
                     // echo "<pre>";print_r($data);
                     $order = new Order();
@@ -119,7 +197,9 @@ class CheckoutController extends Controller
                     $order->product_price = $data['product_price'];
                     $order->payment_method = 'card';
                     $order->grand_total = $main_total;
-                    $order->delivery_charge = $data['ajax_delivery_charge'];
+                    $order->delivery_charge = $data['shipping_charge'];
+                    $order->vat_amount = $vat_amount;
+                    $order->vat_percentage = $vat_percentage;
                     $order->order_date = date('d/m/Y');
                     $order->order_month = date('F');
                     $order->order_year = date('Y');
@@ -156,6 +236,7 @@ class CheckoutController extends Controller
                 $billingAddress->email = $request->billing_email;
                 $billingAddress->mobile = $request->billing_mobile;
                 $billingAddress->address = $request->billing_address;
+                $billingAddress->country = $request->billing_country;
                 $billingAddress->city = $request->billing_city;
                 $billingAddress->state = $request->billing_state;
                 $billingAddress->zip = $request->billing_zip;
@@ -187,54 +268,59 @@ class CheckoutController extends Controller
 
                 // Set your Stripe API key
                 Stripe::setApiKey(config('services.stripe.secret'));
-                    $encryptedOrderId = encrypt($order->id); // Encrypt the order ID
-                    // Calculate the total amount after applying the coupon
-                    $totalAmountAfterCoupon = ($data['grand_total']);
-                    // ...
-        
-                    // Create a new Stripe Checkout Session
-                    $session = \Stripe\Checkout\Session::create([
-                        'shipping_address_collection' => ['allowed_countries' => ['DE', 'IT', 'FR', 'ES']],
-                        'shipping_options' => [
-                            [
-                                'shipping_rate_data' => [
-                                    'type' => 'fixed_amount',
-                                    'fixed_amount' => ['amount' => $data['ajax_delivery_charge'] * 100, 'currency' => 'eur'],
-                                    'display_name' => 'Cost of shipping',
-                                ],
+                $encryptedOrderId = encrypt($order->id); // Encrypt the order ID
+
+                // Calculate the total amount after applying the coupon
+                $totalAmountAfterCoupon = ($data['grand_total'] - $data['shipping_charge'] + $vat_amount);
+
+                // Create a new Stripe Checkout Session
+                $session = \Stripe\Checkout\Session::create([
+                    'shipping_address_collection' => ['allowed_countries' => ['DE', 'IT', 'FR', 'ES']],
+                    'shipping_options' => [
+                        [
+                            'shipping_rate_data' => [
+                                'type' => 'fixed_amount',
+                                'fixed_amount' => ['amount' => $data['shipping_charge'] * 100, 'currency' => 'eur'],
+                                'display_name' => 'Versandkosten', // 'Cost of shipping' in German
                             ],
                         ],
-                        'metadata' => ['order_id' => $order->order_id],
-                        'line_items' => [
-                            [
-                                'price_data' => [
-                                    'currency' => 'eur',
-                                    'product_data' => ['name' => 'Your Product Amount'],
-                                    'unit_amount' => $totalAmountAfterCoupon * 100, // Amount after applying the coupon
-                                ],
-                                'quantity' => 1, // Adjust the quantity if necessary
+                    ],
+                    'line_items' => [
+                        [
+                            'price_data' => [
+                                'currency' => 'eur',
+                                'product_data' => ['name' => 'Produktbetrag'], // 'Your Product Amount' in German
+                                'unit_amount' => ($data['grand_total'] - $data['shipping_charge']) * 100, // Amount excluding shipping and tax
                             ],
+                            'quantity' => 1,
                         ],
-                        'locale' => 'de', // Set locale to German
+                        // Add a separate line item for the VAT amount
+                        [
+                            'price_data' => [
+                                'currency' => 'eur',
+                                'product_data' => ['name' => 'MwSt. (Steuer)'], // 'VAT (Tax)' in German
+                                'unit_amount' => round($vat_amount * 100), // Round the VAT amount to the nearest cent
+                            ],
+                            'quantity' => 1,
+                        ],
+                    ],
+                    'locale' => 'de', // Set locale to German
+                    'metadata' => [
+                        'order_id' => $order->order_id,
+                    ],
+                    'payment_intent_data' => [
                         'metadata' => [
-                            'order_id' =>  $order->order_id,
-        
-                        ],
-        
-                        'payment_intent_data' => [
-                            'metadata' => [
-                                'order_id' =>  $order->order_id,
-                            ]
-                        ],
-        
-                        'mode' => 'payment',
-                        'success_url' => route('success',['order' => $encryptedOrderId]),
-                        'cancel_url' => route('cancel'),
-                    ]);
-        
+                            'order_id' => $order->order_id,
+                        ]
+                    ],
+                    'mode' => 'payment',
+                    'success_url' => route('success', ['order' => $encryptedOrderId]),
+                    'cancel_url' => route('cancel'),
+                ]);
+
                 // Redirect the user to the Stripe Checkout page
                 return redirect()->away($session->url);
-        
+
             }
         }
 

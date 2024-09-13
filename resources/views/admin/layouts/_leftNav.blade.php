@@ -221,6 +221,21 @@
                         </ul><!-- .nk-menu-sub -->
                     </li><!-- .nk-menu-item -->
 
+                    <li class="nk-menu-item has-sub">
+                        <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
+                            <span class="nk-menu-icon"><em class="icon ni ni-move"></em></span>
+                            <span class="nk-menu-text">VAT</span>
+                        </a>
+                        <ul class="nk-menu-sub">
+                            <li class="nk-menu-item">
+                                <a href="{{route('admin.vat.create')}}" class="nk-menu-link @if(request()->routeIs('admin.vat.create'))  active @endif"><span class="nk-menu-text">Create Vat</span></a>
+                            </li>
+                            <li class="nk-menu-item">
+                                <a href="{{route('admin.vat.index')}}" class="nk-menu-link @if(request()->routeIs('admin.vat.index'))  active @endif"><span class="nk-menu-text">Vat List</span></a>
+                            </li>
+                        </ul><!-- .nk-menu-sub -->
+                    </li><!-- .nk-menu-item -->
+
                     {{-- <li class="nk-menu-item has-sub">
                         <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-note-add-fill"></em></span>

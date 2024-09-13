@@ -2696,61 +2696,29 @@
                                             </tr>
                                         </tbody>
                                         <tfoot>
-                                            @if(!empty($delivery_charge))
-                                            <tr class="shipping-methods">
-                                                <td colspan="2" class="text-left">
-                                                    <br>
-                                                    <ul class="shipping-methods mb-2">
-                                                        <li>
-                                                            <label class="shipping-title text-dark font-weight-bold">@lang('public.shipping_charge')</label>
-                                                        </li>
-                                                        <li>
-                                                            @foreach($delivery_charge as $eachDeliveryCharge)
-                                                            @if (app()->getLocale() == 'gr')
-                                                            <div class="form-check">
-                                                                <br>
-                                                                <input class="form-check-input delivery_charge_ajax" type="radio" name="ajax_delivery_charge" data-value="{{ $eachDeliveryCharge->delivery_amount }}" total_amount="{{ $total }}" value="{{ $eachDeliveryCharge->delivery_amount }}" required>
-                                                                <label for="" class="form-check-label">{{ $eachDeliveryCharge->delivery_location_german }} {{ $eachDeliveryCharge->delivery_amount }} euro</label>
-                                                            </div>
-                                                            @elseif (app()->getLocale() == 'it')
-                                                            <div class="form-check">
-                                                                <br>
-                                                                <input class="form-check-input delivery_charge_ajax" type="radio" name="ajax_delivery_charge" data-value="{{ $eachDeliveryCharge->delivery_amount }}" total_amount="{{ $total }}" value="{{ $eachDeliveryCharge->delivery_amount }}" required>
-                                                                <label for="" class="form-check-label">{{ $eachDeliveryCharge->delivery_location_italian }} {{ $eachDeliveryCharge->delivery_amount }} euro</label>
-                                                            </div>
-                                                            @elseif (app()->getLocale() == 'fr')
-                                                            <div class="form-check">
-                                                                <br>
-                                                                <input class="form-check-input delivery_charge_ajax" type="radio" name="ajax_delivery_charge" data-value="{{ $eachDeliveryCharge->delivery_amount }}" total_amount="{{ $total }}" value="{{ $eachDeliveryCharge->delivery_amount }}" required>
-                                                                <label for="" class="form-check-label">{{ $eachDeliveryCharge->delivery_location_french }} {{ $eachDeliveryCharge->delivery_amount }} euro</label>
-                                                            </div>
-                                                            @elseif (app()->getLocale() == 'sp')
-                                                            <div class="form-check">
-                                                                <br>
-                                                                <input class="form-check-input delivery_charge_ajax" type="radio" name="ajax_delivery_charge" data-value="{{ $eachDeliveryCharge->delivery_amount }}" total_amount="{{ $total }}" value="{{ $eachDeliveryCharge->delivery_amount }}" required>
-                                                                <label for="" class="form-check-label">{{ $eachDeliveryCharge->delivery_location_spanish }} {{ $eachDeliveryCharge->delivery_amount }} euro</label>
-                                                            </div>
-                                                            @else
-                                                            <div class="form-check">
-                                                                <br>
-                                                                <input class="form-check-input delivery_charge_ajax" type="radio" name="ajax_delivery_charge" data-value="{{ $eachDeliveryCharge->delivery_amount }}" total_amount="{{ $total }}" value="{{ $eachDeliveryCharge->delivery_amount }}" required>
-                                                                <label for="" class="form-check-label">{{ $eachDeliveryCharge->delivery_location }} {{ $eachDeliveryCharge->delivery_amount }} euro</label>
-                                                            </div>
-                                                            @endif
+                                            <!-- Row for VAT Percentage -->
+                                        <tr id="vat_row" style="display: none;">
+                                            <td class="product-name">VAT (%)<i class="fas fa-plus"></i></td>
+                                            <td class="product-total" id="vat_percentage">0%</td>
+                                        </tr>
 
-                                                            @endforeach
-                                                        </li>
-                                                        <br>
-                                                    </ul>
-                                                </td>
-                                            </tr>
-                                            @endif
+                                        <!-- Row for VAT Amount -->
+                                        <tr id="vat_amount_row" style="display: none;">
+                                            <td class="product-name">VAT Amount<i class="fas fa-plus"></i></td>
+                                            <td class="product-total" id="vat_amount">€ 0.00</td>
+                                        </tr>
+                                        @if(!empty($shipping_charge))
+                                        <tr class="shipping-methods">
+                                            <td class="product-name">@lang('public.shipping_charge')<i class="fas fa-plus"></i></td>
+                                            <td class="product-total">€ {{ number_format($shipping_charge, 2) }}</td>
+                                        </tr>
+                                        @endif
                                             <tr class="order-total">
                                                 <th>
                                                     <b>@lang('public.total')</b>
                                                 </th>
                                                 <td>
-                                                    <b class="grand_total">€ {{ $grand_total = $total_amount - Session::get('CouponAmount') }}</b>
+                                                <b class="grand_total" id="total_amount">€ {{ number_format($total_amount - Session::get('CouponAmount', 0) + $shipping_charge, 2) }}</b>
                                                 </td>
                                             </tr>
                                         </tfoot>
@@ -2786,7 +2754,10 @@
                     <input type="hidden" value="{{ $category_id }}" name="category_id">
                     <input type="hidden" value="{{ $grand_total }}" name="grand_total">
                     <input type="hidden" value="{{ $product_amount }}" name="product_price">
-                    <input type="hidden" value="{{ $delivery_charge }}" name="delivery_charge">
+                    <!-- Subtotal and Shipping Charge hidden inputs -->
+                    <input type="hidden" id="subtotal" value="{{ $total_amount - Session::get('CouponAmount', 0) }}">
+                    <input type="hidden" id="shipping_charge" name="shipping_charge" value="{{ $shipping_charge }}">
+                    <!-- <input type="hidden" value="{{ $shipping_charge }}" name="shipping_charge"> -->
                 </form>
                 @endif
             </div>

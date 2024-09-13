@@ -12,61 +12,48 @@
                             <div class="col-lg-8">
                                 <div class="card">
                                     <div class="card-inner">
-                                        <form action="{{route('delivery_charge.update', encrypt($deliveryCharge->id))}}" method="post" class="gy-3" enctype="multipart/form-data">
+                                        <form action="{{ route('delivery_charge.update', encrypt($deliveryCharge->id)) }}" method="post" class="gy-3" enctype="multipart/form-data">
                                             @csrf
                                             @method('put')
+                                            
                                             <div class="row g-3 align-center">
-                                                <div class="col-lg-12">
+                                                <div class="col-lg-10">
                                                     <div class="form-group">
                                                         <div class="form-control-wrap">
-                                                            <label for="name" class="form-label">Delivery Location</label>
-                                                            <input type="text" class="form-control" name="delivery_location" id="title" value="{{old('delivery_location', isset($deliveryCharge)?$deliveryCharge->delivery_location:null)}}" placeholder="Enter Delivery Location">
-                                                            @error('delivery_location')<i class="text-danger">{{$message}}</i>@enderror
+                                                            <label for="delivery_product_quantity" class="form-label">Select Quantity</label>
+                                                            <input type="text" class="form-control" name="delivery_product_quantity" id="delivery_product_quantity" value="{{ old('delivery_product_quantity', $deliveryCharge->delivery_product_quantity) }}" placeholder="Enter Shipping Product Quantity">
+                                                            @error('delivery_product_quantity')<i class="text-danger">{{ $message }}</i>@enderror
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="row g-3 align-center">
-                                                <div class="col-lg-10">
-                                                    <div class="form-group">
-                                                        <label for="delivery_location_german" class="form-label">Delivery Location (German)</label>
-                                                        <input type="text" class="form-control" name="delivery_location_german" id="delivery_location_german" value="{{ old('delivery_location_german', $deliveryCharge->delivery_location_german) }}" placeholder="Enter Delivery Location (German)">
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="row g-3 align-center">
-                                                <div class="col-lg-10">
-                                                    <div class="form-group">
-                                                        <label for="delivery_location_italian" class="form-label">Delivery Location (Italian)</label>
-                                                        <input type="text" class="form-control" name="delivery_location_italian" id="delivery_location_italian" value="{{ old('delivery_location_italian', $deliveryCharge->delivery_location_italian) }}" placeholder="Enter Delivery Location (Italian)">
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="row g-3 align-center">
-                                                <div class="col-lg-10">
-                                                    <div class="form-group">
-                                                        <label for="delivery_location_french" class="form-label">Delivery Location (French)</label>
-                                                        <input type="text" class="form-control" name="delivery_location_french" id="delivery_location_french" value="{{ old('delivery_location_french', $deliveryCharge->delivery_location_french) }}" placeholder="Enter Delivery Location (French)">
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="row g-3 align-center">
-                                                <div class="col-lg-10">
-                                                    <div class="form-group">
-                                                        <label for="delivery_location_spanish" class="form-label">Delivery Location (Spanish)</label>
-                                                        <input type="text" class="form-control" name="delivery_location_spanish" id="delivery_location_spanish" value="{{ old('delivery_location_spanish', $deliveryCharge->delivery_location_spanish) }}" placeholder="Enter Delivery Location (Spanish)">
-                                                    </div>
-                                                </div>
-                                            </div>
                                             
-                                            <div class="form-group">
-                                                <div class="form-control-wrap">
-                                                    <label for="name" class="form-label">Delivery Amount</label>
-                                                    <input type="text" class="form-control" name="delivery_amount" id="title" value="{{old('delivery_amount', isset($deliveryCharge)?$deliveryCharge->delivery_amount:null)}}" placeholder="Enter Delivery Amount">
-                                                    @error('delivery_amount')<i class="text-danger">{{$message}}</i>@enderror
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <label class="form-label">Select Range</label>
+                                                        <div class="form-control-wrap">
+                                                            <div class="form-control-select">
+                                                                <select class="form-control" id="range" name="range">
+                                                                    <option disabled="">Select Range</option>
+                                                                    <option value="<" {{ old('range', $deliveryCharge->range) == '<=' ? 'selected' : '' }}>Less than (&lt;)</option>
+                                                                    <option value="=" {{ old('range', $deliveryCharge->range) == '=' ? 'selected' : '' }}>Equal (==)</option>
+                                                                    <option value=">" {{ old('range', $deliveryCharge->range) == '>=' ? 'selected' : '' }}>More than (&gt;)</option>
+                                                                </select>
+                                                                @error('range')<i class="text-danger">{{ $message }}</i>@enderror
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <label for="delivery_product_price" class="form-label">Select Price</label>
+                                                        <input type="text" class="form-control" name="delivery_product_price" id="delivery_product_price" value="{{ old('delivery_product_price', $deliveryCharge->delivery_product_price) }}" placeholder="Enter Shipping Price">
+                                                        @error('delivery_product_price')<i class="text-danger">{{ $message }}</i>@enderror
+                                                    </div>
                                                 </div>
                                             </div>
 

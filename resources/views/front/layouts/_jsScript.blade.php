@@ -35,6 +35,51 @@
 <script src="{{asset('front/assets/js/TimeCircles.js')}}"></script>
 
 <script>
+$(document).ready(function() {
+    // When billing country is changed
+    $('#billing_country').change(function() {
+        var country = $(this).val(); // Get the selected billing country
+
+        // AJAX request to fetch VAT percentage based on the selected country
+        $.ajax({
+            url: '/get-vat-rate', // Your route to get the VAT rate
+            type: 'POST',
+            data: {
+                country: country,
+                _token: '{{ csrf_token() }}' // CSRF token for security
+            },
+            success: function(response) {
+                // Parse the required values
+                var subtotal = parseFloat($('#subtotal').val()) || 0; // Get subtotal value
+                var vatPercentage = parseFloat(response.vat_percentage) || 0; // Get VAT percentage
+                var vatAmount = (subtotal * vatPercentage) / 100; // Calculate VAT amount
+                var shippingCharge = parseFloat($('#shipping_charge').val()) || 0; // Get shipping charge value
+                var couponDiscount = parseFloat('{{ Session::get('CouponAmount', 0) }}') || 0;
+
+                // Calculate the grand total
+                var grandTotal = subtotal + vatAmount + shippingCharge;
+
+                // Update VAT percentage and amount in the display
+                $('#vat_percentage').text(vatPercentage + '%');
+                $('#vat_amount').text('€ ' + vatAmount.toFixed(2));
+                $('#vat_row').show(); // Show the VAT percentage row
+                $('#vat_amount_row').show(); // Show the VAT amount row
+
+                // Update the grand total display
+                $('#total_amount').text('€ ' + grandTotal.toFixed(2));
+            },
+            error: function(xhr) {
+                console.log('Error:', xhr.responseText); // Error handling
+            }
+        });
+    });
+});
+</script>
+
+
+
+
+<script>
 
     $(document).ready(function() {
         $('#summernote').summernote();
@@ -442,47 +487,47 @@
     //     $(".grand_total").html("$" +grand_total);
     // });
 
-    // Calculate shipping charges and update grand total with AJAX
-    $(document).ready(function () {
+    // // Calculate shipping charges and update grand total with AJAX
+    // $(document).ready(function () {
 
-    // Variable to store the previously selected shipping charge
-    var previousShippingCharge = 0;
+    // // Variable to store the previously selected shipping charge
+    // var previousShippingCharge = 0;
 
-    $("body").on("click", ".delivery_charge_ajax", function () {
+    // $("body").on("click", ".delivery_charge_ajax", function () {
 
-        var newShippingCharge = $(this).data("value");
-        var token = $("meta[name='csrf-token']").attr("content");
+    //     var newShippingCharge = $(this).data("value");
+    //     var token = $("meta[name='csrf-token']").attr("content");
 
-        $.ajax({
-            method: 'POST',
-            url: '/del-charge-ajax',
-            data: {
-                _token: token,
-                delivery_Charge: newShippingCharge,
-            },
-            success: function (data) {
-                // Get the current grand total
-                var total_price = $(".grand_total").text().replace('€', '').trim(); // Get current total price from the displayed grand total
-                var currentGrandTotal = parseFloat(total_price);
+    //     $.ajax({
+    //         method: 'POST',
+    //         url: '/del-charge-ajax',
+    //         data: {
+    //             _token: token,
+    //             delivery_Charge: newShippingCharge,
+    //         },
+    //         success: function (data) {
+    //             // Get the current grand total
+    //             var total_price = $(".grand_total").text().replace('€', '').trim(); // Get current total price from the displayed grand total
+    //             var currentGrandTotal = parseFloat(total_price);
                 
-                // Calculate the new grand total
-                var grand_total = currentGrandTotal - previousShippingCharge + newShippingCharge;
+    //             // Calculate the new grand total
+    //             var grand_total = currentGrandTotal - previousShippingCharge + newShippingCharge;
 
-                // Update the grand total
-                $(".grand_total").html("€" + grand_total.toFixed(2));
+    //             // Update the grand total
+    //             $(".grand_total").html("€" + grand_total.toFixed(2));
 
-                // Store the new shipping charge as the previous one
-                previousShippingCharge = newShippingCharge;
-            },
-            error: function (xhr, status, error) {
-                console.error("AJAX Error: " + status + " - " + error);
-                alert("There was an error processing your request. Please try again.");
-            }
-        });
+    //             // Store the new shipping charge as the previous one
+    //             previousShippingCharge = newShippingCharge;
+    //         },
+    //         error: function (xhr, status, error) {
+    //             console.error("AJAX Error: " + status + " - " + error);
+    //             alert("There was an error processing your request. Please try again.");
+    //         }
+    //     });
 
-    });
+    // });
 
-    });
+    // });
 
 
     //
