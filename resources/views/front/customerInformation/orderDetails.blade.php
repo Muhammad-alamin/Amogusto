@@ -1,6 +1,13 @@
 @extends('front.layouts.master')
 @section('content')
 
+<style>
+    .button-right {
+    display: flex;
+    justify-content: flex-end;
+}
+</style>
+
     <!-- Start of Main -->
     <main class="main">
         <!-- Start of Page Header -->
@@ -157,6 +164,13 @@
                         <div class="tab-pane active order">
                             <div class="order-details-wrapper mb-5">
                                 <h4 class="title text-uppercase ls-25 mb-5">@lang('public.order_details')</h4>
+                                <div class="button-right mb-3">
+                                    <li class="nk-block-tools-opt">
+                                        <a href="{{route('front.invoice',\Illuminate\Support\Facades\Crypt::encryptString($order->id))}}" class="btn btn-primary">
+                                            <span>Generate Invoice</span>
+                                        </a>
+                                    </li>
+                                </div>
                                 <table class="order-table">
                                     <thead>
                                     <tr>

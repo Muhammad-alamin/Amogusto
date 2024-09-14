@@ -395,6 +395,12 @@ Route::middleware('auth','prevent-back-history')->group(function (){
     Route::post('/address/update/{id}','Front\DashboardController@update')->name('customer.address.update');
     Route::post('/get-vat-rate', 'Front\CheckoutController@getVatRate');
 
+    //front Invoice
+    Route::get('front/invoice/{id}', 'Front\DashboardController@invoice')->name('front.invoice');
+
+    //front Invoice print
+    Route::get('front/print/{id}','Front\DashboardController@invoicePrint')->name('front.invoice-print');
+
 });
 
 //Product Search

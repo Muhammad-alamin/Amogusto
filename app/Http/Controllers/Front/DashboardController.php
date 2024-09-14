@@ -35,6 +35,18 @@ class DashboardController extends Controller
        return view('front.customerInformation.orders',$data);
    }
 
+
+    public function invoice($id){
+        $order_id = Crypt::decryptString($id);
+        $data['invoices'] = Order::with('order_details')->find($order_id);
+        return view('front.customerInformation.invoice',$data);
+    }
+
+    public function invoicePrint($id){
+        $order_id = Crypt::decryptString($id);
+        $data['invoices'] = Order::with('order_details')->find($order_id);
+        return view('front.customerInformation.invoicePrint',$data);
+    }
    public function details($id){
        $order_id = Crypt::decryptString($id);
 
