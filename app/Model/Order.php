@@ -19,8 +19,9 @@ class Order extends Model
     const PAYMENT_STATUS_PAID = 'paid';
     const PAYMENT_STATUS_UNPAID = 'unpaid';
 
-    public function order_details(){
-        return $this->hasMany(OrderDetails::class,'order_id');
+    public function order_details()
+    {
+        return $this->hasMany(OrderDetails::class, 'order_id');
     }
     public function brandCommission(){
         return $this->hasMany(BrandCommission::class,'brand_id');

@@ -396,10 +396,10 @@ Route::middleware('auth','prevent-back-history')->group(function (){
     Route::post('/get-vat-rate', 'Front\CheckoutController@getVatRate');
 
     //front Invoice
-    Route::get('front/invoice/{id}', 'Front\DashboardController@invoice')->name('front.invoice');
+    Route::get('front/invoice/{id}', 'Front\DashboardController@invoice')->name('front.invoice')->middleware('localization');
 
     //front Invoice print
-    Route::get('front/print/{id}','Front\DashboardController@invoicePrint')->name('front.invoice-print');
+    Route::get('front/print/{id}','Front\DashboardController@invoicePrint')->name('front.invoice-print')->middleware('localization');
 
 });
 

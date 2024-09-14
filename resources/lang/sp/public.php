@@ -338,10 +338,19 @@ return [
     'stock_not_available' => 'Stock no disponible.',
     'minimum_quantity' => 'Debes añadir al menos 20 productos al carrito.',
 
-
-
-
-
-
+    'invoice_to' => 'Factura A',
+    'invoice' => 'Factura',
+    'invoice_id' => 'ID de Factura',
+    'date' => 'Fecha',
+    'product' => 'Producto',
+    'price' => 'Precio',
+    'quantity' => 'Cantidad',
+    'amount' => 'Monto',
+    'subtotal' => 'Subtotal',
+    'shipping_charge' => 'Gastos de Envío',
+    'coupon_amount' => 'Monto del Cupón',
+    'vat' => 'IVA',
+    'grand_total' => 'Total General',
+    'invoice_note' => 'La factura fue creada en una computadora y es válida sin firma ni sello.',
 
 ];

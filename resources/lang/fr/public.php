@@ -399,10 +399,20 @@ return [
     'product_exists' => 'Produit déjà dans le panier.',
     'stock_not_available' => 'Stock non disponible.',
     'minimum_quantity' => 'Vous devez ajouter au moins 20 produits au panier.',
-
-
-
-
+    'invoice_to' => 'Facture À',
+    'invoice' => 'Facture',
+    'invoice_id' => 'ID de Facture',
+    'date' => 'Date',
+    'product' => 'Produit',
+    'price' => 'Prix',
+    'quantity' => 'Quantité',
+    'amount' => 'Montant',
+    'subtotal' => 'Sous-total',
+    'shipping_charge' => 'Frais de Livraison',
+    'coupon_amount' => 'Montant du Coupon',
+    'vat' => 'TVA',
+    'grand_total' => 'Total Général',
+    'invoice_note' => 'La facture a été créée sur un ordinateur et est valable sans signature ni sceau.',
 
 
 

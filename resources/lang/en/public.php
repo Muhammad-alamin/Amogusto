@@ -499,8 +499,19 @@ return [
     'stock_not_available' => 'Stock not available.',
     'minimum_quantity' => 'You must add at least 20 products to the cart.',
 
-
-
-
+    'invoice_to' => 'Invoice To',
+    'invoice' => 'Invoice',
+    'invoice_id' => 'Invoice ID',
+    'date' => 'Date',
+    'product' => 'Product',
+    'price' => 'Price',
+    'quantity' => 'Quantity',
+    'amount' => 'Amount',
+    'subtotal' => 'Subtotal',
+    'shipping_charge' => 'Shipping Charge',
+    'coupon_amount' => 'Coupon Amount',
+    'vat' => 'Vat',
+    'grand_total' => 'Grand Total',
+    'invoice_note' => 'Invoice was created on a computer and is valid without the signature and seal.',
 
 ];

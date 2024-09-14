@@ -11,9 +11,10 @@ class OrderDetails extends Model
 //    {
 //        return $this->belongsTo(Order::class, 'id');
 //    }
-    public function product(){
-        return $this->belongsTo(Product::class);
+    public function product() {
+        return $this->belongsTo(Product::class, 'product_id');
     }
+
 
     public function brandCommission(){
         return $this->belongsTo(BrandCommission::class,'brand_id');

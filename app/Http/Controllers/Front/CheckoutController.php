@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Stripe\Stripe;
 use App\Model\Vat;
+use App\InvoiceNumber; // Make sure to import the InvoiceNumber model
+
 
 
 
@@ -175,6 +177,19 @@ class CheckoutController extends Controller
                     $vat_percentage = $vat->tax_percentage; // For example, VAT is 20%
                     $vat_amount = number_format(($main_total * $vat_percentage) / 100, 2, '.', ''); // Format to two decimal places
         
+                    // Generate a new invoice ID
+                    $invoiceNumberRecord = InvoiceNumber::first();
+                    if (!$invoiceNumberRecord) {
+                        $invoiceNumberRecord = new InvoiceNumber();
+                        $invoiceNumberRecord->last_invoice_number = 1;
+                        $invoiceNumberRecord->save();
+                        $newInvoiceId = 1;
+                    } else {
+                        $newInvoiceId = $invoiceNumberRecord->last_invoice_number + 1;
+                        $invoiceNumberRecord->last_invoice_number = $newInvoiceId;
+                        $invoiceNumberRecord->save();
+                    }
+
                     // echo "<pre>";print_r($data);
                     $order = new Order();
                     $order->order_id = 'O-' . time();
@@ -182,7 +197,7 @@ class CheckoutController extends Controller
                     $order->brand_id = $data['brand_id'];
                     $order->vendor_id = $vendor_id->user_id;
                     $order->category_id = $data['category_id'];
-                    $order->invoice_id = time();
+                    $order->invoice_id = $newInvoiceId; // Use the sequential invoice ID
                     $order->user_email = $user_email;
                     $order->full_name = $shippingDetails->shipping_name;
                     $order->address = $shippingDetails->shipping_address;
@@ -226,8 +241,8 @@ class CheckoutController extends Controller
                     $cartPro->product_price = $pro->pro_price;
                     $cartPro->product_qty = $pro->pro_quantity;
                     $cartPro->save();
-        
-        
+                }
+                
                 $billingAddress = new BillingAddress();
         
                 $billingAddress->user_id = Auth::user()->id;
@@ -320,8 +335,6 @@ class CheckoutController extends Controller
 
                 // Redirect the user to the Stripe Checkout page
                 return redirect()->away($session->url);
-
-            }
         }
 
             public function success(Request $request, $encryptedOrderId){

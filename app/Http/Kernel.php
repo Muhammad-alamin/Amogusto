@@ -71,5 +71,6 @@ class Kernel extends HttpKernel
         'vendor'=> VendorMiddleware::class,
         'admin'=> AdminMiddleware::class,
         'prevent-back-history' => \App\Http\Middleware\PreventBackHistory::class,
+        'localization' => \App\Http\Middleware\LocalizationMiddleware::class,
     ];
 }

@@ -505,9 +505,20 @@ return [
     'product_exists' => 'Produkt bereits im Warenkorb.',
     'stock_not_available' => 'Lagerbestand nicht verfügbar.',
     'minimum_quantity' => 'Sie müssen mindestens 20 Produkte in den Warenkorb legen.',
-
-
-
+    'invoice_to' => 'Rechnung An',
+    'invoice' => 'Rechnung',
+    'invoice_id' => 'Rechnungs-ID',
+    'date' => 'Datum',
+    'product' => 'Produkt',
+    'price' => 'Preis',
+    'quantity' => 'Menge',
+    'amount' => 'Betrag',
+    'subtotal' => 'Zwischensumme',
+    'shipping_charge' => 'Versandkosten',
+    'coupon_amount' => 'Gutscheinbetrag',
+    'vat' => 'MwSt',
+    'grand_total' => 'Gesamtsumme',
+    'invoice_note' => 'Die Rechnung wurde am Computer erstellt und ist ohne Unterschrift und Siegel gültig.',
 
 
 ];
