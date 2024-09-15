@@ -40,10 +40,7 @@
                                 <label>@lang('public.country_region') *</label>
                                 <div class="select-box">
                                     <select name="billing_country" id="billing_country" class="form-control form-control-md" required>
-                                        @if($userInformation->country != null)
-                                        <option value="{{ $userInformation->country }}">{{ $userInformation->country }}</option>
-                                        @else
-                                        <option value="" disabled>@lang('public.country')</option>
+                                        <option value="{{ $userInformation->country }}" selected>{{ $userInformation->country }}</option>
                                         @if (app()->getLocale() == 'gr')
                                         <option value="Afghanistan">Afghanistan</option>
                                         <option value="Åland Islands">Åland-Inseln</option>
@@ -1278,7 +1275,6 @@
                                                             <option value="Yemen">Yemen</option>
                                                             <option value="Zambia">Zambia</option>
                                                             <option value="Zimbabwe">Zimbabwe</option>
-                                        @endif
                                         @endif
                                     </select>
                                     @error('billing_country')<i class="text-danger">{{ $message }}</i>@enderror
@@ -2698,13 +2694,13 @@
                                         <tfoot>
                                             <!-- Row for VAT Percentage -->
                                         <tr id="vat_row" style="display: none;">
-                                            <td class="product-name">VAT (%)<i class="fas fa-plus"></i></td>
+                                            <td class="product-name">@lang('public.vat') (%)<i class="fas fa-plus"></i></td>
                                             <td class="product-total" id="vat_percentage">0%</td>
                                         </tr>
 
                                         <!-- Row for VAT Amount -->
                                         <tr id="vat_amount_row" style="display: none;">
-                                            <td class="product-name">VAT Amount<i class="fas fa-plus"></i></td>
+                                            <td class="product-name">@lang('public.vat')<i class="fas fa-plus"></i></td>
                                             <td class="product-total" id="vat_amount">€ 0.00</td>
                                         </tr>
                                         @if(!empty($shipping_charge))

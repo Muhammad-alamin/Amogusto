@@ -413,6 +413,8 @@ return [
     'vat' => 'TVA',
     'grand_total' => 'Total Général',
     'invoice_note' => 'La facture a été créée sur un ordinateur et est valable sans signature ni sceau.',
+    'generate_invoice' => 'Générer la Facture',
+
 
 
 

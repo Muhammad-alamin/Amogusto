@@ -91,7 +91,7 @@
                                         <td class="order-status">@lang('public.Delivered')</td>
                                         @endif
                                     <td class="order-total">
-                                        <span class="order-price">{{$order->grand_total}}</span>
+                                        <span class="order-price">{{$order->grand_total + $order->delivery_charge + $order->vat_amount}}</span>
                                     </td>
                                     <td class="order-action">
                                         <a href="{{route('customer.orders.details', \Illuminate\Support\Facades\Crypt::encryptString($order->id))}}"

@@ -352,5 +352,7 @@ return [
     'vat' => 'IVA',
     'grand_total' => 'Total General',
     'invoice_note' => 'La factura fue creada en una computadora y es válida sin firma ni sello.',
+    'generate_invoice' => 'Generar Factura',
+
 
 ];

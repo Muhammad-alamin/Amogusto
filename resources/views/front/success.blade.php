@@ -40,7 +40,7 @@
                 </li>
                 <li>
                     <label>@lang('public.total')</label>
-                    <strong>{{number_format(Session::get('grand_total'))}}</strong>
+                    <strong>€ {{number_format(Session::get('grand_total') + Session::get('delivery_charge') + Session::get('vat_amount'),2)}}</strong>
                 </li>
                 <li>
                     <label>@lang('public.payment_method')</label>
@@ -51,7 +51,19 @@
             </ul>
             <!-- End of Order View -->
 
-            <a href="{{route('Home')}}" class="btn btn-success btn-rounded btn-icon-left btn-back mt-6"><i class="w-icon-long-arrow-left"></i>@lang('public.continue_shopping')</a>
+            <!-- Button Alignment: Continue Shopping on the left, Generate Invoice on the right -->
+            <div class="d-flex justify-content-between mt-6">
+                <!-- Continue Shopping Button -->
+                <a href="{{route('Home')}}" class="btn btn-success btn-rounded btn-icon-left btn-back">
+                    <i class="w-icon-long-arrow-left"></i>@lang('public.continue_shopping')
+                </a>
+
+                <!-- Generate Invoice Button -->
+                <a href="{{route('front.invoice',\Illuminate\Support\Facades\Crypt::encryptString(Session::get('order_table_id')))}}" class="btn btn-primary">
+                <span>@lang('public.generate_invoice')</span>
+                </a>
+            </div>
+            <!-- End of Button Alignment -->
         </div>
     </div>
     <!-- End of PageContent -->
@@ -65,6 +77,8 @@ Session::forget('order_id');
 Session::forget('status');
 Session::forget('date');
 Session::forget('grand_total');
+Session::forget('delivery_charge');
+Session::forget('vat_amount');
 Session::forget('payment_method');
 
 ?>

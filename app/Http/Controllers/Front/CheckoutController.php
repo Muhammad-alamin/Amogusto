@@ -366,9 +366,12 @@ class CheckoutController extends Controller
         
         
                 Session::put('order_id',$order->order_id);
+                Session::put('order_table_id',$order->id);
                 Session::put('status',$order->status);
                 Session::put('date',date('d/m/Y'));
                 Session::put('grand_total',$order['grand_total']);
+                Session::put('delivery_charge',$order['delivery_charge']);
+                Session::put('vat_amount',$order['vat_amount']);
                 Session::put('payment_method','card');
                 Session::forget('session_id');
         

@@ -513,5 +513,7 @@ return [
     'vat' => 'Vat',
     'grand_total' => 'Grand Total',
     'invoice_note' => 'Invoice was created on a computer and is valid without the signature and seal.',
+    'generate_invoice' => 'Generate Invoice',
+
 
 ];

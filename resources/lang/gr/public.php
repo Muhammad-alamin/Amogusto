@@ -519,6 +519,8 @@ return [
     'vat' => 'MwSt',
     'grand_total' => 'Gesamtsumme',
     'invoice_note' => 'Die Rechnung wurde am Computer erstellt und ist ohne Unterschrift und Siegel gültig.',
+    'generate_invoice' => 'Rechnung Erstellen',
+
 
 
 ];

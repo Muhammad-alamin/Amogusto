@@ -36,10 +36,8 @@
 
 <script>
 $(document).ready(function() {
-    // When billing country is changed
-    $('#billing_country').change(function() {
-        var country = $(this).val(); // Get the selected billing country
-
+    // Function to fetch VAT rate based on selected country
+    function fetchVatRate(country) {
         // AJAX request to fetch VAT percentage based on the selected country
         $.ajax({
             url: '/get-vat-rate', // Your route to get the VAT rate
@@ -72,7 +70,19 @@ $(document).ready(function() {
                 console.log('Error:', xhr.responseText); // Error handling
             }
         });
+    }
+
+    // When billing country is changed
+    $('#billing_country').change(function() {
+        var country = $(this).val(); // Get the selected billing country
+        fetchVatRate(country); // Fetch VAT rate based on the selected country
     });
+
+    // On page load, check if a country is already selected
+    var selectedCountry = $('#billing_country').val();
+    if (selectedCountry) {
+        fetchVatRate(selectedCountry); // Fetch VAT rate for the pre-selected country
+    }
 });
 </script>
 

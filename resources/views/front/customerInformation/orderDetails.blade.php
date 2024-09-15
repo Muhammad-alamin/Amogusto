@@ -7,7 +7,6 @@
     justify-content: flex-end;
 }
 </style>
-
     <!-- Start of Main -->
     <main class="main">
         <!-- Start of Page Header -->
@@ -167,7 +166,7 @@
                                 <div class="button-right mb-3">
                                     <li class="nk-block-tools-opt">
                                         <a href="{{route('front.invoice',\Illuminate\Support\Facades\Crypt::encryptString($order->id))}}" class="btn btn-primary">
-                                            <span>Generate Invoice</span>
+                                        <span>@lang('public.generate_invoice')</span>
                                         </a>
                                     </li>
                                 </div>
@@ -200,6 +199,14 @@
                                         <td>{{ number_format($orders->delivery_charge, 2) }}</td>
                                     </tr>
                                     <tr>
+                                        <th>@lang('public.vat'):</th>
+                                        @if($orders->vat_amount == null)
+                                            <td>0.00</td>
+                                        @else
+                                            <td>{{ number_format($orders->vat_amount, 2) }}</td>
+                                        @endif
+                                    </tr>
+                                    <tr>
                                         <th>@lang('public.coupon_amount'):</th>
                                         @if($orders->coupon_amount == null)
                                             <td>0.00</td>
@@ -223,7 +230,7 @@
                                     </tr>
                                     <tr class="total">
                                         <th class="border-no">@lang('public.total'):</th>
-                                        <td class="border-no">{{ number_format($total_amount - $orders->coupon_amount + $orders->delivery_charge, 2) }}</td>
+                                        <td class="border-no">{{ number_format($total_amount - $orders->coupon_amount + $orders->delivery_charge + $orders->vat_amount, 2) }}</td>
                                     </tr>
                                     </tfoot>
                                 </table>
