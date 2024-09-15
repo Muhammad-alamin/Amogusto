@@ -109,6 +109,14 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
             // Route::get('admin/child-sub-category/delete/{id}', 'Admin\ChildSubCategoryController@deleteChildSubCat')->name('admin.child-sub-category.delete');
 
 
+    //professional category route
+    Route::get('admin/professional_category/create', 'Admin\ProfessionalCategoryController@create')->name('admin.professional_category.create');
+    Route::post('admin/professional_category/store', 'Admin\ProfessionalCategoryController@store')->name('admin.professional_category.store');
+    Route::get('admin/professional_category/list', 'Admin\ProfessionalCategoryController@index')->name('admin.professional_category.index');
+    Route::get('admin/professional_category/edit/{id}', 'Admin\ProfessionalCategoryController@edit')->name('admin.professional_category.edit');
+    Route::post('admin/professional_category/update/{id}', 'Admin\ProfessionalCategoryController@update')->name('admin.professional_category.update');
+    Route::get('admin/professional_category/delete/{id}', 'Admin\ProfessionalCategoryController@delete')->name('admin.professional_category.delete');
+    
     //Advertisement-banner
     Route::resource('advertisement-banner', 'Admin\BannerController');
     Route::get('advertisement-banner/delete/{id}', 'Admin\BannerController@deleteBanner')->name('advertisement-banner.delete');

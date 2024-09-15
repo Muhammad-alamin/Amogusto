@@ -180,7 +180,21 @@
                                             <div class="product-meta">
                                                 <div class="product-categories">
                                                     @lang('public.category'):
-                                                    <span class="product-category"><a href="#">{{$product->category->category_name}}</a></span>
+                                                    @if (app()->getLocale() == 'gr')
+                                                    <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name_german}}</a></span>
+
+                                                        @elseif (app()->getLocale() == 'it')
+                                                        <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name_italian}}</a></span>
+        
+                                                        @elseif (app()->getLocale() == 'fr')
+                                                        <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name_french}}</a></span>
+        
+                                                        @elseif (app()->getLocale() == 'sp')
+                                                        <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name_spanish}}</a></span>
+        
+                                                        @else
+                                                        <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name}}</a></span>
+                                                        @endif
                                                 </div>
                                                 <div class="product-sku">
                                                     @lang('public.sku'): <span>{{$product->sku}}</span>
@@ -573,8 +587,8 @@
                                                         <input type="hidden" value="{{$related_product->product_name}}" name="pro_name">
                                                         <input type="hidden" value="{{$related_product->product_code}}" name="pro_code">
                                                         <input type="hidden" id="price" value="{{$related_product->product_regular_price}}" name="pro_price">
-                                                        <?php $attributes = \App\Model\Attributes::where('product_id',$related_product->id)->count(); ?>
-                                                        @if($attributes > 0 )
+                                                         <?php $attributes = \App\Model\Attributes::where('product_id',$related_product->id)->count(); ?>
+                                                        <!--@if($attributes > 0 )
                                                             <a href="{{route('product.details',encrypt($related_product->id))}}" class="btn-product-icon w-icon-hamburger " title="@lang('public.add_to_cart')">
                                                             </a>
                                                         @elseif($related_product->product_quantity < 1)
@@ -591,7 +605,7 @@
                                                                     data-product_name="{{$related_product->product_name}}"
                                                                     data-product_code="{{$related_product->product_code}}">
                                                             </button>
-                                                        @endif
+                                                        @endif -->
                                                         @php($countWishlist = 0 )
                                                         @if(\Illuminate\Support\Facades\Auth::check())
                                                             @php($countWishlist = \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $related_product->id ])->count())

@@ -52,7 +52,7 @@
                     @else
                         <h3 class="banner-title text-white text-uppercase font-weight-bolder ls-normal">Geschäft</h3>
                     @endif
-                    <a href="shop-banner-sidebar.html" class="btn btn-dark btn-rounded btn-icon-right">@lang('public.discover_now')<i class="w-icon-long-arrow-right"></i></a>
+                    <a href="{{ route('front.shop') }}" class="btn btn-dark btn-rounded btn-icon-right">@lang('public.discover_now')<i class="w-icon-long-arrow-right"></i></a>
                 </div>
              </div>
             <br>

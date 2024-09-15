@@ -153,6 +153,25 @@
                             </li>
                         </ul><!-- .nk-menu-sub -->
                     </li><!-- .nk-menu-item -->
+
+                    <li class="nk-menu-item has-sub">
+                        <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
+                            <span class="nk-menu-icon"><em class="ni ni-menu-squared"></em></span>
+                            <span class="nk-menu-text">Professional Category</span>
+                        </a>
+                        <ul class="nk-menu-sub">
+                            <li class="nk-menu-item">
+                                <a href="{{route('admin.professional_category.create')}}" class="nk-menu-link @if(request()->routeIs('admin.professional_category.create'))  active @endif">
+                                    <span class="nk-menu-text">Professional Category Create</span>
+                                </a>
+                            </li>
+                            <li class="nk-menu-item">
+                                <a href="{{route('admin.professional_category.index')}}" class="nk-menu-link @if(request()->routeIs('admin.professional_category.index'))  active @endif">
+                                    <span class="nk-menu-text">Professional Category List</span>
+                                </a>
+                            </li>
+                        </ul><!-- .nk-menu-sub -->
+                    </li><!-- .nk-menu-item -->
                     <li class="nk-menu-item has-sub">
                         <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="ni ni-user-add-fill"></em></span>
