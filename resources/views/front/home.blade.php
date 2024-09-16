@@ -253,8 +253,60 @@
             </div>
             
             <!-- End of Swiper Container -->
-            
+             
+            <div class="top-categories-wrapper appear-animate fadeIn appear-animation-visible" style="animation-duration: 1.2s;">
+                <h2 class="title title-center text-capitalize pt-7 mb-7">@lang('public.top_categories')</h2>
+                <div class="pl-2 pr-2">
+                <div class="swiper-container swiper-theme " data-swiper-options="{
+                        'spaceBetween': 20,
+                        'slidesPerView': 2,
+                        'breakpoints': {
+                            '576': {
+                                'slidesPerView': 3
+                            },
+                            '768': {
+                                'slidesPerView': 4
+                            },
+                            '992': {
+                                'slidesPerView': 5
+                            },
+                            '1200': {
+                                'slidesPerView': 6
+                            }
+                        }
+                    }">
+                        <div class="swiper-wrapper row cols-xl-6 cols-lg-5 cols-md-4 cols-sm-3 cols-2">
+                            @foreach($professional_categories as $professional_category)    
+                            <div class="swiper-slide category category-classic category-absolute overlay-zoom br-xs">
+                                <a href="shop-banner-sidebar.html">
+                                    <figure class="category-media">
+                                        <img src="{{asset($professional_category->category_image)}}" alt="Category" width="190" height="184">
+                                    </figure>
+                                </a>
+                                <div class="category-content">
+                                @if (app()->getLocale() == 'gr')
+                                <h4 class="category-name">{{$professional_category->professional_category_name_german}}</h4>
+                                @elseif (app()->getLocale() == 'it')
+                                <h4 class="category-name">{{$professional_category->professional_category_name_italian}}</h4>
 
+                                @elseif (app()->getLocale() == 'fr')
+                                <h4 class="category-name">{{$professional_category->professional_category_name_french}}</h4>
+
+                                @elseif (app()->getLocale() == 'sp')
+                                <h4 class="category-name">{{$professional_category->professional_category_name_spanish}}</h4>
+
+                                @else
+                                <h4 class="category-name">{{$professional_category->professional_category_name}}</h4>
+                                @endif
+                                </div>
+                            </div>
+                            @endforeach 
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </div>
+            <br>
             <!-- End of Tab Content -->
             <section class="white-section appear-animate">
                 <div class="container mb-2">

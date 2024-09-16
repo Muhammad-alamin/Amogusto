@@ -4,59 +4,63 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Model\Professionalcategory; // Model for the professional categories
+use App\Model\Professionalcategory;
 use Illuminate\Support\Facades\Storage;
 
 class ProfessionalCategoryController extends Controller
 {
-    // Index method to show the list of professional categories
     public function index()
     {
         $data['professional_categories'] = Professionalcategory::all();
         return view('admin.professional_category.index', $data);
     }
 
-    // Show the form to create a new professional category
     public function create()
     {
         return view('admin.professional_category.create');
     }
 
-    // Store a new professional category in the database
     public function store(Request $request)
     {
-        // Validate form data
         $request->validate([
             'professional_category_name' => 'required|string|max:255',
             'professional_category_name_german' => 'nullable|string|max:255',
             'professional_category_name_italian' => 'nullable|string|max:255',
             'professional_category_name_french' => 'nullable|string|max:255',
             'professional_category_name_spanish' => 'nullable|string|max:255',
+            'title' => 'nullable|string|max:255',
+            'title_name_german' => 'nullable|string|max:255',
+            'title_name_italian' => 'nullable|string|max:255',
+            'title_name_french' => 'nullable|string|max:255',
+            'title_name_spanish' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'description_name_german' => 'nullable|string',
+            'description_name_italian' => 'nullable|string',
+            'description_name_french' => 'nullable|string',
+            'description_name_spanish' => 'nullable|string',
+            'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp',
             'professional_category_image' => 'nullable|image|mimes:jpeg,png,jpg,webp',
         ]);
 
-        
-        // Create and save the professional category
         $category = new Professionalcategory();
-        $category->professional_category_name = $request->professional_category_name;
-        $category->professional_category_name_german = $request->professional_category_name_german;
-        $category->professional_category_name_italian = $request->professional_category_name_italian;
-        $category->professional_category_name_french = $request->professional_category_name_french;
-        $category->professional_category_name_spanish = $request->professional_category_name_spanish;
+        $category->fill($request->all());
 
-        if ($request->hasFile('professional_category_image')){
+        // Handle Banner Upload
+        if ($request->hasFile('banner')) {
+            $bannerPath = 'images/banner';
+            $banner = $request->file('banner');
+            $bannerName = time() . '-' . $banner->getClientOriginalName();
+            $banner->move($bannerPath, $bannerName);
+            $category->banner = $bannerPath . '/' . $bannerName;
+        }
 
-            $path = 'images/professional_category_image';
-            $img = $request->file('professional_category_image');
-            $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
-            $img->move($path,$file_name);
-
-            if ($category->category_image != null && file_exists($category->category_image)){
-                unlink($category->category_image);
-            }
-
-            $category->category_image = $path .'/'. $file_name;
-
+        // Handle Category Image Upload
+        if ($request->hasFile('professional_category_image')) {
+            $imagePath = 'images/professional_category_image';
+            $image = $request->file('professional_category_image');
+            $imageName = time() . '-' . $image->getClientOriginalName();
+            $image->move($imagePath, $imageName);
+            $category->category_image = $imagePath . '/' . $imageName;
         }
 
         $category->save();
@@ -64,70 +68,86 @@ class ProfessionalCategoryController extends Controller
         return redirect()->route('admin.professional_category.index')->with('success', 'Professional category created successfully.');
     }
 
-    // Show the form to edit an existing professional category
     public function edit($id)
     {
-        $professionalCategory = Professionalcategory::findOrFail($id);
-        return view('admin.professional_category.edit', compact('professionalCategory'));
+        $category = Professionalcategory::findOrFail($id);
+        return view('admin.professional_category.edit', compact('category'));
     }
-    
 
-    // Update an existing professional category
     public function update(Request $request, $id)
     {
-        // Validate form data
         $request->validate([
             'professional_category_name' => 'required|string|max:255',
             'professional_category_name_german' => 'nullable|string|max:255',
             'professional_category_name_italian' => 'nullable|string|max:255',
             'professional_category_name_french' => 'nullable|string|max:255',
             'professional_category_name_spanish' => 'nullable|string|max:255',
+            'title' => 'nullable|string|max:255',
+            'title_name_german' => 'nullable|string|max:255',
+            'title_name_italian' => 'nullable|string|max:255',
+            'title_name_french' => 'nullable|string|max:255',
+            'title_name_spanish' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'description_name_german' => 'nullable|string',
+            'description_name_italian' => 'nullable|string',
+            'description_name_french' => 'nullable|string',
+            'description_name_spanish' => 'nullable|string',
+            'banner' => 'nullable|image|mimes:jpeg,png,jpg,webp',
             'professional_category_image' => 'nullable|image|mimes:jpeg,png,jpg,webp',
         ]);
 
         $category = Professionalcategory::findOrFail($id);
+        $category->fill($request->all());
 
-        
+        // Update Banner if uploaded
+        if ($request->hasFile('banner')) {
+            $bannerPath = 'images/banner';
+            $banner = $request->file('banner');
+            $bannerName = time() . '-' . $banner->getClientOriginalName();
+            $banner->move($bannerPath, $bannerName);
 
-        // Update the category fields
-        $category->professional_category_name = $request->professional_category_name;
-        $category->professional_category_name_german = $request->professional_category_name_german;
-        $category->professional_category_name_italian = $request->professional_category_name_italian;
-        $category->professional_category_name_french = $request->professional_category_name_french;
-        $category->professional_category_name_spanish = $request->professional_category_name_spanish;
+            // Delete old banner if exists
+            if ($category->banner && file_exists($category->banner)) {
+                unlink($category->banner);
+            }
 
-        if ($request->hasFile('professional_category_image')){
+            $category->banner = $bannerPath . '/' . $bannerName;
+        }
 
-            $path = 'images/professional_category_image';
-            $img = $request->file('professional_category_image');
-            $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
-            $img->move($path,$file_name);
+        // Update Category Image if uploaded
+        if ($request->hasFile('professional_category_image')) {
+            $imagePath = 'images/professional_category_image';
+            $image = $request->file('professional_category_image');
+            $imageName = time() . '-' . $image->getClientOriginalName();
+            $image->move($imagePath, $imageName);
 
-            if ($category->category_image != null && file_exists($category->category_image)){
+            // Delete old image if exists
+            if ($category->category_image && file_exists($category->category_image)) {
                 unlink($category->category_image);
             }
 
-            $category->category_image = $path .'/'. $file_name;
-
+            $category->category_image = $imagePath . '/' . $imageName;
         }
 
         $category->save();
 
-        
         return redirect()->route('admin.professional_category.index')->with('success', 'Professional category updated successfully.');
     }
 
-    // Delete an existing professional category
     public function delete($id)
     {
         $category = Professionalcategory::findOrFail($id);
 
-        // Delete the image if exists
-        if ($category->category_image) {
-            Storage::disk('public')->delete($category->category_image);
+        // Delete banner if exists
+        if ($category->banner && file_exists($category->banner)) {
+            unlink($category->banner);
         }
 
-        // Delete the category
+        // Delete category image if exists
+        if ($category->category_image && file_exists($category->category_image)) {
+            unlink($category->category_image);
+        }
+
         $category->delete();
 
         return redirect()->route('admin.professional_category.index')->with('success', 'Professional category deleted successfully.');

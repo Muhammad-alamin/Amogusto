@@ -116,6 +116,14 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
     Route::get('admin/professional_category/edit/{id}', 'Admin\ProfessionalCategoryController@edit')->name('admin.professional_category.edit');
     Route::post('admin/professional_category/update/{id}', 'Admin\ProfessionalCategoryController@update')->name('admin.professional_category.update');
     Route::get('admin/professional_category/delete/{id}', 'Admin\ProfessionalCategoryController@delete')->name('admin.professional_category.delete');
+
+    //professional category product route
+    Route::get('admin/professional_category_product/create', 'Admin\ProfessionalCategoryProductController@create')->name('admin.professional_category_product.create');
+    Route::post('admin/professional_category_product/store', 'Admin\ProfessionalCategoryProductController@store')->name('admin.professional_category_product.store');
+    Route::get('admin/professional_category_product/list', 'Admin\ProfessionalCategoryProductController@index')->name('admin.professional_category_product.index');
+    Route::get('admin/professional_category_product/edit/{id}', 'Admin\ProfessionalCategoryProductController@edit')->name('admin.professional_category_product.edit');
+    Route::post('admin/professional_category_product/update/{id}', 'Admin\ProfessionalCategoryProductController@update')->name('admin.professional_category_product.update');
+    Route::get('admin/professional_category_product/delete/{id}', 'Admin\ProfessionalCategoryProductController@delete')->name('admin.professional_category_product.delete');
     
     //Advertisement-banner
     Route::resource('advertisement-banner', 'Admin\BannerController');

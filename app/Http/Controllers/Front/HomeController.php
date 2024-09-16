@@ -34,6 +34,8 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Symfony\Component\Console\Input\Input;
 use Illuminate\Support\Facades\Cache;
+use App\Model\Professionalcategory;
+
 
 
 class HomeController extends Controller
@@ -144,6 +146,10 @@ class HomeController extends Controller
 
         $data['marketing_banners'] = Cache::remember('marketing_banners', $cacheTime, function() {
             return Banner::orderBy('id', 'DESC')->limit(3)->get();
+        });
+
+        $data['professional_categories'] = Cache::remember('professional_categories', $cacheTime, function() {
+            return Professionalcategory::orderBy('id', 'DESC')->limit(5)->get();
         });
 
         $data['carts'] = Cache::remember('carts', $cacheTime, function() {
