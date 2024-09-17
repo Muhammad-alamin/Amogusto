@@ -73,6 +73,22 @@
                                                         @error('child_sub_cat_name_spanish')<i class="text-danger">{{$message}}</i>@enderror
                                                     </div>
                                                     <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="meta_title" class="form-label">Meta Title</label>
+                                                            <input type="text" class="form-control" name="meta_title" id="meta_title" placeholder="Enter Meta Title">
+                                                            @error('meta_title')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="meta_description" class="form-label">Meta Description</label>
+                                                            <textarea class="form-control" name="meta_description" id="meta_description" placeholder="Enter Meta Description"></textarea>
+                                                            @error('meta_description')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
                                                         <label class="form-label" for="default-06">Child Sub Category Image Upload</label>
                                                         <div class="form-control-wrap">
                                                             <div class="custom-file">

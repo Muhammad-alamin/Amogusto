@@ -9,14 +9,20 @@
 
     @if (isset($mainPageSeo->mainpage_seo_description))
     <meta name="description" content="{{ $mainPageSeo->mainpage_seo_description }}@hasSection('description') - @yield('description') @endif">
+    @else
+    <meta name="description" content="@hasSection('description') @yield('description') @endif">
     @endif
     @if (isset($mainPageSeo->mainpage_seo_keywords))
     <meta name="keywords" content="{{ $mainPageSeo->mainpage_seo_keywords }}@hasSection('keywords') - @yield('keywords') @endif">
+    @else
+    <meta name="keywords" content="@hasSection('keywords') @yield('keywords') @endif">
     @endif
     <meta name="author" content="">
 
     @if (isset($mainPageSeo->mainpage_seo_title))
     <title>{{ $mainPageSeo->mainpage_seo_title }}@hasSection('title') - @yield('title') @endif</title>
+    @else
+    <title>@hasSection('title') @yield('title') @endif</title>
     @endif
 
     <meta name="author" content="Amogusto Ecommerce Marketplace">

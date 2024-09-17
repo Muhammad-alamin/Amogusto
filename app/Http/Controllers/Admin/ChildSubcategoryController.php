@@ -50,6 +50,8 @@ class ChildSubcategoryController extends Controller
          $category->child_sub_cat_name_italian = $request->child_sub_cat_name_italian;
         $category->child_sub_cat_name_french = $request->child_sub_cat_name_french;
         $category->child_sub_cat_name_spanish = $request->child_sub_cat_name_spanish;
+        $category->meta_title = $request->meta_title;
+        $category->meta_description = $request->meta_description;
 
          if ($request->hasFile('image')){
 
@@ -89,6 +91,8 @@ class ChildSubcategoryController extends Controller
          $category->child_sub_cat_name_italian = $request->child_sub_cat_name_italian;
         $category->child_sub_cat_name_french = $request->child_sub_cat_name_french;
         $category->child_sub_cat_name_spanish = $request->child_sub_cat_name_spanish;
+        $category->meta_title = $request->meta_title;
+        $category->meta_description = $request->meta_description;
 
          if ($request->hasFile('image'))
             {

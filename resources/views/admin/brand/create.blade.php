@@ -52,6 +52,30 @@
                                             <div class="row g-3 align-center">
                                                 <div class="col-lg-10">
                                                     <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="meta_title" class="form-label">Meta Title</label>
+                                                            <input type="text" class="form-control" name="meta_title" id="meta_title" value="" placeholder="Enter Meta Title">
+                                                            @error('meta_title')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
+                                                        <div class="form-control-wrap">
+                                                            <label for="meta_description" class="form-label">Meta Description</label>
+                                                            <textarea class="form-control" name="meta_description" id="meta_description" placeholder="Enter Meta Description"></textarea>
+                                                            @error('meta_description')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="row g-3 align-center">
+                                                <div class="col-lg-10">
+                                                    <div class="form-group">
                                                         <label class="form-label" for="default-06">Upload Brand Image</label>
                                                         <div class="form-control-wrap">
                                                             <div class="custom-file">

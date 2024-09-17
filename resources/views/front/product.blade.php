@@ -2,6 +2,17 @@
 
 @section('content')
 
+@section('title')
+    @if (isset($category->meta_title))
+        {{$category->meta_title}}
+    @endif
+@endsection
+@section('description')
+    @if (isset($category->meta_description))
+        {{$category->meta_description}}
+    @endif
+@endsection
+
 <style>
     /* Adjust product image size for smaller screens */
     @media (max-width: 767px) {

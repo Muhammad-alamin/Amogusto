@@ -1,6 +1,17 @@
 @extends('front.layouts.master')
 @section('content')
 
+@section('title')
+    @if (isset($eachBrand->meta_title))
+        {{$eachBrand->meta_title}}
+    @endif
+@endsection
+@section('description')
+    @if (isset($eachBrand->meta_description))
+        {{$eachBrand->meta_description}}
+    @endif
+@endsection
+
 <style>
     /* Adjust product image size for smaller screens */
     @media (max-width: 767px) {

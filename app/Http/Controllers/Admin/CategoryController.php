@@ -57,6 +57,10 @@ class CategoryController extends Controller
             $category->category_name_french = $request->category_name_french;
             $category->category_name_spanish = $request->category_name_spanish;
 
+            // Handle meta fields
+            $category->meta_title = $request->meta_title;
+            $category->meta_description = $request->meta_description;
+
             if ($request->has('top_category'))
             {
                 $category->top_category = $request->top_category;
@@ -138,6 +142,10 @@ class CategoryController extends Controller
             $category->category_name_french = $request->category_name_french;
             $category->category_name_spanish = $request->category_name_spanish;
 
+
+             // Handle meta fields
+            $category->meta_title = $request->meta_title;
+            $category->meta_description = $request->meta_description;
 
             if ($request->has('top_category'))
             {

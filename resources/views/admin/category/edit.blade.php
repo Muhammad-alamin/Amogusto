@@ -70,6 +70,16 @@
                                                     </div>
                                                 </div>
                                             </div>
+
+                                            <div class="form-group">
+                                                <label for="meta_title">Meta Title</label>
+                                                <input type="text" name="meta_title" class="form-control" id="meta_title" value="{{ $category->meta_title }}">
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="meta_description">Meta Description</label>
+                                                <textarea name="meta_description" class="form-control" id="meta_description">{{ $category->meta_description }}</textarea>
+                                            </div>
                                             <div class="row g-3 align-center">
                                                 <div class="col-lg-10">
                                                     <div class="form-group">

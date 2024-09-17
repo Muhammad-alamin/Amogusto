@@ -59,6 +59,8 @@ class CreateBrandController extends Controller
             $brands->brand_name = $request->brand_name;
             $brands->brand_phone = $request->brand_phone;
             $brands->brand_address = $request->address;
+            $brands->meta_title = $request->meta_title;
+        $brands->meta_description = $request->meta_description;
 
             if ($request->hasFile('image')){
 
@@ -136,7 +138,6 @@ class CreateBrandController extends Controller
         {
             $request->validate([
                 'brand_name' => 'required',
-                'phone' => 'required|unique:brands,brand_phone,'.$id,
                 'address' => 'required',
                 'image' => 'mimes:jpeg,png',
             ]);
@@ -147,6 +148,8 @@ class CreateBrandController extends Controller
             $brands->brand_name = $request->brand_name;
             $brands->brand_phone = $request->phone;
             $brands->brand_address = $request->address;
+            $brands->meta_title = $request->meta_title;
+        $brands->meta_description = $request->meta_description;
 
             if ($request->hasFile('image')){
 
