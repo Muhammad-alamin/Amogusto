@@ -253,7 +253,7 @@
             </div>
             
             <!-- End of Swiper Container -->
-             
+             @if(isset($professional_categories))
             <div class="top-categories-wrapper appear-animate fadeIn appear-animation-visible" style="animation-duration: 1.2s;">
                 <h2 class="title title-center text-capitalize pt-7 mb-7">@lang('public.professional_category')</h2>
                 <div class="pl-2 pr-2">
@@ -307,6 +307,7 @@
                 </div>
             </div>
             <br>
+            @endif
             <!-- End of Tab Content -->
             <section class="white-section appear-animate">
                 <div class="container mb-2">
