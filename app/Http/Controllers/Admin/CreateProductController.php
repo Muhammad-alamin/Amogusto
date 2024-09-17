@@ -106,6 +106,15 @@ class CreateProductController extends Controller
             $data->product_status = $request->product_status;
             $data->product_approval = 'Approved';
 
+             // Set SEO attributes
+             $data->seo_title = $request->seo_title;
+             $data->seo_description = $request->seo_description;
+             // Handle keywords if stored as an array
+             if ($request->has('seo_keywords')) {
+                 $seoKeywords = json_encode($request->seo_keywords);
+                 $data->seo_keywords = $seoKeywords;
+             }
+
             if ($request->has('featured_product'))
             {
                 $data->featured_products = $request->featured_product;
@@ -259,6 +268,17 @@ class CreateProductController extends Controller
             $data->product_discount_amount = $request->product_discount_amount;
             $data->product_status = $request->product_status;
             $data->product_approval = 'Approved';
+
+            // Update SEO attributes
+            $data->seo_title = $request->seo_title;
+            $data->seo_description = $request->seo_description;
+            // Handle keywords if stored as an array
+            if ($request->has('seo_keywords')) {
+                $seoKeywords = json_encode($request->seo_keywords);
+                $data->seo_keywords = $seoKeywords;
+            } else {
+                $data->seo_keywords = null; // Set to null if not provided
+            }
 
             if ($request->has('featured_product'))
             {

@@ -26,4 +26,9 @@ class Professionalcategory extends Model
         'banner',
         'category_image',
     ];
+
+    public function ProfessionalCategoryProduct()
+    {
+        return $this->hasMany(ProfessionalCategoryProduct::class, 'professional_category_id');
+    }
 }

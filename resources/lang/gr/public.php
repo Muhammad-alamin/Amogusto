@@ -520,6 +520,9 @@ return [
     'grand_total' => 'Gesamtsumme',
     'invoice_note' => 'Die Rechnung wurde am Computer erstellt und ist ohne Unterschrift und Siegel gültig.',
     'generate_invoice' => 'Rechnung Erstellen',
+    'professional_category' => 'Professionelle Kategorie',
+    'home' => 'Startseite',
+    'professional_category_products' => 'Berufskategorie Produkte',
 
 
 

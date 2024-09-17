@@ -1,11 +1,24 @@
 <head>
+    <?php
+        $mainPageSeo = DB::table('home_page_seos')->first();
+    ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 
     <title>Amogusto E-Commerce-Marktplatz</title>
 
-    <meta name="keywords" content="Amogusto Ecommerce Marketplace">
-    <meta name="description" content="Amogusto Ecommerce Marketplace">
+    @if (isset($mainPageSeo->mainpage_seo_description))
+    <meta name="description" content="{{ $mainPageSeo->mainpage_seo_description }}@hasSection('description') - @yield('description') @endif">
+    @endif
+    @if (isset($mainPageSeo->mainpage_seo_keywords))
+    <meta name="keywords" content="{{ $mainPageSeo->mainpage_seo_keywords }}@hasSection('keywords') - @yield('keywords') @endif">
+    @endif
+    <meta name="author" content="">
+
+    @if (isset($mainPageSeo->mainpage_seo_title))
+    <title>{{ $mainPageSeo->mainpage_seo_title }}@hasSection('title') - @yield('title') @endif</title>
+    @endif
+
     <meta name="author" content="Amogusto Ecommerce Marketplace">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 

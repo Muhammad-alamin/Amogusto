@@ -413,6 +413,9 @@ return [
     'grand_total' => 'Totale Finale',
     'invoice_note' => 'La fattura è stata creata su un computer ed è valida senza firma e sigillo.',
     'generate_invoice' => 'Generare Fattura',
+    'professional_category' => 'Categoria Professionale',
+    'home' => 'Home',
+    'professional_category_products' => 'Prodotti della Categoria Professionale',
 
 
 ];

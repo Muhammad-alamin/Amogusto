@@ -214,21 +214,18 @@ class HomeController extends Controller
         return view('front.home', $data, $result, compact('products'));
     }
 
-////   public function loadMoreProduct(Request $request){
-////       if($request->ajax())
-////       {
-////             if ($request->id){
-////                 $products = Product::where('id','<',$request->id )->where('product_approval','=','Approved')->
-////                 where( 'product_status','=','Active')->orderBy('id','DESC')->limit(5)->get();
-////             }
-////             else{
-////
-////             }
-////             return response()->json($products);
-////       }
-////       return view('front.home',compact('products'));
-//
-//   }
+    public function professionalCategory($id)
+    {
+        $decrypt_id = decrypt($id);
+
+        // Fetch the Professional Category with its related products
+        $data['content'] = Professionalcategory::with('ProfessionalCategoryProduct.product')
+            ->where('id', $decrypt_id)
+            ->first();
+
+        return view('front.professionalcategorycontent', $data);
+    }
+
     public function updateWishlist(Request $request){
         if ($request->ajax()){
             $data = $request->all();

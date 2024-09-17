@@ -1,6 +1,22 @@
 @extends('front.layouts.master')
 @section('content')
 
+@section('title')
+    @if (isset($product->seo_title))
+        {{$product->seo_title}}
+    @endif
+@endsection
+@section('keywords')
+    @if (isset($product->seo_keywords))
+        {{$product->seo_keywords}}
+    @endif
+@endsection
+@section('description')
+    @if (isset($product->seo_description))
+        {{$product->seo_description}}
+    @endif
+@endsection
+
     <!-- Start of Main -->
     <main class="main mb-10 pb-1">
         <!-- Start of Breadcrumb -->
@@ -111,7 +127,7 @@
                                                     <figure class="product-image">
                                                         <img  src="{{asset('images/products/'.$product->product_thumbnail_image)}}"
                                                               data-zoom-image="{{asset('images/products/'.$product->product_thumbnail_image)}}"
-                                                              alt="Electronics Black Wrist Watch" width="400" height="400">
+                                                              alt="{{$product->seo_title}}" width="400" height="400">
                                                     </figure>
                                                 </div>
                                                 @php($images = json_decode($product->product_image))
@@ -121,7 +137,7 @@
                                                                 <figure class="product-image">
                                                                     <img  src="{{asset('images/products/'.$eachimage)}}"
                                                                          data-zoom-image="{{asset('images/products/'.$eachimage)}}"
-                                                                         alt="Electronics Black Wrist Watch" width="400" height="400">
+                                                                         alt="{{$product->seo_title}}" width="400" height="400">
                                                                 </figure>
                                                             </div>
                                                         @endforeach
@@ -146,7 +162,7 @@
                                                         @foreach($images as $eachimage)
                                                             <div class="product-thumb swiper-slide">
                                                                 <img  src="{{asset('images/products/'.$eachimage)}}"
-                                                                     alt="Product Thumb" width="200" height="100">
+                                                                     alt="{{$product->seo_title}}" width="200" height="100">
                                                             </div>
                                                         @endforeach
                                                     @endif

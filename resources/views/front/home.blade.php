@@ -255,7 +255,7 @@
             <!-- End of Swiper Container -->
              
             <div class="top-categories-wrapper appear-animate fadeIn appear-animation-visible" style="animation-duration: 1.2s;">
-                <h2 class="title title-center text-capitalize pt-7 mb-7">@lang('public.top_categories')</h2>
+                <h2 class="title title-center text-capitalize pt-7 mb-7">@lang('public.professional_category')</h2>
                 <div class="pl-2 pr-2">
                 <div class="swiper-container swiper-theme " data-swiper-options="{
                         'spaceBetween': 20,
@@ -278,7 +278,7 @@
                         <div class="swiper-wrapper row cols-xl-6 cols-lg-5 cols-md-4 cols-sm-3 cols-2">
                             @foreach($professional_categories as $professional_category)    
                             <div class="swiper-slide category category-classic category-absolute overlay-zoom br-xs">
-                                <a href="shop-banner-sidebar.html">
+                                <a href="{{ route('front.professional_category', encrypt($professional_category->id))}}">
                                     <figure class="category-media">
                                         <img src="{{asset($professional_category->category_image)}}" alt="Category" width="190" height="184">
                                     </figure>

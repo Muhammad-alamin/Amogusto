@@ -42,6 +42,11 @@ Route::resource('registration','RegistrationController');
 Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
 
 
+    //main page seo
+    Route::get('admin/mainPage_seo/create', 'Admin\MainPageSeoController@create')->name('admin.mainPage_seo.create');
+    Route::post('admin/mainPage_seo/store','Admin\MainPageSeoController@store' )->name('admin.mainPage_seo.store');
+    Route::put('admin/mainPage_seo/update/{id}','Admin\MainPageSeoController@update')->name('admin.mainPage_seo.update');
+
     //customer Message
     Route::get('admin/customer-message','Admin\CustomerMessageController@index')->name('admin.customerMessage');
     Route::get('admin/send-message/customer/{id}','Admin\CustomerMessageController@show')->name('admin.sendMessage.customer');
@@ -373,6 +378,9 @@ Route::get('/compare-list','Front\HomeController@compareList')->name('compares')
 Route::post( 'delete-compare-product/{id}','Front\HomeController@compareProductDelete')->name('delete.compare.product');
 Route::post('/billing-address','Front\CheckoutController@store')->name('billingAddress.store');
 
+
+//remove cart item with ajax
+Route::get( 'front/professional/category/{id}','Front\HomeController@professionalCategory')->name('front.professional_category');
 
 //cart add Product with ajax
 Route::post( '/add-cart-item','Front\CartController@ajaxCart')->name('add-cart-ajax');
