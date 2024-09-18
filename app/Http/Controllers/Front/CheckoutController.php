@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Session;
 use Stripe\Stripe;
 use App\Model\Vat;
 use App\InvoiceNumber; // Make sure to import the InvoiceNumber model
-
+use Illuminate\Support\Facades\Mail;
 
 
 
@@ -364,7 +364,6 @@ class CheckoutController extends Controller
                     
                 }
         
-        
                 Session::put('order_id',$order->order_id);
                 Session::put('order_table_id',$order->id);
                 Session::put('status',$order->status);
@@ -384,6 +383,20 @@ class CheckoutController extends Controller
         
                 // // Sending email to the seller
                 // Mail::to($sellerEmail)->send(new OrderSuccessNotificationSeller($order));
+
+                // Send email to Rosenthal@pro-kauf.at with order details
+                $rosenthalEmail = 'Rosenthal@pro-kauf.at';
+                // $rosenthalEmail = 'alamin.softdevloper@gmail.com';
+                $emailData = [
+                    'order_id' => $order->order_id,
+                    'status' => $order->status
+                ];
+
+                Mail::send([], [], function ($message) use ($rosenthalEmail, $emailData) {
+                    $message->to($rosenthalEmail)
+                        ->subject('New Order Notification: ' . $emailData['order_id'])
+                        ->setBody('Order ID: ' . $emailData['order_id'] . "\nOrder Status: " . $emailData['status']);
+                });
         
                 return view('front.success');
             }
