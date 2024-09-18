@@ -290,7 +290,7 @@ class CheckoutController extends Controller
 
                 // Create a new Stripe Checkout Session
                 $session = \Stripe\Checkout\Session::create([
-                    'shipping_address_collection' => ['allowed_countries' => ['DE', 'IT', 'FR', 'ES']],
+                    'shipping_address_collection' => ['allowed_countries' => ['DE', 'IT', 'FR', 'ES', 'AT']],
                     'shipping_options' => [
                         [
                             'shipping_rate_data' => [
