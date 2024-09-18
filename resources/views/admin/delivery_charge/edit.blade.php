@@ -36,9 +36,9 @@
                                                             <div class="form-control-select">
                                                                 <select class="form-control" id="range" name="range">
                                                                     <option disabled="">Select Range</option>
-                                                                    <option value="<" {{ old('range', $deliveryCharge->range) == '<=' ? 'selected' : '' }}>Less than (&lt;)</option>
+                                                                    <option value="<=" {{ old('range', $deliveryCharge->range) == '<=' ? 'selected' : '' }}>Less than (&lt;)</option>
                                                                     <option value="=" {{ old('range', $deliveryCharge->range) == '=' ? 'selected' : '' }}>Equal (==)</option>
-                                                                    <option value=">" {{ old('range', $deliveryCharge->range) == '>=' ? 'selected' : '' }}>More than (&gt;)</option>
+                                                                    <option value=">=" {{ old('range', $deliveryCharge->range) == '>=' ? 'selected' : '' }}>More than (&gt;)</option>
                                                                 </select>
                                                                 @error('range')<i class="text-danger">{{ $message }}</i>@enderror
                                                             </div>
