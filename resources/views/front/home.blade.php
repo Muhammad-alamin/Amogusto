@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>example.com</title>
+    <title>Amogusto.com</title>
     <style>
       html, body {
         height: 100%;
@@ -53,8 +53,8 @@
   </head>
   <body>
     <main>
-      <h1>example.com</h1>
-      <p>Our website is under construction.</p>
+      <h1>Amogusto.com</h1>
+      <p>Unsere Website befindet sich im Aufbau.</p>
     </main>
   </body>
 </html>
