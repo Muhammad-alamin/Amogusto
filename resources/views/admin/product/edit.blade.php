@@ -248,7 +248,7 @@
                                                     </div>
                                                 </div>
                                             @if (isset($product))
-                                                <img src="{{asset('images/products/' . $product->product_thumbnail_image)}}" style="width: 80px;">
+                                               <a href="{{asset('images/products/' . $product->product_thumbnail_image)}}"><img src="{{asset('images/products/' . $product->product_thumbnail_image)}}" style="width: 80px;"></a>
                                             @endif
                                                 <div class="col-lg-6">
                                                     <div class="form-group">
