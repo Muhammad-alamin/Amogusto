@@ -339,7 +339,7 @@ Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
 
 Route::get('/','Front\HomeController@index')->name('Home');
 
-// Route::get('shop','Front\HomeController@fetch_all_product')->name('front.shop');
+Route::get('shop','Front\HomeController@fetch_all_product')->name('front.shop');
 Route::get('category-product/{id}','Front\HomeController@fetch_category_product')->name('category.product');
 Route::get('parent-sub-category-product/{id}','Front\HomeController@fetch_parent_sub_category_product')->name('parentSubCategory.product');
 Route::get('child-sub-category-product/{id}','Front\HomeController@fetch_child_sub_category_product')->name('childSubCategory.product');
