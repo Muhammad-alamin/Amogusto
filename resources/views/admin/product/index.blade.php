@@ -59,7 +59,7 @@
                                             <td class="nk-tb-col">
                                                 <div class="user-card">
                                                     <div class="user-info">
-                                                        <span class="tb-lead">{{$product->product_name}}</span>
+                                                        <span class="tb-lead">{{$product->product_name_german}}</span>
                                                     </div>
                                                 </div>
                                             </td>
