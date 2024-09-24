@@ -159,8 +159,7 @@
                                 § 6 Preise / Preisgarantie und Versandkosten
                             </span>
                             <span style="font-size: 1.4rem;">
-                            (1) Die angegebenen Preise sind netto und zzgl. der gesetzlichen MwSt. 
-                            Die Preisgarantie ist vor dem Einkauf des gewünschten Artikels geltend zu machen. Diese wird nach Möglichkeit durch AmoGusto.com erfüllt - sollte AmoGusto.com nicht dazu imstande sein, so ist AmoGusto berechtigt, das Geschäft abzulehnen.
+                            (1) Die angegebenen Preise sind netto und zzgl. der gesetzlichen MwSt. Die Preisgarantie ist vor dem Einkauf des gewünschten Artikels geltend zu machen. Diese wird nach Möglichkeit durch AmoGusto.com erfüllt - sollte AmoGusto.com nicht dazu imstande sein, so ist AmoGusto berechtigt, das Geschäft abzulehnen.
                             </span>
                             <br>
                             <span style="font-size: 1.4rem;">
