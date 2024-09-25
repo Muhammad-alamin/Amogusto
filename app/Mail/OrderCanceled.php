@@ -2,7 +2,7 @@
 
 namespace App\Mail;
 
-use App\Model\Order; // Make sure this is correct
+use App\Model\Order; // Ensure the namespace is correct
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
@@ -13,22 +13,11 @@ class OrderCanceled extends Mailable
 
     public $order;
 
-    /**
-     * Create a new message instance.
-     *
-     * @param  \App\Model\Order  $order
-     * @return void
-     */
     public function __construct(Order $order)
     {
         $this->order = $order;
     }
 
-    /**
-     * Build the message.
-     *
-     * @return $this
-     */
     public function build()
     {
         return $this->view('emails.orders.canceled')
