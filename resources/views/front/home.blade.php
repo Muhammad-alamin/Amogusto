@@ -84,21 +84,31 @@
     }
 
     .category-card {
-        border: 1px solid #ddd;
-        padding: 10px;
-        border-radius: 10px;
-        transition: transform 0.3s ease;
-    }
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;  /* Ensures all cards are of equal height */
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
 
-    .category-card:hover {
-        transform: scale(1.05);
-    }
+.category-card img {
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
 
-    .category-name {
-        font-size: 16px;
-        font-weight: 600;
-        margin-top: 10px;
-    }
+.category-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 10px;
+    text-align: center;
+    min-height: 40px;  /* Minimum height to make text more consistent */
+}
+
 </style>
 
     <!-- Start of Main-->
@@ -236,33 +246,47 @@
 
             @if(isset($professional_categories))
             <div class="container">
-                <div class="row">
-                    @foreach($professional_categories as $professional_category)
-                        <div class="col-6 col-md-4 col-lg-2 mb-4">
-                            <div class="category-card text-center">
-                                <a href="{{ route('front.professional_category', encrypt($professional_category->id)) }}">
-                                    <img src="{{ asset($professional_category->category_image) }}" alt="Category" class="img-fluid mb-2" style="border-radius: 10px;">
-                                    <h4 class="category-name">
-                                        @if (app()->getLocale() == 'gr')
-                                            {{ $professional_category->professional_category_name_german }}
-                                        @elseif (app()->getLocale() == 'it')
-                                            {{ $professional_category->professional_category_name_italian }}
-                                        @elseif (app()->getLocale() == 'fr')
-                                            {{ $professional_category->professional_category_name_french }}
-                                        @elseif (app()->getLocale() == 'es')
-                                            {{ $professional_category->professional_category_name_spanish }}
-                                        @else
-                                            {{ $professional_category->professional_category_name }}
-                                        @endif
-                                    </h4>
-                                </a>
-                            </div>
-                        </div>
-                    @endforeach
+    <div class="row justify-content-center">
+        @foreach($professional_categories as $professional_category)
+            <div class="col-6 col-md-4 col-lg-2-4 mb-4">  <!-- Custom col-lg-2-4 for 5 columns -->
+                <div class="category-card text-center">
+                    <a href="{{ route('front.professional_category', encrypt($professional_category->id)) }}">
+                        <img src="{{ asset($professional_category->category_image) }}" alt="Category" class="img-fluid mb-2" style="border-radius: 10px;">
+                        <h4 class="category-name">
+                            @if (app()->getLocale() == 'el')
+                                {{ $professional_category->professional_category_name_german }}
+                            @elseif (app()->getLocale() == 'it')
+                                {{ $professional_category->professional_category_name_italian }}
+                            @elseif (app()->getLocale() == 'fr')
+                                {{ $professional_category->professional_category_name_french }}
+                            @elseif (app()->getLocale() == 'es')
+                                {{ $professional_category->professional_category_name_spanish }}
+                            @else
+                                {{ $professional_category->professional_category_name }}
+                            @endif
+                        </h4>
+                    </a>
                 </div>
             </div>
+        @endforeach
+    </div>
+</div>
+
             <br>
             @endif
+
+            <style>
+
+                /* Custom class to achieve 5 columns */
+@media (min-width: 1200px) {
+    .col-lg-2-4 {
+        flex: 0 0 19.2%; /* Adjust width for 5 columns */
+        max-width: 19.2%;
+    }
+}
+
+
+            </style>
             
             <div class="swiper-container swiper-theme category-banner-3cols pt-2 pb-10"
                  data-swiper-options="{
