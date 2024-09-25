@@ -414,7 +414,7 @@ return [
     'grand_total' => 'Total Général',
     'invoice_note' => 'La facture a été créée sur un ordinateur et est valable sans signature ni sceau.',
     'generate_invoice' => 'Générer la Facture',
-    'professional_category' => 'Catégorie Professionnelle',
+    'professional_category' => 'Compétence et enthousiasme en tous domaines',
     'home' => 'Accueil',
     'professional_category_products' => 'Produits de la Catégorie Professionnelle',
 

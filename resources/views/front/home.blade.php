@@ -246,45 +246,43 @@
 
             @if(isset($professional_categories))
             <div class="container">
-    <div class="row justify-content-center">
-        @foreach($professional_categories as $professional_category)
-            <div class="col-6 col-md-4 col-lg-2-4 mb-4">  <!-- Custom col-lg-2-4 for 5 columns -->
-                <div class="category-card text-center">
-                    <a href="{{ route('front.professional_category', encrypt($professional_category->id)) }}">
-                        <img src="{{ asset($professional_category->category_image) }}" alt="Category" class="img-fluid mb-2" style="border-radius: 10px;">
-                        <h4 class="category-name">
-                            @if (app()->getLocale() == 'gr')
-                                {{ $professional_category->professional_category_name_german }}
-                            @elseif (app()->getLocale() == 'it')
-                                {{ $professional_category->professional_category_name_italian }}
-                            @elseif (app()->getLocale() == 'fr')
-                                {{ $professional_category->professional_category_name_french }}
-                            @elseif (app()->getLocale() == 'es')
-                                {{ $professional_category->professional_category_name_spanish }}
-                            @else
-                                {{ $professional_category->professional_category_name }}
-                            @endif
-                        </h4>
-                    </a>
+                <div class="row justify-content-center">
+                    <h2 class="title title-center text-capitalize pt-7 mb-7">@lang('public.professional_category')</h2>
+                    @foreach($professional_categories as $professional_category)
+                        <div class="col-6 col-md-4 col-lg-2-4 mb-4">  <!-- Custom col-lg-2-4 for 5 columns -->
+                            <div class="category-card text-center">
+                                <a href="{{ route('front.professional_category', encrypt($professional_category->id)) }}">
+                                    <img src="{{ asset($professional_category->category_image) }}" alt="Category" class="img-fluid mb-2" style="border-radius: 10px;">
+                                    <h4 class="category-name">
+                                        @if (app()->getLocale() == 'gr')
+                                            {{ $professional_category->professional_category_name_german }}
+                                        @elseif (app()->getLocale() == 'it')
+                                            {{ $professional_category->professional_category_name_italian }}
+                                        @elseif (app()->getLocale() == 'fr')
+                                            {{ $professional_category->professional_category_name_french }}
+                                        @elseif (app()->getLocale() == 'es')
+                                            {{ $professional_category->professional_category_name_spanish }}
+                                        @else
+                                            {{ $professional_category->professional_category_name }}
+                                        @endif
+                                    </h4>
+                                </a>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
             </div>
-        @endforeach
-    </div>
-</div>
-
             <br>
             @endif
 
             <style>
-
                 /* Custom class to achieve 5 columns */
-@media (min-width: 1200px) {
-    .col-lg-2-4 {
-        flex: 0 0 19.2%; /* Adjust width for 5 columns */
-        max-width: 19.2%;
-    }
-}
-
+                @media (min-width: 1200px) {
+                    .col-lg-2-4 {
+                        flex: 0 0 19.2%; /* Adjust width for 5 columns */
+                        max-width: 19.2%;
+                    }
+                }
 
             </style>
             

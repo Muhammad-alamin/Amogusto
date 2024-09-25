@@ -353,7 +353,7 @@ return [
     'grand_total' => 'Total General',
     'invoice_note' => 'La factura fue creada en una computadora y es válida sin firma ni sello.',
     'generate_invoice' => 'Generar Factura',
-    'professional_category' => 'Categoría Profesional',
+    'professional_category' => 'Competencia y entusiasmo en todo. áreas',
     'home' => 'Inicio',
     'professional_category_products' => 'Productos de la Categoría Profesional',
 
