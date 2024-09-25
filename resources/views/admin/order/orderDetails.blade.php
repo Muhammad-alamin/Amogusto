@@ -154,18 +154,20 @@
                                             <div class="card-body">
                                                 <form action="" method="">
                                                     <div class="row">
-                                                        <div class="col-md-1.5 mb-2">
+                                                        <!-- <div class="col-md-1.5 mb-2">
                                                             <form action="{{route('admin.order.change.status',[$order->id, \App\Model\Order::STATUS_PROCESSING])}}" method="post">
                                                                 @csrf
                                                                 @method('put')
                                                                 <button type="submit" class="btn btn-warning" onclick="return confirm('Are you confirm to Processing this order')" >Processing</button>
-                                                            </form>                                                        </div>
+                                                            </form>
+                                                        </div> -->
                                                         <div class="col-md-1.5 mb-2">
                                                             <form action="{{route('admin.order.change.status',[$order->id, \App\Model\Order::STATUS_SHIPPED])}}"method="post">
                                                                 @csrf
                                                                 @method('put')
                                                                 <button type="submit" class="btn btn-info" onclick="return confirm('Are you confirm to Shipped this order')" >Shipped</button>
-                                                            </form>                                                        </div>
+                                                            </form>
+                                                        </div>
                                                         <!-- <div class="col-md-1.5 mb-2">
                                                             <form action="{{route('admin.order.change.status',[$order->id,\App\Model\Order::STATUS_DELIVERED])}}"method="post">
                                                                 @csrf
