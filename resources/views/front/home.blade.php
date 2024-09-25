@@ -253,7 +253,7 @@
                     <a href="{{ route('front.professional_category', encrypt($professional_category->id)) }}">
                         <img src="{{ asset($professional_category->category_image) }}" alt="Category" class="img-fluid mb-2" style="border-radius: 10px;">
                         <h4 class="category-name">
-                            @if (app()->getLocale() == 'el')
+                            @if (app()->getLocale() == 'gr')
                                 {{ $professional_category->professional_category_name_german }}
                             @elseif (app()->getLocale() == 'it')
                                 {{ $professional_category->professional_category_name_italian }}
