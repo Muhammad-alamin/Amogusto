@@ -82,6 +82,23 @@
             font-size: 2rem !important; /* Adjust this size for mobile */
         }
     }
+
+    .category-card {
+        border: 1px solid #ddd;
+        padding: 10px;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+    }
+
+    .category-card:hover {
+        transform: scale(1.05);
+    }
+
+    .category-name {
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 10px;
+    }
 </style>
 
     <!-- Start of Main-->
@@ -218,56 +235,30 @@
             </div>
 
             @if(isset($professional_categories))
-            <div class="top-categories-wrapper appear-animate fadeIn appear-animation-visible" style="animation-duration: 1.2s;">
-                <h2 class="title title-center text-capitalize pt-7 mb-7">@lang('public.professional_category')</h2>
-                <div class="pl-2 pr-2">
-                <div class="swiper-container swiper-theme " data-swiper-options="{
-                        'spaceBetween': 20,
-                        'slidesPerView': 2,
-                        'breakpoints': {
-                            '576': {
-                                'slidesPerView': 3
-                            },
-                            '768': {
-                                'slidesPerView': 4
-                            },
-                            '992': {
-                                'slidesPerView': 5
-                            },
-                            '1200': {
-                                'slidesPerView': 5
-                            }
-                        }
-                    }">
-                        <div class="swiper-wrapper row cols-xl-6 cols-lg-5 cols-md-4 cols-sm-3 cols-2">
-                            @foreach($professional_categories as $professional_category)    
-                            <div class="swiper-slide category category-classic category-absolute overlay-zoom br-xs">
-                                <a href="{{ route('front.professional_category', encrypt($professional_category->id))}}">
-                                    <figure class="category-media">
-                                        <img src="{{asset($professional_category->category_image)}}" alt="Category" width="190" height="184">
-                                    </figure>
+            <div class="container">
+                <div class="row">
+                    @foreach($professional_categories as $professional_category)
+                        <div class="col-6 col-md-4 col-lg-3 mb-4">
+                            <div class="category-card text-center">
+                                <a href="{{ route('front.professional_category', encrypt($professional_category->id)) }}">
+                                    <img src="{{ asset($professional_category->category_image) }}" alt="Category" class="img-fluid mb-2" style="border-radius: 10px;">
+                                    <h4 class="category-name">
+                                        @if (app()->getLocale() == 'gr')
+                                            {{ $professional_category->professional_category_name_german }}
+                                        @elseif (app()->getLocale() == 'it')
+                                            {{ $professional_category->professional_category_name_italian }}
+                                        @elseif (app()->getLocale() == 'fr')
+                                            {{ $professional_category->professional_category_name_french }}
+                                        @elseif (app()->getLocale() == 'es')
+                                            {{ $professional_category->professional_category_name_spanish }}
+                                        @else
+                                            {{ $professional_category->professional_category_name }}
+                                        @endif
+                                    </h4>
                                 </a>
-                                <div class="category-content">
-                                @if (app()->getLocale() == 'gr')
-                                <h4 class="category-name">{{$professional_category->professional_category_name_german}}</h4>
-                                @elseif (app()->getLocale() == 'it')
-                                <h4 class="category-name">{{$professional_category->professional_category_name_italian}}</h4>
-
-                                @elseif (app()->getLocale() == 'fr')
-                                <h4 class="category-name">{{$professional_category->professional_category_name_french}}</h4>
-
-                                @elseif (app()->getLocale() == 'sp')
-                                <h4 class="category-name">{{$professional_category->professional_category_name_spanish}}</h4>
-
-                                @else
-                                <h4 class="category-name">{{$professional_category->professional_category_name}}</h4>
-                                @endif
-                                </div>
                             </div>
-                            @endforeach 
                         </div>
-                        <div class="swiper-pagination"></div>
-                    </div>
+                    @endforeach
                 </div>
             </div>
             <br>
