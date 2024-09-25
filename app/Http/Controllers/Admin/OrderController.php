@@ -10,6 +10,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use App\Mail\OrderShipped; // Ensure you have the Mailable class imported if you're using one
+use App\Mail\OrderCanceled; // Ensure you have the Mailable class imported if you're using one
+
 
 
 
@@ -55,20 +58,22 @@ class OrderController extends Controller
         return view('admin.order.orderDetails',$data);
     }
 
-    public function change_status($order_id,$order_status){
+    public function change_status($order_id, $order_status)
+    {
         $order = Order::findOrFail($order_id);
         $order->status = $order_status;
         $order->save();
-        if ($order_status == Order::STATUS_SHIPPED){
-            Mail::to($order->user_email)->send(new OrderShipped($order));
 
+        if ($order_status == Order::STATUS_SHIPPED) {
+            Mail::to($order->user_email)->send(new OrderShipped($order));
         }
-        if($order_status == Order::STATUS_CANCELED){
+
+        if ($order_status == Order::STATUS_CANCELED) {
             Mail::to($order->user_email)->send(new OrderCanceled($order));
         }
+
         Alert::success('Success', 'Order Status Changed Successfully');
         return redirect()->back();
-
     }
 
     public function export($query){
