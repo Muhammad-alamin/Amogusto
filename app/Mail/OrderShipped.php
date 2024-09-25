@@ -22,7 +22,7 @@ class OrderShipped extends Mailable
 
     public function build()
     {
-        return $this->subject('Your Order has been Shipped')
+        return $this->subject('Ihre Bestellung wurde versandt')
                     ->markdown('emails.orders.shipped');
     }
 }

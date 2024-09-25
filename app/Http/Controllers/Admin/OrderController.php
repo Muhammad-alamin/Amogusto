@@ -62,6 +62,7 @@ class OrderController extends Controller
     {
         $order = Order::findOrFail($order_id);
         $order->status = $order_status;
+        
         $order->save();
 
         if ($order_status == Order::STATUS_SHIPPED) {

@@ -20,7 +20,7 @@ class OrderCanceled extends Mailable
 
     public function build()
     {
-        return $this->subject('Your Order has been Canceled')
+        return $this->subject('Ihre Bestellung wurde storniert')
                     ->markdown('emails.orders.canceled');
     }
 
