@@ -71,8 +71,7 @@ class OrderController extends Controller
         if ($order_status == Order::STATUS_CANCELED) {
             Mail::to($order->user_email)->send(new OrderCanceled($order));
         }
-
-        Alert::success('Success', 'Order Status Changed Successfully');
+        session()->flash('success', 'Order Status Changed Successfully');
         return redirect()->back();
     }
 
