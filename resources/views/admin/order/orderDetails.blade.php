@@ -166,13 +166,13 @@
                                                                 @method('put')
                                                                 <button type="submit" class="btn btn-info" onclick="return confirm('Are you confirm to Shipped this order')" >Shipped</button>
                                                             </form>                                                        </div>
-                                                        <div class="col-md-1.5 mb-2">
+                                                        <!-- <div class="col-md-1.5 mb-2">
                                                             <form action="{{route('admin.order.change.status',[$order->id,\App\Model\Order::STATUS_DELIVERED])}}"method="post">
                                                                 @csrf
                                                                 @method('put')
                                                                 <button type="submit" class="btn btn-success" onclick="return confirm('Are you confirm to Delivered this order')" >Delivered</button>
                                                             </form>
-                                                        </div>
+                                                        </div> -->
                                                         <div class="col-md-1.5 mb-2">
                                                             <form action="{{route('admin.order.change.status',[$order->id, \App\Model\Order::STATUS_CANCELED])}}"method="post">
                                                                 @csrf
