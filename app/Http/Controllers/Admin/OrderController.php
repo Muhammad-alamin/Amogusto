@@ -58,16 +58,17 @@ class OrderController extends Controller
         $order->status = $order_status;
         $order->save();
         if ($order_status == Order::STATUS_SHIPPED){
-            Mail::to($order->email)->send(new OrderShipped($order));
+            Mail::to($order->user_email)->send(new OrderShipped($order));
 
         }
         if($order_status == Order::STATUS_CANCELED){
-            Mail::to($order->email)->send(new OrderCanceled($order));
+            Mail::to($order->user_email)->send(new OrderCanceled($order));
         }
         Alert::success('Success', 'Order Status Changed Successfully');
         return redirect()->back();
 
     }
+
     public function export($query){
         $filename = 'orders.xlsx';
         if ($query == Order::STATUS_PENDING){

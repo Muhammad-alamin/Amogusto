@@ -133,32 +133,30 @@
                                         {{-- <img src="" alt="Slider Image" width="729" height="570" class="layer" data-depth="0.2"> --}}
                                     </figure>
                                     <div class="banner-content text-center y-50 mx-auto">
-    <h5 class="banner-title font-weight-bolder text-dark mb-0 ls-25 slide-animate fadeInUpShorter show-content" data-animation-options="{
-        'name': 'fadeInUpShorter',
-        'duration': '1s',
-        'delay': '.4s'
-    }" style="animation-duration: 1s; animation-delay: 0.4s; color: red !important;">  <!-- Added inline color: red for text -->
-        @lang('public.wholesale_coffee')
-    </h5>
+                                        <h5 class="banner-title font-weight-bolder text-dark mb-0 ls-25 slide-animate fadeInUpShorter show-content" data-animation-options="{
+                                            'name': 'fadeInUpShorter',
+                                            'duration': '1s',
+                                            'delay': '.4s'
+                                        }" style="animation-duration: 1s; animation-delay: 0.4s; color: red !important;">  <!-- Added inline color: red for text -->
+                                            @lang('public.wholesale_coffee')
+                                        </h5>
 
-    @if(!empty($slider->description))
-    <p class="font-weight-normal text-default ls-25 slide-animate" data-animation-options="{
-        'name': 'fadeInUpShorter', 'duration': '1s'
-    }">{{ $slider->description }}</p>
-    @endif
-    <br>
-    <br>
-    <a href="{{route('front.shop')}}" class="btn btn-dark btn-outline btn-rounded btn-icon-right slide-animate" data-animation-options="{
-        'name': 'fadeInUpShorter', 'duration': '1s'
-    }" style="border-color: yellow;">  <!-- Changed outline border color to yellow -->
-        <span style="color: green;">  <!-- Added inline color: green for button text -->
-            @lang('public.save_now')
-        </span> 
-        <i class="w-icon-long-arrow-right"></i>
-    </a>
-</div>
-
-
+                                        @if(!empty($slider->description))
+                                        <p class="font-weight-normal text-default ls-25 slide-animate" data-animation-options="{
+                                            'name': 'fadeInUpShorter', 'duration': '1s'
+                                        }">{{ $slider->description }}</p>
+                                        @endif
+                                        <br>
+                                        <br>
+                                        <a href="{{route('front.shop')}}" class="btn btn-dark btn-outline btn-rounded btn-icon-right slide-animate" data-animation-options="{
+                                            'name': 'fadeInUpShorter', 'duration': '1s'
+                                        }" style="border-color: yellow;">  <!-- Changed outline border color to yellow -->
+                                            <span style="color: green;">  <!-- Added inline color: green for button text -->
+                                                @lang('public.save_now')
+                                            </span> 
+                                            <i class="w-icon-long-arrow-right"></i>
+                                        </a>
+                                    </div>
                                     <!-- End of .banner-content -->
                                 </div>
                                 <!-- End of .container -->
