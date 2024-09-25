@@ -238,7 +238,7 @@
             <div class="container">
                 <div class="row">
                     @foreach($professional_categories as $professional_category)
-                        <div class="col-6 col-md-4 col-lg-4 mb-4">
+                        <div class="col-6 col-md-4 col-lg-2 mb-4">
                             <div class="category-card text-center">
                                 <a href="{{ route('front.professional_category', encrypt($professional_category->id)) }}">
                                     <img src="{{ asset($professional_category->category_image) }}" alt="Category" class="img-fluid mb-2" style="border-radius: 10px;">
