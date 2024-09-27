@@ -45,7 +45,7 @@
                             <p class="mb-4">Gustav Mahler Promenade 5</p>
                             <p class="mb-4">5020 Salzburg</p>
                             <p class="mb-4">Geschäftsführer: Erich Schuhmacher</p>
-                            <p class="mb-4">+43-662-640800-19</p>
+                            <p class="mb-4">+393333263488</p>
                         </div>
                     </div>
                 </div>
