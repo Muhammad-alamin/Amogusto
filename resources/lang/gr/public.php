@@ -523,6 +523,8 @@ return [
     'professional_category' => 'Kompetenz & Enthusiasmus in allen Bereichen',
     'home' => 'Startseite',
     'professional_category_products' => 'Berufskategorie Produkte',
+    'vat_notice' => 'Alle Preise verstehen sich netto zzgl. gesetzlicher MwSt.',
+    'our_reference' => 'Unsere Referenz',
 
 
 

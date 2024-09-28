@@ -5,8 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 
-    <title>Amogusto E-Commerce-Marktplatz</title>
-
     @if (isset($mainPageSeo->mainpage_seo_description))
     <meta name="description" content="{{ $mainPageSeo->mainpage_seo_description }}@hasSection('description') - @yield('description') @endif">
     @else

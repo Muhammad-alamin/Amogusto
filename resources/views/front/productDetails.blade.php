@@ -217,6 +217,11 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="product-short-desc">
+                                            <ul class=" list-style-none">
+                                                <li>@lang('public.vat_notice')</li>
+                                            </ul>
+                                        </div>
 
                                         <hr class="product-divider">
                                         @if(\Illuminate\Support\Facades\Auth::check())

@@ -416,6 +416,8 @@ return [
     'professional_category' => 'Competenza ed entusiasmo in tutto aree',
     'home' => 'Home',
     'professional_category_products' => 'Prodotti della Categoria Professionale',
+    'vat_notice' => 'Tutti i prezzi sono netti più IVA di legge.',
+    'our_reference' => 'Il nostro riferimento',
 
 
 ];

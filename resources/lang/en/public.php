@@ -517,5 +517,7 @@ return [
 'professional_category' => 'Competence & enthusiasm in all areas',
     'home' => 'Home',
     'professional_category_products' => 'Professional Category Products',
+    'vat_notice' => 'All prices are net plus statutory VAT.',
+    'our_reference' => 'Our Reference',
 
 ];

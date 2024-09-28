@@ -356,6 +356,8 @@ return [
     'professional_category' => 'Competencia y entusiasmo en todo. áreas',
     'home' => 'Inicio',
     'professional_category_products' => 'Productos de la Categoría Profesional',
+    'vat_notice' => 'Todos los precios son netos más IVA legal.',
+    'our_reference' => 'Nuestra referencia',
 
 
 ];

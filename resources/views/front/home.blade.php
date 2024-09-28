@@ -386,6 +386,74 @@
             </div>
             
             <!-- End of Swiper Container -->
+
+            <br>
+            <div class="title-link-wrapper appear-animate mb-4 fadeIn appear-animation-visible" style="animation-duration: 1.2s;">
+                    <h2 class="title title-link title-blog">@lang('public.our_reference')</h2>
+                </div>
+
+                <div class="swiper-container swiper-theme post-wrapper appear-animate mb-3" 
+                    data-swiper-options="{
+                        'slidesPerView': 4,
+                        'spaceBetween': 20,
+                        'breakpoints': {
+                            '576': {
+                                'slidesPerView': 2
+                            },
+                            '768': {
+                                'slidesPerView': 3
+                            },
+                            '992': {
+                                'slidesPerView': 3
+                            }
+                        }
+                    }" style="animation-duration: 1.2s;">
+                    
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide post text-center overlay-zoom" role="group">
+                            <figure class="post-media br-sm">
+                                <a href="javascript:void(0)">
+                                    <img src="{{ asset('front/assets/images/reference/1.jpg') }}" alt="Post" class="swiper-img">
+                                </a>
+                            </figure>
+                        </div>
+                        <div class="swiper-slide post text-center overlay-zoom" role="group">
+                            <figure class="post-media br-sm">
+                                <a href="javascript:void(0)">
+                                    <img src="{{ asset('front/assets/images/reference/2.jpg') }}" alt="Post" class="swiper-img">
+                                </a>
+                            </figure>
+                        </div>
+                        <div class="swiper-slide post text-center overlay-zoom" role="group">
+                            <figure class="post-media br-sm">
+                                <a href="javascript:void(0)">
+                                    <img src="{{ asset('front/assets/images/reference/3.jpg') }}" alt="Post" class="swiper-img">
+                                </a>
+                            </figure>
+                        </div>
+                        <!-- Add more swiper slides here if necessary -->
+                    </div>
+                </div>
+
+                <style>
+                    .swiper-img {
+                        width: 100%;
+                        height: 300px; /* Set a fixed height */
+                        object-fit: cover; /* This ensures images maintain aspect ratio while filling the space */
+                        background-color: #f1f1f1; /* You can adjust the fallback background color if images have different ratios */
+                    }
+
+                    .swiper-slide {
+                        width: 280px; /* Consistent slide width */
+                        margin-right: 20px; /* Adjust margin between slides */
+                    }
+
+                    .post-media {
+                        width: 100%;
+                        height: 100%;
+                    }
+                </style>
+
             
             <!-- End of Tab Content -->
             <section class="white-section appear-animate">

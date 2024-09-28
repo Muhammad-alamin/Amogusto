@@ -417,6 +417,8 @@ return [
     'professional_category' => 'Compétence et enthousiasme en tous domaines',
     'home' => 'Accueil',
     'professional_category_products' => 'Produits de la Catégorie Professionnelle',
+    'vat_notice' => 'Tous les prix sentendent hors taxes, plus TVA légale.',
+    'our_reference' => 'Notre référence',
 
 
 
