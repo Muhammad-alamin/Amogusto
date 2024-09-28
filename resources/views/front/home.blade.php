@@ -397,34 +397,41 @@
                         'slidesPerView': 4,
                         'spaceBetween': 20,
                         'breakpoints': {
+                            '320': {
+                                'slidesPerView': 1,
+                                'spaceBetween': 10
+                            },
                             '576': {
-                                'slidesPerView': 2
+                                'slidesPerView': 2,
+                                'spaceBetween': 15
                             },
                             '768': {
-                                'slidesPerView': 3
+                                'slidesPerView': 3,
+                                'spaceBetween': 20
                             },
                             '992': {
-                                'slidesPerView': 3
+                                'slidesPerView': 3,
+                                'spaceBetween': 20
                             }
                         }
                     }" style="animation-duration: 1.2s;">
                     
                     <div class="swiper-wrapper">
-                        <div class="swiper-slide post text-center overlay-zoom" role="group">
+                        <div class="swiper-slide post text-center overlay-zoom">
                             <figure class="post-media br-sm">
                                 <a href="javascript:void(0)">
                                     <img src="{{ asset('front/assets/images/reference/1.jpg') }}" alt="Post" class="swiper-img">
                                 </a>
                             </figure>
                         </div>
-                        <div class="swiper-slide post text-center overlay-zoom" role="group">
+                        <div class="swiper-slide post text-center overlay-zoom">
                             <figure class="post-media br-sm">
                                 <a href="javascript:void(0)">
                                     <img src="{{ asset('front/assets/images/reference/2.jpg') }}" alt="Post" class="swiper-img">
                                 </a>
                             </figure>
                         </div>
-                        <div class="swiper-slide post text-center overlay-zoom" role="group">
+                        <div class="swiper-slide post text-center overlay-zoom">
                             <figure class="post-media br-sm">
                                 <a href="javascript:void(0)">
                                     <img src="{{ asset('front/assets/images/reference/3.jpg') }}" alt="Post" class="swiper-img">
@@ -439,20 +446,55 @@
                     .swiper-img {
                         width: 100%;
                         height: 300px; /* Set a fixed height */
-                        object-fit: cover; /* This ensures images maintain aspect ratio while filling the space */
-                        background-color: #f1f1f1; /* You can adjust the fallback background color if images have different ratios */
+                        object-fit: cover; /* Ensure the images maintain aspect ratio */
+                        background-color: #f1f1f1; /* Adjust background color for uniformity */
+                    }
+
+                    /* Swiper container width */
+                    .swiper-container {
+                        width: 100%;
                     }
 
                     .swiper-slide {
-                        width: 280px; /* Consistent slide width */
                         margin-right: 20px; /* Adjust margin between slides */
                     }
 
-                    .post-media {
-                        width: 100%;
-                        height: 100%;
+                    /* Responsive styles */
+                    @media (max-width: 576px) {
+                        .swiper-slide {
+                            width: 100%; /* Full width slide for small mobile */
+                            height: auto; /* Let it auto-adjust */
+                            margin-right: 10px; /* Smaller margin */
+                        }
+                        .swiper-img {
+                            height: 150px; /* Slightly smaller height for mobile */
+                        }
+                    }
+
+                    @media (max-width: 768px) {
+                        .swiper-slide {
+                            width: calc(50% - 10px); /* Half-width slides for tablet */
+                        }
+                        .swiper-img {
+                            height: 300px; /* Medium height */
+                        }
+                    }
+
+                    @media (min-width: 768px) {
+                        .swiper-slide {
+                            width: calc(33.33% - 20px); /* One-third width slides */
+                        }
+                    }
+
+                    @media (min-width: 992px) {
+                        .swiper-slide {
+                            width: calc(25% - 20px); /* One-fourth width slides */
+                        }
                     }
                 </style>
+
+
+
 
             
             <!-- End of Tab Content -->
