@@ -490,7 +490,7 @@ return [
     'edit_password_account_details' => 'edit your password and account details',
     'payment_cancel' => 'Payment cancel',
     'brand_name' => 'Roaster',
-    'wholesale_coffee' => 'Wholesale for the top 10 Italian coffee varieties with price guarantee!',
+    'wholesale_coffee' => 'Wholesale for top coffee varieties with Best Price Guarantee and fast delivery',
     'save_now' => 'SAVE NOW',
     'secure_payment_home' => 'Secure Payment',
     'buyer_protection' => 'Guaranteed Buyer Protection through PayPal',

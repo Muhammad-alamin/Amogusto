@@ -497,7 +497,7 @@ return [
     'shipping' => 'Versand',
     'payment_cancel' => 'Zahlung abgebrochen',
     'brand_name' => 'Röster',
-    'wholesale_coffee' => 'Großhandel für die italienischen Top 10 Kaffeesorten mit Preisgarantie!',
+    'wholesale_coffee' => 'Großhandel für die Top Kaffee-Sorten mit BestPreis-Garantie und schneller Lieferung!',
     'save_now' => 'JETZT SPAREN',
     'secure_payment_home' => 'Sichere Zahlung',
     'buyer_protection' => 'Garantierter Käuferschutz durch Paypal',

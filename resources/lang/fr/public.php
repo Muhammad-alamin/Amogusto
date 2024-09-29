@@ -391,7 +391,7 @@ return [
     'not_used' => 'Non utilisé',
     'payment_cancel' => 'Paiement annulé',
     'brand_name' => 'Torréfacteur',
-    'wholesale_coffee' => 'Commerce de gros des 10 meilleures variétés de café italien avec garantie de prix !',
+    'wholesale_coffee' => 'Vente en gros des meilleures variétés de café avec garantie du meilleur prix et livraison rapide',
     'save_now' => 'ÉCONOMISEZ MAINTENANT',
     'secure_payment_home' => 'Paiement sécurisé',
     'buyer_protection' => 'Protection de l’acheteur garantie par PayPal',
