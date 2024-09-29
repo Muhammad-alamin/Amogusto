@@ -65,7 +65,7 @@
                             </div>
                         </div>
                     </div>
-                    <h4 class="title title-md font-weight-bold">@lang('public.professional_category_products')</h4>
+                    <!-- <h4 class="title title-md font-weight-bold">@lang('public.professional_category_products')</h4> -->
 
                     <section class="white-section appear-animate">
                         <div class="container mb-2">
