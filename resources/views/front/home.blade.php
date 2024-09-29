@@ -137,21 +137,31 @@
                                             'name': 'fadeInUpShorter',
                                             'duration': '1s',
                                             'delay': '.4s'
-                                        }" style="animation-duration: 1s; animation-delay: 0.4s; color: red !important;">  <!-- Added inline color: red for text -->
+                                        }" style="animation-duration: 1s; animation-delay: 0.4s; color: red !important;">
                                             @lang('public.wholesale_coffee')
                                         </h5>
-
-                                        @if(!empty($slider->description))
-                                        <p class="font-weight-normal text-default ls-25 slide-animate" data-animation-options="{
+                                        <p class="font-weight-normal text-default ls-25 slide-animate mb-1" data-animation-options="{
                                             'name': 'fadeInUpShorter', 'duration': '1s'
-                                        }">{{ $slider->description }}</p>
-                                        @endif
-                                        <br>
-                                        <br>
+                                        }" style="margin-bottom: 5px;">
+                                            @lang('public.best_varieties')
+                                        </p>
+
+                                        <p class="font-weight-normal text-default ls-25 slide-animate mb-1" data-animation-options="{
+                                            'name': 'fadeInUpShorter', 'duration': '1s'
+                                        }" style="margin-bottom: 5px;">
+                                            @lang('public.fast_delivery_buyer_protection')
+                                        </p>
+
+                                        <p class="font-weight-normal text-default ls-25 slide-animate mb-1" data-animation-options="{
+                                            'name': 'fadeInUpShorter', 'duration': '1s'
+                                        }" style="margin-bottom: 5px;">
+                                            @lang('public.personal_contact')
+                                        </p>
+
                                         <a href="{{route('front.shop')}}" class="btn btn-dark btn-outline btn-rounded btn-icon-right slide-animate" data-animation-options="{
                                             'name': 'fadeInUpShorter', 'duration': '1s'
-                                        }" style="border-color: yellow;">  <!-- Changed outline border color to yellow -->
-                                            <span style="color: green;">  <!-- Added inline color: green for button text -->
+                                        }" style="border-color: yellow;">
+                                            <span style="color: green;">
                                                 @lang('public.save_now')
                                             </span> 
                                             <i class="w-icon-long-arrow-right"></i>
@@ -1027,6 +1037,16 @@
         </div>
         <!--End of Catainer -->
 
+        <!-- Success Stories Section -->
+        <div class="container">
+            <h4 class="title title-center mb-3">@lang('public.success_stories')</h4>
+            <p class="text-center mb-8">
+                @lang('public.aprea_landgasthof')<br>
+                @lang('public.due_ingolstadt')<br>
+                @lang('public.neubauer_wien')
+            </p>
+        </div>
+        <br>
     </main>
     <!-- End of Main -->
 @endsection

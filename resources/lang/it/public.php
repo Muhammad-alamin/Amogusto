@@ -418,6 +418,13 @@ return [
     'professional_category_products' => 'Prodotti della Categoria Professionale',
     'vat_notice' => 'Tutti i prezzi sono netti più IVA di legge.',
     'our_reference' => 'Il nostro riferimento',
+    'best_varieties' => 'Oltre 300 delle migliori varietà come Pellini, Borbone, Hausbrandt e molto altro.',
+    'fast_delivery_buyer_protection' => 'Consegna rapida con sicurezza di protezione acquirenti inclusa.',
+    'personal_contact' => 'Contatto personale',
+    'success_stories' => 'Le nostre storie di successo',
+    'aprea_landgasthof' => 'Aprea Locanda di campagna Mutti',
+    'due_ingolstadt' => 'DUE Ingolstadt',
+    'neubauer_wien' => 'Neubauer Vienna',
 
 
 ];

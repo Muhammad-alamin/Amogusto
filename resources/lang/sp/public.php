@@ -358,6 +358,13 @@ return [
     'professional_category_products' => 'Productos de la Categoría Profesional',
     'vat_notice' => 'Todos los precios son netos más IVA legal.',
     'our_reference' => 'Nuestra referencia',
+    'best_varieties' => 'Más de 300 de las mejores variedades como Pellini, Borbone, Hausbrandt y más.',
+    'fast_delivery_buyer_protection' => 'Entrega rápida con seguridad de protección del comprador incluida.',
+    'personal_contact' => 'Contacto personal',
+    'success_stories' => 'Nuestras historias de éxito',
+    'aprea_landgasthof' => 'Aprea Posada de Campo Mutti',
+    'due_ingolstadt' => 'DUE Ingolstadt',
+    'neubauer_wien' => 'Neubauer Viena',
 
 
 ];

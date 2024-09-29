@@ -519,5 +519,12 @@ return [
     'professional_category_products' => 'Professional Category Products',
     'vat_notice' => 'All prices are net plus statutory VAT.',
     'our_reference' => 'Our Reference',
+    'best_varieties' => 'Over 300 of the best varieties such as Pellini, Borbone, Hausbrandt, and more.',
+    'fast_delivery_buyer_protection' => 'Fast delivery with buyer protection security included.',
+    'personal_contact' => 'Personal contact person',
+    'success_stories' => 'Our Success Stories',
+    'aprea_landgasthof' => 'Aprea Country Inn Mutti',
+    'due_ingolstadt' => 'DUE Ingolstadt',
+    'neubauer_wien' => 'Neubauer Vienna',
 
 ];

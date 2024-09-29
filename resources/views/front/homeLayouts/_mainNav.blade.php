@@ -15,7 +15,7 @@
 
 @media (max-width: 576px) {
     .logo-img {
-        max-width: 120px; /* Even smaller size for mobile */
+        max-width: 150px; /* Even smaller size for mobile */
     }
 }
 

@@ -30,7 +30,7 @@
                     <div class="post post-grid post-single">
                         <figure class="post-media br-sm">
                             <!-- Dynamically load the banner image -->
-                            <img src="{{ asset($content->banner) }}" alt="Banner Image" width="930" height="500" />
+                            <img src="{{ asset($content->banner) }}" alt="Banner Image" width="930" height="500" style="height: auto;" />
                         </figure>
                         <div class="post-details">
                             <h2 class="post-title">

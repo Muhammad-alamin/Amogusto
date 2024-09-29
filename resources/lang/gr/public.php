@@ -525,7 +525,13 @@ return [
     'professional_category_products' => 'Berufskategorie Produkte',
     'vat_notice' => 'Alle Preise verstehen sich netto zzgl. gesetzlicher MwSt.',
     'our_reference' => 'Unsere Referenz',
-
+    'best_varieties' => 'Über 300 der besten Sorten wie Pellini, Borbone, Hausbrandt uvm.',
+    'fast_delivery_buyer_protection' => 'Schnelle Lieferung inkl. Käuferschutz-Sicherheit',
+    'personal_contact' => 'Persönlicher Ansprechpartner',
+    'success_stories' => 'Unsere Erfolgs-Storys',
+    'aprea_landgasthof' => 'Aprea Landgasthof Mutti',
+    'due_ingolstadt' => 'DUE Ingolstadt',
+    'neubauer_wien' => 'Neubauer Wien',
 
 
 ];
