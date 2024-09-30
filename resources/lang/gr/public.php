@@ -528,7 +528,7 @@ return [
     'best_varieties' => 'Über 300 der besten Sorten wie Pellini, Borbone, Hausbrandt uvm.',
     'fast_delivery_buyer_protection' => 'Schnelle Lieferung inkl. Käuferschutz-Sicherheit',
     'personal_contact' => 'Persönlicher Ansprechpartner',
-    'success_stories' => 'Unsere Erfolgs-Storys',
+    'success_stories' => 'Unsere Erfolgsstorys',
     'aprea_landgasthof' => 'Aprea Landgasthof Mutti',
     'due_ingolstadt' => 'DUE Ingolstadt',
     'neubauer_wien' => 'Neubauer Wien',

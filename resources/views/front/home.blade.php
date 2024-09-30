@@ -928,7 +928,7 @@
 
         <br>
             <div class="title-link-wrapper appear-animate mb-4 fadeIn appear-animation-visible" style="animation-duration: 1.2s;">
-                    <h2 class="title title-link title-blog">@lang('public.our_reference')</h2>
+                    <!-- <h2 class="title title-link title-blog"></h2> -->
                 </div>
 
                 <div class="swiper-container swiper-theme post-wrapper appear-animate mb-3" 
@@ -1032,13 +1032,13 @@
                     }
                 </style>
 
-
         <!-- Success Stories Section -->
         <div class="container">
             <h4 class="title title-center mb-3">@lang('public.success_stories')</h4>
             <p class="text-center mb-8">
-                @lang('public.aprea_landgasthof')<br>
-                @lang('public.due_ingolstadt')<br>
+                <!-- @lang('public.aprea_landgasthof')<br>
+                @lang('public.due_ingolstadt')--><br>
+                @lang('public.our_reference')<br>
                 @lang('public.neubauer_wien')
             </p>
         </div>
