@@ -148,23 +148,24 @@
                                             </span> 
                                             <i class="w-icon-long-arrow-right"></i>
                                         </a>
-                                        <p class="font-weight-normal text-default ls-25 slide-animate mb-1" data-animation-options="{
+                                        <p style="margin-top: 35px !important; margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
                                             'name': 'fadeInUpShorter', 'duration': '1s'
-                                        }" style="margin-bottom: 5px;">
-                                            @lang('public.best_varieties')
-                                        </p>
+                                        }">
+    @lang('public.best_varieties')
+</p>
 
-                                        <p class="font-weight-normal text-default ls-25 slide-animate mb-1" data-animation-options="{
+<p style="margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
                                             'name': 'fadeInUpShorter', 'duration': '1s'
-                                        }" style="margin-bottom: 5px;">
-                                            @lang('public.fast_delivery_buyer_protection')
-                                        </p>
+                                        }">
+    @lang('public.fast_delivery_buyer_protection')
+</p>
 
-                                        <p class="font-weight-normal text-default ls-25 slide-animate mb-1" data-animation-options="{
+<p style="margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
                                             'name': 'fadeInUpShorter', 'duration': '1s'
-                                        }" style="margin-bottom: 5px;">
-                                            @lang('public.personal_contact')
-                                        </p>
+                                        }">
+    @lang('public.personal_contact')
+</p>
+
                                     </div>
                                     <!-- End of .banner-content -->
                                 </div>
@@ -928,7 +929,7 @@
 
         <br>
             <div class="title-link-wrapper appear-animate mb-4 fadeIn appear-animation-visible" style="animation-duration: 1.2s;">
-                    <!-- <h2 class="title title-link title-blog"></h2> -->
+                    <h2 class="title title-link title-blog">@lang('public.success_stories')</h2>
                 </div>
 
                 <div class="swiper-container swiper-theme post-wrapper appear-animate mb-3" 
@@ -1033,16 +1034,16 @@
                 </style>
 
         <!-- Success Stories Section -->
-        <div class="container">
-            <h4 class="title title-center mb-3">@lang('public.success_stories')</h4>
+        <!-- <div class="container">
+            <h4 class="title title-center mb-3"></h4>
             <p class="text-center mb-8">
-                <!-- @lang('public.aprea_landgasthof')<br>
-                @lang('public.due_ingolstadt')--><br>
+                @lang('public.aprea_landgasthof')<br>
+                @lang('public.due_ingolstadt')<br>
                 @lang('public.our_reference')<br>
                 @lang('public.neubauer_wien')
             </p>
         </div>
-        <br>
+        <br> -->
     </main>
     <!-- End of Main -->
 @endsection
