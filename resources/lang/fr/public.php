@@ -426,6 +426,8 @@ return [
     'aprea_landgasthof' => 'Aprea Auberge Mutti',
     'due_ingolstadt' => 'DUE Ingolstadt',
     'neubauer_wien' => 'Neubauer Vienne',
+    'tel' => 'Tél',
+    'geschäftsführer' => 'Directeur Général',
 
 
 

@@ -365,6 +365,8 @@ return [
     'aprea_landgasthof' => 'Aprea Posada de Campo Mutti',
     'due_ingolstadt' => 'DUE Ingolstadt',
     'neubauer_wien' => 'Neubauer Viena',
+    'tel' => 'Tel',
+    'geschäftsführer' => 'Director General',
 
 
 ];

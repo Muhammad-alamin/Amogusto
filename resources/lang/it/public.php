@@ -425,6 +425,8 @@ return [
     'aprea_landgasthof' => 'Aprea Locanda di campagna Mutti',
     'due_ingolstadt' => 'DUE Ingolstadt',
     'neubauer_wien' => 'Neubauer Vienna',
+    'tel' => 'Tel',
+    'geschäftsführer' => 'Amministratore Delegato',
 
 
 ];

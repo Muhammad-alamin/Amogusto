@@ -45,9 +45,28 @@
                         </div><!-- .invoice-actions -->
 
                         <div class="invoice-wrap">
-                            <div class="invoice-brand text-center">
-                                <img src="{{ asset('front/assets/images/logo.webp') }}" srcset="{{ asset('front/assets/images/logo.webp') }} 1x" alt="">
+                        <div class="invoice-brand text-center">
+                            <img src="{{ asset('front/assets/images/logo.webp') }}" srcset="{{ asset('front/assets/images/logo.webp') }} 1x" alt="">
+                            <div class="invoice-company-info">
+                                <p>Prokauf Handels GmbH</p>
+                                <p>Gustav-Mahler-Promenade 5</p>
+                                <p>AT- 5020 Salzburg</p>
+                                <p>@lang('public.tel'): 0039 3333 263 488</p>
+                                <p>@lang('public.geschäftsführer'): Aaron Rosenthal</p>
                             </div>
+                        </div>
+                        <style>
+
+                        .invoice-company-info {
+                            margin-top: 30px; /* Adjust spacing as needed */
+                            font-size: 14px; /* Adjust font size as needed */
+                            color: #333; /* Change text color if needed */
+                        }
+                        .invoice-company-info p{
+                            margin-bottom: 0px; /* Adjust spacing as needed */
+                        }
+                        
+                        </style>
                             <div class="invoice-head">
                                 <div class="invoice-contact">
                                     <span class="overline-title">@lang('public.invoice_to')</span>

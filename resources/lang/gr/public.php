@@ -532,6 +532,8 @@ return [
     'aprea_landgasthof' => 'Aprea Landgasthof Mutti',
     'due_ingolstadt' => 'DUE Ingolstadt',
     'neubauer_wien' => 'Neubauer Wien',
+    'tel' => 'Tel',
+    'geschäftsführer' => 'Geschäftsführer',
 
 
 ];
