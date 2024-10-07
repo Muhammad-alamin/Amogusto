@@ -534,7 +534,7 @@ return [
     'neubauer_wien' => 'Neubauer Wien',
     'tel' => 'Tel',
     'geschäftsführer' => 'Geschäftsführer',
-    'public.discount_off' => 'Aus'
+    'discount_off' => 'Aus'
 
 
 ];

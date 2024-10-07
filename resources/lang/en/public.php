@@ -528,7 +528,7 @@ return [
     'neubauer_wien' => 'Neubauer Vienna',
     'tel' => 'Tel',
     'geschäftsführer' => 'Managing Director',
-    'public.discount_off' => 'Off'
+    'discount_off' => 'Off'
 
 
 ];
