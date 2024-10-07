@@ -114,7 +114,17 @@
                 <a href="#" class="mobile-menu-toggle  w-icon-hamburger" aria-label="menu-toggle">
                 </a>
                 <a href="{{ route('Home') }}" class="logo ml-lg-0">
-                    <img src="{{ asset('front/assets/images/logo.webp') }}" alt="logo" class="logo-img" />
+                @if (app()->getLocale() == 'gr')
+                <img src="{{ asset('front/assets/images/german.png') }}" alt="logo" class="logo-img" />
+                @elseif (app()->getLocale() == 'it')
+                <img src="{{ asset('front/assets/images/italian.png') }}" alt="logo" class="logo-img" />
+                @elseif (app()->getLocale() == 'fr')
+                <img src="{{ asset('front/assets/images/franch.png') }}" alt="logo" class="logo-img" />
+                @elseif (app()->getLocale() == 'sp')
+                <img src="{{ asset('front/assets/images/spain.png') }}" alt="logo" class="logo-img" />
+                @else
+                <img src="{{ asset('front/assets/images/english.png') }}" alt="logo" class="logo-img" />
+                @endif
                 </a>
                 <form method="get" action="{{ route('front.product.search') }}" class="header-search hs-expanded hs-round d-none d-md-flex input-wrapper">
 
