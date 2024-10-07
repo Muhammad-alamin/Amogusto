@@ -750,8 +750,7 @@ class HomeController extends Controller
                 // Assume first part is for brand, and the rest for product name
                 $brandTerm = $searchParts[0];
                 $productTerm = implode(' ', array_slice($searchParts, 1));
-
-                dd($productTerm);
+                
                 // Search for products with matching brand and product name
                 $products = $products->where(function ($query) use ($brandTerm, $productTerm) {
                     $query->whereHas('brand', function ($subQuery) use ($brandTerm) {
