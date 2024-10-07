@@ -444,7 +444,7 @@
                                             </div>
                                             <div class="product-label-group">
                                                 @if($product->product_discount_percent > 0)
-                                                    <label class="product-label label-discount">{{ $product->product_discount_percent }}% Off</label>
+                                                    <label class="product-label label-discount">{{ $product->product_discount_percent }}% @lang('public.discount_off')</label>
                                                 @elseif($product->product_discount_amount > 0)
                                                     <label class="product-label label-discount" style="background-color: blueviolet">{{ $product->product_discount_amount }} Taka Off</label>
                                                 @endif
@@ -555,7 +555,7 @@
                                                 </div>
                                                 <div class="product-label-group">
                                                     @if($product->product_discount_percent > 0)
-                                                        <label class="product-label label-discount">{{$product->product_discount_percent}}% Off</label>
+                                                        <label class="product-label label-discount">{{$product->product_discount_percent}}% @lang('public.discount_off')</label>
                                                     @elseif($product->product_discount_amount > 0)
                                                         <label class="product-label label-discount"style="background-color: blueviolet">{{$product->product_discount_amount}} Taka Off</label>
                                                     @endif
@@ -688,7 +688,7 @@
                                             </div>
                                             <div class="product-label-group">
                                                 @if($product->product_discount_percent > 0)
-                                                    <label class="product-label label-discount">{{ $product->product_discount_percent }}% Off</label>
+                                                    <label class="product-label label-discount">{{ $product->product_discount_percent }}% @lang('public.discount_off')</label>
                                                 @elseif($product->product_discount_amount > 0)
                                                     <label class="product-label label-discount" style="background-color: blueviolet">{{ $product->product_discount_amount }} Taka Off</label>
                                                 @endif
@@ -848,7 +848,7 @@
                                                 </div>
                                                 <div class="product-label-group">
                                                     @if($product->product_discount_percent > 0)
-                                                        <label class="product-label label-discount">{{ $product->product_discount_percent }}% Off</label>
+                                                        <label class="product-label label-discount">{{ $product->product_discount_percent }}% @lang('public.discount_off')</label>
                                                     @elseif($product->product_discount_amount > 0)
                                                         <label class="product-label label-discount" style="background-color: blueviolet">{{ $product->product_discount_amount }} Taka Off</label>
                                                     @endif

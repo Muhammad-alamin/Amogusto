@@ -428,6 +428,7 @@ return [
     'neubauer_wien' => 'Neubauer Vienne',
     'tel' => 'Tél',
     'geschäftsführer' => 'Directeur Général',
+    'public.discount_off' => 'Éteint'
 
 
 
