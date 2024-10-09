@@ -21,7 +21,17 @@
     <div class="invoice invoice-print">
     <div class="invoice-wrap">
     <div class="invoice-brand text-center">
-                            <img src="{{ asset('front/assets/images/logo.webp') }}" srcset="{{ asset('front/assets/images/logo.webp') }} 1x" alt="">
+    @if (app()->getLocale() == 'gr')
+                            <img src="{{ asset('front/assets/images/german.png') }}" srcset="{{ asset('front/assets/images/german.png') }} 1x" alt="">
+                            @elseif (app()->getLocale() == 'it')
+                            <img src="{{ asset('front/assets/images/italian.png') }}" srcset="{{ asset('front/assets/images/italian.png') }} 1x" alt="">
+                            @elseif (app()->getLocale() == 'fr')
+                            <img src="{{ asset('front/assets/images/franch.png') }}" srcset="{{ asset('front/assets/images/franch.png') }} 1x" alt="">
+                            @elseif (app()->getLocale() == 'sp')
+                            <img src="{{ asset('front/assets/images/spain.png') }}" srcset="{{ asset('front/assets/images/spain.png') }} 1x" alt="">
+                            @else
+                            <img src="{{ asset('front/assets/images/english.png') }}" srcset="{{ asset('front/assets/images/english.png') }} 1x" alt="">
+                            @endif
                             <div class="invoice-company-info">
                                 <p>Prokauf Handels GmbH</p>
                                 <p>Gustav-Mahler-Promenade 5</p>

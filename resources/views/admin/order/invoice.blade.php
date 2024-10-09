@@ -25,7 +25,7 @@
 
                             <div class="invoice-wrap">
                                 <div class="invoice-brand text-center">
-                                    <img src="{{asset('front/assets/images/logo.png')}}" srcset="{{asset('front/assets/images/logo.png')}} 1x" alt="">
+                                    <img src="{{asset('front/assets/images/german.png')}}" srcset="{{asset('front/assets/images/german.png')}} 1x" alt="">
                                     <div class="invoice-company-info">
                                         <p>Prokauf Handels GmbH</p>
                                         <p>Gustav-Mahler-Promenade 5</p>
