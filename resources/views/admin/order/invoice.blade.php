@@ -121,7 +121,7 @@
                                                 @if($invoices->vat_amount == null)
                                                     <td>0.00</td>
                                                 @else
-                                                    <td>€ {{number_format($invoices->vat_amount,2)}}</td>
+                                                    <td> {{number_format($invoices->vat_amount,2)}}</td>
                                                 @endif
                                             </tr>
                                             <tr>
