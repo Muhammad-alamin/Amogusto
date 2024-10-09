@@ -368,6 +368,5 @@ return [
     'tel' => 'Tel',
     'geschäftsführer' => 'Director General',
     'discount_off' => 'Apagar'
-
-
+    
 ];
