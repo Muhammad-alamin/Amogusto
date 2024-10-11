@@ -142,7 +142,7 @@
                                         </h5>
                                         <a href="{{route('front.shop')}}" class="btn btn-dark btn-outline btn-rounded btn-icon-right slide-animate" data-animation-options="{
                                             'name': 'fadeInUpShorter', 'duration': '1s'
-                                        }" style="border-color: yellow;">
+                                        }" style="border-color: yellow; margin-top: 40px;">
                                             <span style="color: green;">
                                                 @lang('public.save_now')
                                             </span> 

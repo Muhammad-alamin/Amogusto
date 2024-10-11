@@ -117,12 +117,14 @@
                                             </tr>
                                             <tr>
                                                 <td colspan="4"></td>
-                                                <td colspan="1">@lang('public.vat')</td>
-                                                @if($invoices->vat_amount == null)
-                                                    <td>0.00</td>
-                                                @else
-                                                    <td> {{number_format($invoices->vat_amount,2)}}</td>
-                                                @endif
+                                                <td>@lang('public.vat') @if(!empty($invoices->vat_percentage)) {{ $invoices->vat_percentage }}% @endif</td>
+                                                <td>
+                                                    @if(empty($invoices->vat_amount))
+                                                        0.00
+                                                    @else
+                                                        {{ number_format($invoices->vat_amount, 2) }}
+                                                    @endif
+                                                </td>
                                             </tr>
                                             <tr>
                                                 <td colspan="4"></td>
