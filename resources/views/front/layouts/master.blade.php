@@ -6,6 +6,11 @@
 @include('front.layouts._head')
 
 <body class="my-account">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QLZLMJW"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+     
 <div class="page-wrapper">
 
 @include('front.layouts._mainNav')
