@@ -111,6 +111,7 @@
 
 </style>
 
+
     <!-- Start of Main-->
     <br>
     <main class="main">
@@ -151,20 +152,20 @@
                                         <p style="margin-top: 35px !important; margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
                                             'name': 'fadeInUpShorter', 'duration': '1s'
                                         }">
-    @lang('public.best_varieties')
-</p>
+                                            @lang('public.best_varieties')
+                                        </p>
 
-<p style="margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
-                                            'name': 'fadeInUpShorter', 'duration': '1s'
-                                        }">
-    @lang('public.fast_delivery_buyer_protection')
-</p>
+                                        <p style="margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
+                                                                                    'name': 'fadeInUpShorter', 'duration': '1s'
+                                                                                }">
+                                            @lang('public.fast_delivery_buyer_protection')
+                                        </p>
 
-<p style="margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
-                                            'name': 'fadeInUpShorter', 'duration': '1s'
-                                        }">
-    @lang('public.personal_contact')
-</p>
+                                        <p style="margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
+                                                                                    'name': 'fadeInUpShorter', 'duration': '1s'
+                                                                                }">
+                                            @lang('public.personal_contact')
+                                        </p>
 
                                     </div>
                                     <!-- End of .banner-content -->
@@ -932,7 +933,7 @@
                     <h2 class="title title-link title-blog">@lang('public.success_stories')</h2>
                 </div>
 
-                <div class="swiper-container swiper-theme post-wrapper appear-animate mb-3" 
+                <div class="swiper-container customContainer swiper-theme post-wrapper appear-animate mb-3" 
                     data-swiper-options="{
                         'slidesPerView': 4,
                         'spaceBetween': 20,
@@ -957,21 +958,21 @@
                     }" style="animation-duration: 1.2s;">
                     
                     <div class="swiper-wrapper">
-                        <div class="swiper-slide post text-center overlay-zoom">
+                        <div class="swiper-slide customswiper-slide post text-center overlay-zoom">
                             <figure class="post-media br-sm">
                                 <a href="javascript:void(0)">
                                     <img src="{{ asset('front/assets/images/reference/1.jpg') }}" alt="Post" class="swiper-img">
                                 </a>
                             </figure>
                         </div>
-                        <div class="swiper-slide post text-center overlay-zoom">
+                        <div class="swiper-slide customswiper-slide post text-center overlay-zoom">
                             <figure class="post-media br-sm">
                                 <a href="javascript:void(0)">
                                     <img src="{{ asset('front/assets/images/reference/2.jpg') }}" alt="Post" class="swiper-img">
                                 </a>
                             </figure>
                         </div>
-                        <div class="swiper-slide post text-center overlay-zoom">
+                        <div class="swiper-slide customswiper-slide post text-center overlay-zoom">
                             <figure class="post-media br-sm">
                                 <a href="javascript:void(0)">
                                     <img src="{{ asset('front/assets/images/reference/3.jpg') }}" alt="Post" class="swiper-img">
@@ -991,17 +992,17 @@
                     }
 
                     /* Swiper container width */
-                    .swiper-container {
+                    .customContainer {
                         width: 100%;
                     }
 
-                    .swiper-slide {
+                    .customswiper-slide {
                         margin-right: 20px; /* Adjust margin between slides */
                     }
 
                     /* Responsive styles */
                     @media (max-width: 576px) {
-                        .swiper-slide {
+                        .customswiper-slide {
                             width: 100%; /* Full width slide for small mobile */
                             height: auto; /* Let it auto-adjust */
                             margin-right: 10px; /* Smaller margin */
@@ -1012,7 +1013,7 @@
                     }
 
                     @media (max-width: 768px) {
-                        .swiper-slide {
+                        .customswiper-slide {
                             width: calc(50% - 10px); /* Half-width slides for tablet */
                         }
                         .swiper-img {
@@ -1021,13 +1022,13 @@
                     }
 
                     @media (min-width: 768px) {
-                        .swiper-slide {
+                        .customswiper-slide {
                             width: calc(33.33% - 20px); /* One-third width slides */
                         }
                     }
 
                     @media (min-width: 992px) {
-                        .swiper-slide {
+                        .customswiper-slide {
                             width: calc(25% - 20px); /* One-fourth width slides */
                         }
                     }
