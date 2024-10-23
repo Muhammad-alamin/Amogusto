@@ -55,6 +55,7 @@
                                             <th class="nk-tb-col"><span class="sub-text">Order id</span></th>
                                             <th class="nk-tb-col tb-col-mb"><span class="sub-text">Customer name</span></th>
                                             <th class="nk-tb-col tb-col-md"><span class="sub-text">Address</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Order Date</span></th>
                                             <th class="nk-tb-col tb-col-lg"><span class="sub-text">Phone</span></th>
                                             <th class="nk-tb-col tb-col-lg"><span class="sub-text">Status</span></th>
                                             <th class="nk-tb-col tb-col-mb"><span class="sub-text">Price</span></th>
@@ -77,6 +78,9 @@
                                                 </td>
                                                 <td class="nk-tb-col tb-col-md">
                                                     <span>{{$order->address}}</span>
+                                                </td>
+                                                <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
+                                                    <span>{{ \Carbon\Carbon::parse($order->created_at)->format('d/m/Y H:i:s') }}</span>
                                                 </td>
                                                 <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
                                                     <span>{{$order->phone}}</span>
