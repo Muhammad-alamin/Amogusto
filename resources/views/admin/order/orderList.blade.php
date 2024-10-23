@@ -32,7 +32,7 @@
                                                 <div class="col-md-3 mb-2">
                                                     <select name="status" class="form-control">
                                                         <option value="" >Select by status</option>
-                                                        <option {{(request('status')==\App\Model\Order::STATUS_PENDING? 'selected':null)}} value="{{\App\Model\Order::STATUS_PENDING}}" >{{\App\Model\Order::STATUS_PENDING}}</option>
+                                                        {{-- <option {{(request('status')==\App\Model\Order::STATUS_PENDING? 'selected':null)}} value="{{\App\Model\Order::STATUS_PENDING}}" >{{\App\Model\Order::STATUS_PENDING}}</option> --}}
                                                         <option {{(request('status')==\App\Model\Order::STATUS_PROCESSING?'selected':null)}}value="{{\App\Model\Order::STATUS_PROCESSING}}" >{{\App\Model\Order::STATUS_PROCESSING}}</option>
                                                         <option {{(request('status')==\App\Model\Order::STATUS_SHIPPED?'selected':null)}} value="{{\App\Model\Order::STATUS_SHIPPED}}" >{{\App\Model\Order::STATUS_SHIPPED}}</option>
                                                         <option {{(request('status')==\App\Model\Order::STATUS_DELIVERED?'selected':null)}} value="{{\App\Model\Order::STATUS_DELIVERED}}" >{{\App\Model\Order::STATUS_DELIVERED}}</option>
@@ -82,7 +82,17 @@
                                                     <span>{{$order->phone}}</span>
                                                 </td>
                                                 <td class="nk-tb-col tb-col-lg">
-                                                    <span>{{$order->status}}</span>
+                                                        @if ($order->status == 'Processing')
+                                                        <span class="badge badge text-white bg-warning">Processing</span>
+                                                        @elseif ($order->status == 'Delivered')
+                                                        <span class="badge badge text-white bg-primary">Delivered</span>
+                                                        @elseif ($order->status == 'Shipped')
+                                                        <span class="badge badge text-white bg-success">Shipped</span>
+                                                        @elseif ($order->status == 'Canceled')
+                                                        <span class="badge badge text-white bg-danger">Canceled</span>
+                                                        @else
+                                                        <span class="badge badge text-white bg-dark">Pending</span>
+                                                        @endif
                                                 </td>
                                                 <td class="nk-tb-col tb-col-mb">
                                                     <span class="tb-lead">€ {{number_format( $order->grand_total)}}</span>

@@ -42,7 +42,7 @@ class OrderController extends Controller
 
             $append['status'] = $request->status;
         }
-        $order = $order->orderBy('id','desc')->paginate(10);
+        $order = $order->orderBy('id','desc')->where('status','!=' ,'Pending')->paginate(10);
         $data['orders'] = $order->appends($append);
         return view('admin.order.orderList',$data);
 
@@ -62,7 +62,7 @@ class OrderController extends Controller
     {
         $order = Order::findOrFail($order_id);
         $order->status = $order_status;
-        
+
         $order->save();
 
         if ($order_status == Order::STATUS_SHIPPED) {
