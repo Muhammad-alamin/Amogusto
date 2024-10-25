@@ -210,7 +210,7 @@
                                                 <input type="hidden" value="{{$eachProduct->product_code}}" name="pro_code">
                                                 <input type="hidden" id="price" value="{{$eachProduct->product_regular_price}}" name="pro_price">
                                                 <?php $attributes = \App\Model\Attributes::where('product_id',$eachProduct->id)->count(); ?>
-                                                
+
                                                 @php($countWishlist = 0 )
                                                 @if(\Illuminate\Support\Facades\Auth::check())
                                                     @php($countWishlist = \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $eachProduct->id ])->count())
@@ -274,7 +274,7 @@
                                                         <ins class="new-price">€ {{ number_format($eachProduct->product_regular_price,2) }}</ins>
                                                     @else
                                                         <ins class="new-price">€ {{ number_format($eachProduct->product_discount_price,2 )}}</ins>
-                                                        <del class="old-price">€ {{number_format($eachProduct->product_regular_price,2)}}</del>
+                                                        {{-- <del class="old-price">€ {{number_format($eachProduct->product_regular_price,2)}}</del> --}}
                                                     @endif
                                                 </div>
                                             @endif

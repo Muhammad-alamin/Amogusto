@@ -201,13 +201,13 @@
 
                                                         @elseif (app()->getLocale() == 'it')
                                                         <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name_italian}}</a></span>
-        
+
                                                         @elseif (app()->getLocale() == 'fr')
                                                         <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name_french}}</a></span>
-        
+
                                                         @elseif (app()->getLocale() == 'sp')
                                                         <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name_spanish}}</a></span>
-        
+
                                                         @else
                                                         <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name}}</a></span>
                                                         @endif
@@ -232,7 +232,7 @@
                                                     <div id="getPrice" class="product-price" ><ins class="new-price">Please Select Varient</ins></div>
                                                 @else
                                                     <ins class="new-price">€ {{ number_format($product->product_discount_price, 2) }}</ins>
-                                                    <del class="old-price">€ {{ number_format($product->product_regular_price, 2) }}</del>
+                                                    {{-- <del class="old-price">€ {{ number_format($product->product_regular_price, 2) }}</del> --}}
                                                 @endif
                                             </div>
                                         @endif
@@ -703,7 +703,7 @@
                                                                 <ins class="new-price">€ {{ number_format($related_product->product_regular_price , 2)  }}</ins>
                                                             @else
                                                                 <ins class="new-price">€ {{ number_format($related_product->product_discount_price , 2)  }}</ins>
-                                                                <del class="old-price">€ {{ number_format($related_product->product_regular_price , 2) }}</del>
+                                                                {{-- <del class="old-price">€ {{ number_format($related_product->product_regular_price , 2) }}</del> --}}
                                                             @endif
                                                         </div>
                                                     @endif
@@ -854,7 +854,7 @@
                                                                         <ins class="new-price">€ {{number_format($eachProduct->product_regular_price,2)}}</ins>
                                                                         @else
                                                                         <ins class="new-price">€ {{number_format($eachProduct->product_discount_price,2)}}</ins>
-                                                                        <del class="old-price">€ {{number_format($eachProduct->product_regular_price,2)}}</del>
+                                                                        {{-- <del class="old-price">€ {{number_format($eachProduct->product_regular_price,2)}}</del> --}}
                                                                         @endif
                                                                     </div>
                                                                 @endif

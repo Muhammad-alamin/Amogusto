@@ -243,7 +243,7 @@
                                                         <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
                                                     @else
                                                         <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
-                                                        <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del>
+                                                        {{-- <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del> --}}
                                                     @endif
                                                 </div>
                                             @endif

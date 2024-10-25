@@ -103,23 +103,23 @@
                                                         <a href="{{ route('childSubCategory.product', encrypt($childSubCategory->id)) }}">
                                                             {{ $childSubCategory->child_sub_cat_name_italian }}
                                                         </a>
-        
+
                                                         @elseif (app()->getLocale() == 'fr')
                                                         <a href="{{ route('childSubCategory.product', encrypt($childSubCategory->id)) }}">
                                                             {{ $childSubCategory->child_sub_cat_name_french }}
                                                         </a>
-        
+
                                                         @elseif (app()->getLocale() == 'sp')
                                                         <a href="{{ route('childSubCategory.product', encrypt($childSubCategory->id)) }}">
                                                             {{ $childSubCategory->child_sub_cat_name_spanish }}
                                                         </a>
-        
+
                                                         @else
                                                         <a href="{{ route('childSubCategory.product', encrypt($childSubCategory->id)) }}">
                                                             {{ $childSubCategory->child_sub_cat_name }}
                                                         </a>
                                                         @endif
-                                                        
+
                                                     </li>
                                                 @endforeach
 
@@ -134,23 +134,23 @@
                                                         <a href="{{ route('category.product', encrypt($category->id)) }}">
                                                             {{ $category->category_name_italian }}
                                                         </a>
-        
+
                                                         @elseif (app()->getLocale() == 'fr')
                                                         <a href="{{ route('category.product', encrypt($category->id)) }}">
                                                             {{ $category->category_name_french }}
                                                         </a>
-        
+
                                                         @elseif (app()->getLocale() == 'sp')
                                                         <a href="{{ route('category.product', encrypt($category->id)) }}">
                                                             {{ $category->category_name_spanish }}
                                                         </a>
-        
+
                                                         @else
                                                         <a href="{{ route('category.product', encrypt($category->id)) }}">
                                                             {{ $category->category_name }}
                                                         </a>
                                                         @endif
-                                                        
+
                                                     </li>
                                                 @endforeach
                                         @endif
@@ -238,7 +238,7 @@
                                                      height="338" style="height: 300px;" />
                                             </a>
                                             <div class="product-action-horizontal">
-                                                
+
                                                 @php($countWishlist = 0 )
                                                 @if(\Illuminate\Support\Facades\Auth::check())
                                                     @php($countWishlist = \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $eachProduct->id ])->count())
@@ -328,7 +328,7 @@
                                                         <ins class="new-price">€ {{ number_format($eachProduct->product_regular_price,2) }}</ins>
                                                     @else
                                                         <ins class="new-price">€ {{ number_format($eachProduct->product_discount_price,2) }}</ins>
-                                                        <del class="old-price">€ {{ number_format($eachProduct->product_regular_price,2) }}</del>
+                                                        {{-- <del class="old-price">€ {{ number_format($eachProduct->product_regular_price,2) }}</del> --}}
                                                     @endif
                                                 </div>
                                             @endif

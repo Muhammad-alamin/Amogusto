@@ -75,7 +75,7 @@
 </style>
 
 <style>
-                
+
 /* Styles for smaller screens */
     @media (max-width: 768px) { /* Adjust the max-width to match your mobile breakpoint */
         .banner-title {
@@ -146,7 +146,7 @@
                                         }" style="border-color: yellow; margin-top: 40px;">
                                             <span style="color: green;">
                                                 @lang('public.save_now')
-                                            </span> 
+                                            </span>
                                             <i class="w-icon-long-arrow-right"></i>
                                         </a>
                                         <p style="margin-top: 35px !important; margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
@@ -182,7 +182,7 @@
                 </div>
             </div>
             <!-- End of Intro Wrapper -->
-            
+
             <style>
                 .swiper-container {
                 width: 100%;
@@ -194,7 +194,7 @@
             }
 
             </style>
-            
+
             <div class="swiper-container swiper-theme icon-box-wrapper appear-animate br-sm mt-6 mb-10"
                  data-swiper-options="{
                     'loop': true,
@@ -298,7 +298,7 @@
                 }
 
             </style>
-            
+
             <div class="swiper-container swiper-theme category-banner-3cols pt-2 pb-10"
                  data-swiper-options="{
                  'loop': true,
@@ -321,7 +321,7 @@
                     @foreach($marketing_banners as $marketing_banner)
                     <div class="swiper-slide banner banner-fixed category-banner br-sm">
                         <a href="{{route('front.shop')}}">
-                            
+
                         <figure>
                             <img src="{{asset($marketing_banner->banner_image)}}" style="width: 447px; height: 230px" alt="Category Banner" width="447"
                                  height="230" style="background-color: #333" />
@@ -337,7 +337,7 @@
                 </div>
                 <div class="swiper-pagination"></div>
             </div>
-            
+
              <div class="top-categories-wrapper appear-animate fadeIn appear-animation-visible" style="animation-duration: 1.2s;">
                 <h2 class="title title-center text-capitalize pt-7 mb-7">@lang('public.top_categories')</h2>
                 <div class="pl-2 pr-2">
@@ -362,7 +362,7 @@
                             }
                         }">
                         <div class="swiper-wrapper " id="swiper-wrapper-116a4910553bd87e6" aria-live="polite" style="transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;">
-                            
+
                             @foreach ($child_sub_cat as $eachChildSubcat)
                                 <div class="swiper-slide category category-ellipse swiper-slide-active" role="group" aria-label="1 / 8" style="width: 125.375px; margin-right: 40px;">
                                     <figure class="category-media">
@@ -395,9 +395,9 @@
                     <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
                 </div>
             </div>
-            
+
             <!-- End of Swiper Container -->
-            
+
             <!-- End of Tab Content -->
             <section class="white-section appear-animate">
                 <div class="container mb-2">
@@ -494,7 +494,7 @@
                                                     <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
                                                 @else
                                                     <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
-                                                    <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del>
+                                                    {{-- <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del> --}}
                                                 @endif
                                             </div>
                                         </div>
@@ -513,7 +513,7 @@
                 <!-- End of Container -->
             </section>
             <!-- End of Grey Section -->
-            
+
             <section class="white-section appear-animate">
                 <div class="container mb-2">
                     <div class="title-link-wrapper mb-2">
@@ -626,7 +626,7 @@
                                                         <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
                                                     @else
                                                         <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
-                                                        <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del>
+                                                        {{-- <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del> --}}
                                                     @endif
                                                 </div>
                                                 @endif
@@ -645,7 +645,7 @@
                 <!-- End of Container -->
             </section>
             <!-- End of Grey Section -->
-            
+
             <section class="white-section appear-animate">
                 <div class="container mb-2">
                     <div class="title-link-wrapper mb-2">
@@ -670,7 +670,7 @@
                                                 <input type="hidden" value="{{ $product->product_code }}" name="pro_code">
                                                 <input type="hidden" id="price" value="{{ number_format($product->product_regular_price,2) }}" name="pro_price">
                                                 <?php $attributes = \App\Model\Attributes::where('product_id', $product->id)->count(); ?>
-                                                
+
                                                 @php($countWishlist = 0)
                                                 @if(\Illuminate\Support\Facades\Auth::check())
                                                     @php($countWishlist = \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id])->count())
@@ -680,7 +680,7 @@
                                                 @else
                                                     <button type="button" class="userLogin btn-product-icon btn-sm"><i class="w-icon-heart"></i></button>
                                                 @endif
-                            
+
                                                 @php($countComparelist = 0)
                                                 @php($countComparelist = \App\Model\Compare::where(['product_id' => $product->id, 'session_id' => \Illuminate\Support\Facades\Session::get('session_id')])->count())
                                                 <button type="button" class="btn-product-icon btn-md btn-icon-left updateCompare" data-product_id="{{ $product->id }}">
@@ -744,7 +744,7 @@
                                                         <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
                                                     @else
                                                         <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
-                                                        <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del>
+                                                        {{-- <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del> --}}
                                                     @endif
                                                 </div>
                                             @endif
@@ -763,9 +763,9 @@
                 <!-- End of Container -->
             </section>
             <!-- End of Grey Section -->
-            
+
         </div>
-        
+
         <div class="container">
             <h2 class="title justify-content-center ls-normal mb-4 mt-10 pt-1 appear-animate">@lang('public.popular_departments')
             </h2>
@@ -830,7 +830,7 @@
                                                     <input type="hidden" value="{{ $product->product_code }}" name="pro_code">
                                                     <input type="hidden" id="price" value="{{ number_format($product->product_regular_price,2) }}" name="pro_price">
                                                     <?php $attributes = \App\Model\Attributes::where('product_id', $product->id)->count(); ?>
-                                                    
+
                                                     @php($countWishlist = 0)
                                                     @if(\Illuminate\Support\Facades\Auth::check())
                                                         @php($countWishlist = \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id])->count())
@@ -840,7 +840,7 @@
                                                     @else
                                                         <button type="button" class="userLogin btn-product-icon btn-sm"><i class="w-icon-heart"></i></button>
                                                     @endif
-                                
+
                                                     @php($countComparelist = 0)
                                                     @php($countComparelist = \App\Model\Compare::where(['product_id' => $product->id, 'session_id' => \Illuminate\Support\Facades\Session::get('session_id')])->count())
                                                     <button type="button" class="btn-product-icon btn-md btn-icon-left updateCompare" data-product_id="{{ $product->id }}">
@@ -904,7 +904,7 @@
                                                             <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
                                                         @else
                                                             <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
-                                                            <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del>
+                                                            {{-- <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del> --}}
                                                         @endif
                                                     </div>
                                                 @endif
@@ -933,7 +933,7 @@
                     <h2 class="title title-link title-blog">@lang('public.success_stories')</h2>
                 </div>
 
-                <div class="swiper-container customContainer swiper-theme post-wrapper appear-animate mb-3" 
+                <div class="swiper-container customContainer swiper-theme post-wrapper appear-animate mb-3"
                     data-swiper-options="{
                         'slidesPerView': 4,
                         'spaceBetween': 20,
@@ -956,7 +956,7 @@
                             }
                         }
                     }" style="animation-duration: 1.2s;">
-                    
+
                     <div class="swiper-wrapper">
                         <div class="swiper-slide customswiper-slide post text-center overlay-zoom">
                             <figure class="post-media br-sm">
