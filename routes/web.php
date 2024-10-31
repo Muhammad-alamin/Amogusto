@@ -53,7 +53,7 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
     Route::get('admin/message/details/{id}', 'Admin\CustomerMessageController@details')->name('admin.customerMessage.details');
 //    Route::get('customer/delete/{id}','Admin\CustomerMessageController@delete')->name('delete.customer.message');
     Route::post( 'admin/customer-send-email','Admin\CustomerMessageController@sendEmail')->name('admin.customer.send.message');
-    
+
     //backup Controller
     Route::resource('backups','Admin\BackupController');
     Route::get('backups/download/{file_name}','Admin\BackupController@download')->name('backups.download');
@@ -129,7 +129,7 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
     Route::get('admin/professional_category_product/edit/{id}', 'Admin\ProfessionalCategoryProductController@edit')->name('admin.professional_category_product.edit');
     Route::post('admin/professional_category_product/update/{id}', 'Admin\ProfessionalCategoryProductController@update')->name('admin.professional_category_product.update');
     Route::get('admin/professional_category_product/delete/{id}', 'Admin\ProfessionalCategoryProductController@delete')->name('admin.professional_category_product.delete');
-    
+
     //Advertisement-banner
     Route::resource('advertisement-banner', 'Admin\BannerController');
     Route::get('advertisement-banner/delete/{id}', 'Admin\BannerController@deleteBanner')->name('advertisement-banner.delete');
@@ -152,7 +152,7 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
         Route::post('admin/vat/update/{id}', 'Admin\VatController@update')->name('admin.vat.update');
         Route::get('admin/vat/delete/{id}', 'Admin\VatController@delete')->name('admin.vat.delete');
 
-    
+
     //Sub Category
     Route::resource('sub-category', 'Admin\SubCategoryController');
 

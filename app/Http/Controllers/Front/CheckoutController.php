@@ -110,7 +110,7 @@ class CheckoutController extends Controller
 
             // Retrieve VAT rate based on the country
             $vat = Vat::where('tax_location', $country)->first();
-            
+
             // Return the VAT percentage as JSON
             if ($vat) {
                 return response()->json(['vat_percentage' => $vat->tax_percentage]);
@@ -126,10 +126,10 @@ class CheckoutController extends Controller
                     $user_email = Auth::user()->email;
                     $user = Auth::user(); // Get the authenticated user
         //        echo "<pre>";print_r($data);die;
-        
-        
+
+
                     $billingAddress = new BillingAddress();
-        
+
                     $billingAddress->user_id = Auth::user()->id;
                     $billingAddress->name = $request->billing_name;
                     $billingAddress->email = $request->billing_email;
@@ -140,7 +140,7 @@ class CheckoutController extends Controller
                     $billingAddress->state = $request->billing_state;
                     $billingAddress->zip = $request->billing_zip;
                     $billingAddress->save();
-        
+
                     $shippingAddress = new ShippingAddress();
                     $shippingAddress->user_id = Auth::user()->id;
                     $shippingAddress->shipping_name = $request->shipping_name;
@@ -168,15 +168,22 @@ class CheckoutController extends Controller
                     } else {
                         $coupon_amount = Session::get('CouponAmount');
                     }
-        
+
                     $main_total = $data['grand_total'] - $data['shipping_charge'];
 
                      // Retrieve VAT rate based on the country
                     $vat = Vat::where('tax_location', $request->billing_country)->first();
                     // Calculate VAT Percentage and Amount
-                    $vat_percentage = $vat->tax_percentage; // For example, VAT is 20%
-                    $vat_amount = number_format(($main_total * $vat_percentage) / 100, 2, '.', ''); // Format to two decimal places
-        
+                    if(isset($vat)){
+                        $vat_percentage = $vat->tax_percentage; // For example, VAT is 20%
+                        $vat_amount = number_format(($main_total * $vat_percentage) / 100, 2, '.', ''); // Format to two decimal places
+                    }
+                    else{
+                        $vat_percentage = 0;
+                        $vat_amount = 0;
+                    }
+
+
                     // Generate a new invoice ID
                     $invoiceNumberRecord = InvoiceNumber::first();
                     if (!$invoiceNumberRecord) {
@@ -222,11 +229,11 @@ class CheckoutController extends Controller
                         $order->status = Order::STATUS_PENDING;
                     }
                 $order->Save();
-        
+
                 $session_id = Session::get('session_id');
-        
+
                 $catProducts = Cart::with('product')->where(['session_id' =>$session_id])->get();
-        
+
                 foreach($catProducts as $pro){
                     $cartPro = new OrderDetails();
                     $cartPro->order_id = $order->id;
@@ -242,9 +249,9 @@ class CheckoutController extends Controller
                     $cartPro->product_qty = $pro->pro_quantity;
                     $cartPro->save();
                 }
-                
+
                 $billingAddress = new BillingAddress();
-        
+
                 $billingAddress->user_id = Auth::user()->id;
                 $billingAddress->order_id = $order->id;
                 $billingAddress->name = $request->billing_name;
@@ -256,7 +263,7 @@ class CheckoutController extends Controller
                 $billingAddress->state = $request->billing_state;
                 $billingAddress->zip = $request->billing_zip;
                 $billingAddress->save();
-        
+
                 $shippingAddress = new ShippingAddress();
                 $shippingAddress->user_id = Auth::user()->id;
                 $shippingAddress->order_id = $order->id;
@@ -269,7 +276,7 @@ class CheckoutController extends Controller
                 $shippingAddress->shipping_zip = $request->shipping_zip;
                 $shippingAddress->shipping_notes = $request->shipping_notes;
                 $shippingAddress->save();
-        
+
                 // Update the users table with billing details if fields are empty
                 $user->address = empty($user->address) ? $request->billing_address : $user->address;
                 $user->city = empty($user->city) ? $request->billing_city : $user->city;
@@ -339,19 +346,19 @@ class CheckoutController extends Controller
 
             public function success(Request $request, $encryptedOrderId){
                 $d_id = decrypt($encryptedOrderId);
-        
+
                 // Update the order status to "paid" in the database
                 $order = Order::find($d_id);
                 if ($order) {
                     $order->status = 'Processing';
                     $order->save();
                 }
-        
+
                 // Retrieve the order details
                 $order = Order::with('order_details')->where('id', $d_id)->first();
-        
+
                 foreach ($order->order_details as $detail) {
-        
+
                     if (isset($detail->product_size)){
                         DB::table('attributes')->where('product_id',$detail->product_id)
                             ->where('attributes_size',$detail->product_size)
@@ -360,10 +367,10 @@ class CheckoutController extends Controller
                         DB::table('products')->where('id',$detail->product_id)
                             ->update(['product_quantity' => DB::raw('product_quantity -' . $detail->product_qty)]);
                     }
-        
-                    
+
+
                 }
-        
+
                 Session::put('order_id',$order->order_id);
                 Session::put('order_table_id',$order->id);
                 Session::put('status',$order->status);
@@ -373,19 +380,19 @@ class CheckoutController extends Controller
                 Session::put('vat_amount',$order['vat_amount']);
                 Session::put('payment_method','card');
                 Session::forget('session_id');
-        
+
                 // Assuming you have the necessary email addresses for the customer and seller
                 $customerEmail = User::where('id',$order->user_id)->first();
                 $sellerEmail = User::where('id',$order->vendor_id)->first();
-        
+
                 // // Sending email to the customer
                 // Mail::to($customerEmail)->send(new OrderSuccessNotificationCustomer($order));
-        
+
                 // // Sending email to the seller
                 // Mail::to($sellerEmail)->send(new OrderSuccessNotificationSeller($order));
 
                 // Send email to Rosenthal@pro-kauf.at with order details
-                $rosenthalEmail = 'Rosenthal@pro-kauf.at';
+                $rosenthalEmail = 'rosenthal@pro-kauf.at';
                 // $rosenthalEmail = 'alamin.softdevloper@gmail.com';
                 $emailData = [
                     'order_id' => $order->order_id,
@@ -397,10 +404,10 @@ class CheckoutController extends Controller
                         ->subject('New Order Notification: ' . $emailData['order_id'])
                         ->setBody('Order ID: ' . $emailData['order_id'] . "\nOrder Status: " . $emailData['status']);
                 });
-        
+
                 return view('front.success');
             }
-        
+
             public function cancel(){
                 return view('front.cancel');
             }
